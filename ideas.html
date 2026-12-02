@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty-three CSS animations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060c19;--line:rgba(255,255,255,.12);--text:#e9efff;--muted:#93a3c4;--accent:#3aa0f0;--accent-2:#7cc4ff;
+ --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.55 var(--body);padding:0 1.25rem 4rem}
+.intro{max-width:68rem;margin:0 auto;padding:4rem 0 2.5rem}
+.intro h1{font:800 clamp(2.1rem,5vw,3.4rem)/1.03 var(--display);letter-spacing:-.02em;max-width:40rem}
+.intro p{margin-top:.9rem;color:var(--muted);max-width:38rem}
+.list{max-width:68rem;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem 1.6rem}
+.item h2{font:800 1.25rem/1.2 var(--display);margin-top:.9rem}
+.item p{color:var(--muted);font-size:.95rem;margin-top:.25rem;max-width:30rem}
+.item p b{color:var(--text);font-weight:700}
+
+.demo{position:relative;aspect-ratio:16/10;overflow:hidden;isolation:isolate;border:1px solid var(--line);border-radius:16px;
+ background:radial-gradient(90% 120% at 80% 110%,rgba(58,160,240,.2),transparent 60%),linear-gradient(160deg,#10203f,#070e1d)}
+.demo.off *,.demo.off ::after{animation-play-state:paused!important}
+.fill{position:absolute;inset:0}
+
+/* 1 word roll: a headline whose last word rolls up */
+.roll{display:grid;place-content:center;text-align:center;font:800 clamp(1.7rem,4.2vw,2.7rem)/1.15 var(--display);letter-spacing:-.02em}
+.win{display:block;height:1.15em;overflow:hidden;color:var(--accent-2)}
+.words{display:block;animation:roll 10s cubic-bezier(.7,0,.2,1) infinite}
+.words span{display:block;height:1.15em}
+@keyframes roll{0%,18%{transform:none}25%,43%{transform:translateY(-1.15em)}50%,68%{transform:translateY(-2.3em)}75%,93%{transform:translateY(-3.45em)}100%{transform:translateY(-4.6em)}}
+
+/* 2 embers: soft lights drifting up */
+.ember{position:absolute;bottom:-1rem;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#cfe8ff,rgba(124,196,255,.2) 60%,transparent 70%);opacity:0;animation:ember var(--t) linear infinite;animation-delay:var(--dl)}
+@keyframes ember{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.9}70%{opacity:.6}100%{transform:translate(var(--dx),-26rem) scale(1.2);opacity:0}}
+
+/* 3 equalizer: a wave of bars */
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:.35rem;padding:2rem 3rem}
+.bar{flex:1;max-width:1.4rem;height:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(to top,#1e4fa8,#7cc4ff);transform-origin:bottom;animation:bar 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.09s)}
+@keyframes bar{0%,100%{transform:scaleY(.18)}50%{transform:scaleY(1)}}
+
+/* 4 dot ripple: a pulse spreading from the middle */
+.dots{display:grid;grid-template-columns:repeat(17,1fr);gap:.1rem;place-content:center;padding:1.2rem 2rem}
+.dot{aspect-ratio:1;display:grid;place-items:center}
+.dot::after{content:"";width:.34rem;height:.34rem;border-radius:50%;background:var(--accent-2);opacity:.28;animation:ripple 3.4s ease-in-out infinite;animation-delay:calc(var(--d)*.11s)}
+@keyframes ripple{0%,100%{transform:scale(1);opacity:.28}18%{transform:scale(2.6);opacity:1}40%{transform:scale(1);opacity:.28}}
+
+/* 5 aurora: big blurred colours drifting slowly */
+.blob{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;filter:blur(46px);mix-blend-mode:screen;opacity:.75}
+.b1{left:-8%;top:-20%;background:#1e5fd8;animation:d1 18s ease-in-out infinite alternate}
+.b2{right:-10%;top:10%;background:#6a3fd1;animation:d2 23s ease-in-out infinite alternate}
+.b3{left:25%;bottom:-35%;background:#12a3a0;animation:d3 20s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(35%,25%) scale(1.25)}}
+@keyframes d2{to{transform:translate(-40%,10%) scale(.85) rotate(40deg)}}
+@keyframes d3{to{transform:translate(20%,-30%) scale(1.3)}}
+.aur{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1;font:800 clamp(1.3rem,3vw,2rem)/1.15 var(--display);text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.aur small{display:block;margin-top:.4rem;font:500 .9rem var(--body);color:#d6e2ff}
+
+/* 6 skeleton: grey shimmer, then the real content, then back */
+.sk,.real{position:absolute;inset:8% 10%;display:grid;grid-template-columns:1fr 1.1fr;gap:1.2rem;align-items:center}
+.sk{animation:skl 8s ease-in-out infinite}
+.real{animation:rl 8s ease-in-out infinite}
+@keyframes skl{0%,42%{opacity:1}52%,92%{opacity:0}100%{opacity:1}}
+@keyframes rl{0%,42%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
+.sh{position:relative;overflow:hidden;border-radius:8px;background:rgba(255,255,255,.08)}
+.sh::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.2) 50%,transparent 70%);transform:translateX(-100%);animation:shim 1.4s linear infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+.sk .pic,.real .pic{aspect-ratio:4/3;border-radius:12px}
+.sk .ln{height:.8rem;margin-bottom:.6rem}.sk .ln.t{height:1.4rem;width:70%;margin-bottom:.9rem}
+.real .pic{background:linear-gradient(135deg,#2c6fd1,#10305f)}
+.real h3{font:800 1.2rem/1.15 var(--display)}.real p{color:var(--muted);font-size:.85rem;margin-top:.4rem}
+.real .pill{display:inline-block;margin-top:.7rem;padding:.25rem .8rem;border-radius:999px;background:var(--accent);color:#03111f;font-weight:700;font-size:.8rem}
+
+/* 7 toasts: small notices rising and stacking, the oldest fade away */
+.toasts{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:2.2rem}
+.toast{position:absolute;bottom:2.2rem;display:flex;align-items:center;gap:.55rem;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:rgba(14,26,50,.92);box-shadow:0 10px 22px -12px #000;font:700 .82rem var(--body);white-space:nowrap;opacity:0;animation:toast 10s cubic-bezier(.3,.8,.3,1) infinite;animation-delay:calc(var(--i)*-2s)}
+.toast i{width:.55rem;height:.55rem;border-radius:50%;background:#2fd68f;box-shadow:0 0 8px #2fd68f}
+.toast small{color:var(--muted);font-weight:500}
+@keyframes toast{
+ 0%{transform:translateY(2.6rem);opacity:0}
+ 5%,20%{transform:none;opacity:1}
+ 25%,40%{transform:translateY(-3.4rem);opacity:.85}
+ 45%,60%{transform:translateY(-6.8rem);opacity:.55}
+ 65%,80%{transform:translateY(-10.2rem);opacity:.25}
+ 88%,100%{transform:translateY(-13rem);opacity:0}}
+
+/* 8 orbit: rings turning, nodes riding on them */
+.orbit{display:grid;place-items:center}
+.core{width:3.4rem;height:3.4rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe0ff,#3aa0f0 55%,#0b2f66);box-shadow:0 0 34px 6px rgba(58,160,240,.55);animation:pulse 3.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1);box-shadow:0 0 48px 10px rgba(58,160,240,.7)}}
+.rg{position:absolute;left:50%;top:50%;width:var(--r);aspect-ratio:1;margin:calc(var(--r)/-2) 0 0 calc(var(--r)/-2);border:1px dashed rgba(255,255,255,.22);border-radius:50%;animation:spin var(--t) linear infinite;animation-direction:var(--dir,normal)}
+.nd{position:absolute;inset:0;transform:rotate(var(--a))}
+.nd::after{content:"";position:absolute;left:50%;top:0;width:.7rem;height:.7rem;margin:-.35rem 0 0 -.35rem;border-radius:50%;background:var(--c,#7cc4ff);box-shadow:0 0 12px var(--c,#7cc4ff)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---- 15 more, built from your own pictures (missing files keep a blue fallback) ---- */
+.im{position:relative;display:block;overflow:hidden;background:linear-gradient(135deg,#1e4fa8,#0b1d44)}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.abs{position:absolute}.ctr{display:grid;place-items:center}
+@keyframes mv{to{transform:translateX(-50%)}}
+/* 9 slideshow with slow zoom */
+.kb .im{position:absolute;inset:0;opacity:0;animation:kb 15s ease-in-out infinite;animation-delay:calc(var(--i)*5s)}
+@keyframes kb{0%{opacity:0;transform:scale(1.02)}7%,33%{opacity:1}40%{opacity:0;transform:scale(1.2) translate(-2%,-1%)}100%{opacity:0}}
+.kb::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 50%,transparent 50%,rgba(3,8,18,.7))}
+/* 10 mascot float */
+.mas img{height:90%;z-index:1;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5));animation:bobm 6s ease-in-out infinite}
+.mas::before{content:"";position:absolute;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(58,160,240,.55),transparent 68%);animation:pulse 4s ease-in-out infinite}
+@keyframes bobm{50%{transform:translateY(-.8rem) rotate(1.2deg)}}
+.sp{position:absolute;left:var(--x);top:var(--y);width:.5rem;height:.5rem;background:#cfe8ff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:tw 3s ease-in-out infinite;animation-delay:var(--dl);z-index:2}
+@keyframes tw{50%{opacity:1;transform:scale(1.6) rotate(45deg)}}
+/* 11 wipe reveal */
+.wipe .im{position:absolute;inset:0}.wipe .im+.im{animation:wipe 7s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes wipe{0%,8%{clip-path:inset(0 100% 0 0)}42%,58%{clip-path:inset(0)}92%,100%{clip-path:inset(0 0 0 100%)}}
+/* 12 spotlight sweep */
+.spot::after{content:"";position:absolute;top:0;bottom:0;left:-100%;width:300%;background:radial-gradient(circle 7rem at 50% 50%,transparent,rgba(3,8,18,.9));animation:sw 7s ease-in-out infinite alternate}
+@keyframes sw{from{transform:translateX(-13%)}to{transform:translateX(13%)}}
+.spot .im{position:absolute;inset:0}
+/* 13 photo fan */
+.fan .im{position:absolute;left:50%;top:50%;width:9rem;aspect-ratio:4/5;margin:-5.6rem 0 0 -4.5rem;border:6px solid #f4f1ea;border-radius:4px;box-shadow:0 14px 26px -10px #000;animation:fan 7s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes fan{0%,12%{transform:none}40%,66%{transform:translateX(var(--tx)) rotate(var(--r))}95%,100%{transform:none}}
+/* 14 film strip */
+.film{position:absolute;inset:0;display:grid;align-content:center;transform:rotate(-4deg) scale(1.1)}
+.fs{display:flex;width:max-content;gap:.5rem;padding:.9rem 0;background:#04070d;border-block:.55rem dotted #26304a;animation:mv 26s linear infinite}
+.fs .im{width:9rem;height:6rem;border-radius:3px}
+/* 15 blinds */
+.blinds{display:flex}
+.blinds i{flex:1;background-size:600% 100%;background-position:calc(var(--i)*20%) 0;animation:bl 7s cubic-bezier(.7,0,.2,1) infinite;animation-delay:calc(var(--i)*.1s)}
+@keyframes bl{0%,6%{transform:translateY(105%)}30%,66%{transform:none}90%,100%{transform:translateY(-105%)}}
+/* 16 tunnel */
+.tun .im{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:16/10;margin:-10% 0 0 -17%;border:1px solid rgba(255,255,255,.3);border-radius:8px;opacity:0;animation:tun 8s ease-in infinite;animation-delay:calc(var(--i)*-2s)}
+@keyframes tun{0%{transform:scale(.12);opacity:0}14%{opacity:1}100%{transform:scale(3.4);opacity:0}}
+/* 17 mosaic wave */
+.mos{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:.35rem;padding:1.2rem 2rem}
+.mos .im{border-radius:8px;animation:mo 4s ease-in-out infinite;animation-delay:calc((var(--r) + var(--c))*.22s)}
+@keyframes mo{0%,100%{transform:scale(.86);filter:brightness(.55)}40%{transform:scale(1);filter:brightness(1.1)}}
+/* 18 badge with turning text */
+.bdg .im{width:36%;aspect-ratio:1;border-radius:50%;border:3px solid rgba(255,255,255,.25)}
+.bdg svg{position:absolute;width:62%;animation:spin 22s linear infinite}
+.bdg text{font:700 14px var(--body);letter-spacing:3px;fill:var(--accent-2)}
+/* 19 before and after */
+.cmp .im{position:absolute;inset:0}.cmp .im+.im{animation:cm 7s ease-in-out infinite alternate}
+.cmp .hd{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 14px rgba(255,255,255,.8);animation:hd 7s ease-in-out infinite alternate;z-index:2}
+.cmp .hd::after{content:"";position:absolute;top:50%;left:50%;width:1.4rem;height:1.4rem;margin:-.7rem;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+@keyframes cm{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes hd{from{left:0}to{left:100%}}
+/* 20 cube */
+.cb{perspective:900px}.cbt{transform-style:preserve-3d;transform:rotateX(-12deg)}
+.cbx{position:relative;width:9.5rem;height:6rem;transform-style:preserve-3d;animation:cbx 16s cubic-bezier(.6,0,.3,1) infinite}
+.cbx .im{position:absolute;inset:0;border:1px solid rgba(255,255,255,.25);transform:rotateY(calc(var(--i)*90deg)) translateZ(4.75rem);backface-visibility:hidden}
+@keyframes cbx{0%,20%{transform:rotateY(0)}25%,45%{transform:rotateY(-90deg)}50%,70%{transform:rotateY(-180deg)}75%,95%{transform:rotateY(-270deg)}100%{transform:rotateY(-360deg)}}
+/* 21 glowing border */
+.gb{position:relative;width:62%;aspect-ratio:16/10;padding:3px;border-radius:16px;overflow:hidden}
+.gb::before{content:"";position:absolute;inset:-60%;background:conic-gradient(transparent 0 55%,#3aa0f0,#8b7cff,transparent);animation:spin 5s linear infinite}
+.gb .im{position:absolute;inset:3px;border-radius:13px}
+/* 22 coverflow */
+.cf .im{position:absolute;left:50%;top:50%;width:9rem;aspect-ratio:4/3;margin:-3.4rem 0 0 -4.5rem;border-radius:10px;border:1px solid rgba(255,255,255,.25);animation:cf 10s ease-in-out infinite;animation-delay:calc(var(--i)*-2s)}
+@keyframes cf{0%{transform:translateX(-210%) scale(.55);opacity:0;z-index:0}20%{transform:translateX(-105%) scale(.75);opacity:.8;z-index:1}40%{transform:none;opacity:1;z-index:3}60%{transform:translateX(105%) scale(.75);opacity:.8;z-index:1}80%,100%{transform:translateX(210%) scale(.55);opacity:0;z-index:0}}
+/* 23 falling Robux */
+.coin{position:absolute;top:-2rem;left:var(--x);width:1.6rem;height:1.6rem;background:center/contain no-repeat;animation:fall var(--t) linear infinite;animation-delay:var(--dl)}
+.coin.hex{background:#fff;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}
+@keyframes fall{to{transform:translate(var(--dx),22rem) rotateY(720deg)}}
+
+@media(max-width:820px){.list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.demo *,.demo ::after{animation:none!important}.real{opacity:1}.sk{opacity:0}.toast:nth-child(-n+3){opacity:1}}
+</style>
+</head>
+<body>
+<header class="intro">
+  <h1>Twenty-three CSS animations for the whole site</h1>
+  <p>The first eight are plain CSS. The last fifteen use your own pictures. Same spirit as the rising cards: slow, looping, made from one simple idea each. They are not cards, so they can sit in a headline, a background, a loading state or a corner of any page.</p>
+</header>
+
+<main class="list">
+  <article class="item"><div class="demo roll" data-d="roll"></div><h2>Word roll</h2><p><b>Good for:</b> a hero headline that names what you make, so one sentence covers every product.</p></article>
+  <article class="item"><div class="demo" data-d="embers"></div><h2>Rising embers</h2><p><b>Good for:</b> the hero background or a sale banner. It is the rising idea without any content in it.</p></article>
+  <article class="item"><div class="demo bars" data-d="bars"></div><h2>Equalizer wave</h2><p><b>Good for:</b> a divider between sections, or next to “Commissions are open” to show you are active.</p></article>
+  <article class="item"><div class="demo dots" data-d="dots"></div><h2>Dot ripple</h2><p><b>Good for:</b> the background of a call-to-action band, spreading outward from the button.</p></article>
+  <article class="item"><div class="demo" data-d="aurora"></div><h2>Aurora</h2><p><b>Good for:</b> a page-wide background under the hero. It moves slowly enough that text stays easy to read.</p></article>
+  <article class="item"><div class="demo" data-d="skeleton"></div><h2>Shimmer to content</h2><p><b>Good for:</b> the product grid and prices while they load, so the page never looks empty.</p></article>
+  <article class="item"><div class="demo toasts" data-d="toasts"></div><h2>Rising notices</h2><p><b>Good for:</b> a small “latest orders” corner on Home or Pricing, as quiet social proof.</p></article>
+  <article class="item"><div class="demo orbit" data-d="orbit"></div><h2>Orbit rings</h2><p><b>Good for:</b> About or Services, as a centrepiece with your products circling around you.</p></article>
+  <article class="item"><div class="demo kb" data-d="kb"></div><h2>Slideshow with slow zoom</h2><p><b>Good for:</b> a hero that cycles through your best work without any controls.</p></article>
+  <article class="item"><div class="demo mas ctr" data-d="mascot"></div><h2>Mascot float</h2><p><b>Good for:</b> Pricing or Contact: your holding-Robux character bobbing in a glow, with twinkles.</p></article>
+  <article class="item"><div class="demo wipe" data-d="wipe"></div><h2>Wipe reveal</h2><p><b>Good for:</b> a portfolio piece that wipes in over the last one, then out.</p></article>
+  <article class="item"><div class="demo spot" data-d="spot"></div><h2>Spotlight sweep</h2><p><b>Good for:</b> the Work page: a light moving across a featured piece.</p></article>
+  <article class="item"><div class="demo fan" data-d="fan"></div><h2>Photo fan</h2><p><b>Good for:</b> Bundles or About: three pieces fanning open and closing like prints.</p></article>
+  <article class="item"><div class="demo" data-d="film"></div><h2>Film strip</h2><p><b>Good for:</b> a tilted strip of your work sliding past, under the navigation or above the footer.</p></article>
+  <article class="item"><div class="demo blinds" data-d="blinds"></div><h2>Blinds</h2><p><b>Good for:</b> opening a section: your artwork appears in six stripes.</p></article>
+  <article class="item"><div class="demo tun" data-d="tunnel"></div><h2>Fly through</h2><p><b>Good for:</b> a full-width intro where your work flies toward the visitor.</p></article>
+  <article class="item"><div class="demo mos" data-d="mosaic"></div><h2>Mosaic wave</h2><p><b>Good for:</b> a gallery wall that breathes as a wave crosses it.</p></article>
+  <article class="item"><div class="demo bdg ctr" data-d="badge"></div><h2>Turning badge</h2><p><b>Good for:</b> a round stamp such as “Commissions open” around a piece of art.</p></article>
+  <article class="item"><div class="demo cmp" data-d="compare"></div><h2>Before and after</h2><p><b>Good for:</b> the sweep that shows a draft against the final, or two styles.</p></article>
+  <article class="item"><div class="demo cb ctr" data-d="cube"></div><h2>Cube turn</h2><p><b>Good for:</b> Services: four pieces on a cube that turns one face at a time.</p></article>
+  <article class="item"><div class="demo ctr" data-d="glow"></div><h2>Glowing border</h2><p><b>Good for:</b> a featured piece with a light running around its edge.</p></article>
+  <article class="item"><div class="demo cf" data-d="cover"></div><h2>Coverflow</h2><p><b>Good for:</b> a row of pieces where the centre one is big and the rest slide past.</p></article>
+  <article class="item"><div class="demo" data-d="coins"></div><h2>Falling Robux</h2><p><b>Good for:</b> the Pricing hero or a Robux price: your Robux icon spinning down.</p></article>
+</main>
+
+<script>
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const IM=["/images/price-game-thumbnails-01.webp","/images/price-youtube-thumbnails-01.webp","/images/price-renders-01.webp","/images/price-ads-posters-01.webp","/images/work/featured-gfx-01.webp","/images/work/portfolio-thumbnail-01.webp","/images/mega-menu/all-graphics.webp","/images/mega-menu/game-thumbnails.webp","/images/mega-menu/youtube-thumbnails.webp","/images/mega-menu/profile-pictures.webp"];
+const TONE=["#1e4fa8,#0b1d44","#4b3fb3,#171244","#127a8a,#08202c","#2c6fd1,#10305f","#5a4aa8,#1a1a4a"];
+function im(i){const s=el("span","im"),g=new Image();g.alt="";g.onerror=()=>g.remove();g.src=IM[i%IM.length];s.style.background="linear-gradient(135deg,"+TONE[i%5]+")";s.appendChild(g);return s}
+const B={
+ roll(d){const w=["Thumbnails","Icons","Logos","Renders","Thumbnails"];
+  const t=el("div");t.innerHTML='Graphics for<span class="win"><span class="words">'+w.map(x=>"<span>"+x+"</span>").join("")+'</span></span>';d.appendChild(t)},
+ embers(d){for(let i=0;i<30;i++){const e=el("i","ember"),s=rnd(.3,.9);
+  e.style.setProperty("--x",rnd(2,98)+"%");e.style.setProperty("--s",s+"rem");e.style.setProperty("--dx",rnd(-2.5,2.5)+"rem");
+  e.style.setProperty("--t",rnd(7,14)+"s");e.style.setProperty("--dl",-rnd(0,14)+"s");d.appendChild(e)}},
+ bars(d){for(let i=0;i<26;i++){const b=el("i","bar");b.style.setProperty("--i",i);d.appendChild(b)}},
+ dots(d){const C=17,R=9;for(let r=0;r<R;r++)for(let c=0;c<C;c++){const o=el("i","dot");
+  o.style.setProperty("--d",Math.hypot(c-(C-1)/2,(r-(R-1)/2)*1.6).toFixed(2));d.appendChild(o)}},
+ aurora(d){d.innerHTML='<i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div class="aur"><div>Your headline stays readable<small>while the colour moves behind it</small></div></div>'},
+ skeleton(d){d.innerHTML='<div class="sk"><div class="sh pic"></div><div><div class="sh ln t"></div><div class="sh ln"></div><div class="sh ln"></div><div class="sh ln" style="width:60%"></div></div></div>'+
+  '<div class="real"><div class="pic"></div><div><h3>Game Launch Pack</h3><p>Thumbnail, icon and logo in one matching set.</p><span class="pill">Save 20%</span></div></div>'},
+ toasts(d){const t=["Game Thumbnails ordered","Logo delivered","YouTube Banner ordered","Profile Picture delivered","Render ordered"];
+  t.forEach((x,i)=>{const e=el("div","toast");e.style.setProperty("--i",i);e.innerHTML="<i></i>"+x+" <small>just now</small>";d.appendChild(e)})},
+ orbit(d){const rs=[[11,26,"normal",[0,180],"#7cc4ff"],[17,40,"reverse",[60,200,320],"#8b7cff"],[23,60,"normal",[110,290],"#2fd68f"]];
+  d.appendChild(el("div","core"));
+  rs.forEach(r=>{const g=el("div","rg");g.style.setProperty("--r",r[0]+"rem");g.style.setProperty("--t",r[1]+"s");g.style.setProperty("--dir",r[2]);g.style.setProperty("--c",r[4]);
+   r[3].forEach(a=>{const n=el("i","nd");n.style.setProperty("--a",a+"deg");g.appendChild(n)});d.appendChild(g)})},
+ kb(d){for(let i=0;i<3;i++){const m=im(4+i);m.style.setProperty("--i",i);d.appendChild(m)}},
+ mascot(d){const g=new Image();g.alt="";g.onerror=()=>g.remove();g.src="/images/holding-robux.webp";d.appendChild(g);
+  for(let i=0;i<9;i++){const s=el("i","sp");s.style.setProperty("--x",rnd(18,82)+"%");s.style.setProperty("--y",rnd(12,80)+"%");s.style.setProperty("--dl",-rnd(0,3)+"s");d.appendChild(s)}},
+ wipe(d){d.append(im(1),im(4))},
+ spot(d){d.append(im(5))},
+ fan(d){[[-150,-14],[0,0],[150,14]].forEach((v,i)=>{const m=im(i);m.style.setProperty("--tx",v[0]+"%");m.style.setProperty("--r",v[1]+"deg");m.style.zIndex=i==1?2:1;d.appendChild(m)})},
+ film(d){const w=el("div","film"),s=el("div","fs");for(let i=0;i<20;i++)s.appendChild(im(i));w.appendChild(s);d.appendChild(w)},
+ blinds(d){for(let i=0;i<6;i++){const b=el("i");b.style.setProperty("--i",i);b.style.backgroundImage='url("'+IM[6]+'"),linear-gradient(135deg,#1e4fa8,#0b1d44)';b.style.backgroundSize="600% 100%,cover";d.appendChild(b)}},
+ tunnel(d){for(let i=0;i<4;i++){const m=im(i);m.style.setProperty("--i",i);d.appendChild(m)}},
+ mosaic(d){for(let i=0;i<12;i++){const m=im(i);m.style.setProperty("--r",Math.floor(i/4));m.style.setProperty("--c",i%4);d.appendChild(m)}},
+ badge(d){d.appendChild(im(7));d.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#rp">Commissions open  *  Roblox GFX  *  Fast delivery  *  </textPath></text></svg>')},
+ compare(d){d.append(im(8),im(9));d.appendChild(el("i","hd"))},
+ cube(d){const t=el("div","cbt"),x=el("div","cbx");for(let i=0;i<4;i++){const m=im(i+4);m.style.setProperty("--i",i);x.appendChild(m)}t.appendChild(x);d.appendChild(t)},
+ glow(d){const g=el("div","gb");g.appendChild(im(6));d.appendChild(g)},
+ cover(d){for(let i=0;i<5;i++){const m=im(i+3);m.style.setProperty("--i",i);d.appendChild(m)}},
+ coins(d){const ok=()=>{};const t=new Image();let hex=false;t.onerror=()=>d.querySelectorAll(".coin").forEach(c=>{c.classList.add("hex");c.style.backgroundImage="none"});t.src="/images/robux-icon.webp";
+  for(let i=0;i<16;i++){const c=el("i","coin");c.style.backgroundImage='url("/images/robux-icon.webp")';c.style.setProperty("--x",rnd(4,92)+"%");c.style.setProperty("--dx",rnd(-3,3)+"rem");c.style.setProperty("--t",rnd(5,9)+"s");c.style.setProperty("--dl",-rnd(0,9)+"s");d.appendChild(c)}}
+};
+document.querySelectorAll(".demo").forEach(d=>B[d.dataset.d](d));
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)));
+ document.querySelectorAll(".demo").forEach(d=>io.observe(d))}
+</script>
+</body>
+</html>

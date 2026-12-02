@@ -104,6 +104,7 @@ const MEGA_MENU_DATA = {
       title: "Bundles",
       images: ["/images/work/featured-gfx-01.webp", "/images/work/portfolio-thumbnail-01.webp"],
       description: "Matching sets that cost less together.",
+      menuText: "Sets that cost less.",
       priceKey: "bundles",
       badge: ""
     },
@@ -281,8 +282,8 @@ const MOUSE_LIGHT = true;
 // ==========================================================
 const SEASON_MODE = "auto";
 const SEASON_WINDOWS = {
-  halloween: { from: [10, 1],  to: [10, 31] },
-  christmas: { from: [12, 1],  to: [12, 26] },
+  halloween: { from: [10, 10],  to: [10, 31] },
+  christmas: { from: [12, 10],  to: [12, 26] },
   summer:    { from: [6, 1],   to: [8, 31] }
 };
 const SEASON_YEAR = new Date().getFullYear();
@@ -625,8 +626,8 @@ const WORK = {
   "Renders": [
     { image: "/images/work/featured-gfx-02.webp",              id: 6,  featured: 7 },
     { image: "/images/work/portfolio-gfx-01.webp",             id: 7 },
-    { image: "/images/work/portfolio-render-03.webp",          id: 21 },
-    { image: "/images/work/portfolio-render-04.webp",          id: 28 }
+    { image: "/images/work/portfolio-render-03.webp",          id: 23 },
+    { image: "/images/work/portfolio-render-04.webp",          id: 29 }
   ],
   "YouTube Thumbnails": [
     { image: "/images/work/featured-thumbnail-01.webp",        id: 2,  featured: 2 },
@@ -811,20 +812,6 @@ const WORKED_ON_GAMES = [
 
 const REVIEWS = [
   {
-    id: 30,
-    name: "HDR",
-    pageOrder: 0,                   // 0 = first on the reviews page (the newest review)
-    rating: 5,
-    text: "You're very talented and that you know what you're doing.",
-    avatar: "/images/avatars/HDR.webp",
-    game: { name: "Heist Showdown", url: "https://www.roblox.com/games/115276350266504/Heist-Showdown" },
-    // The work made for this client: a thumbnail AND a game icon (shown as two small pictures on the corner)
-    projectImages: [
-      { type: "thumbnail", src: "/images/review-work/HDR/thumbnail.webp", alt: "Game thumbnail made for HDR" },
-      { type: "icon",      src: "/images/review-work/HDR/icon.webp",      alt: "Game icon made for HDR" }
-    ]
-  },
-  {
     id: 1,
     name: "Scott",
     pageOrder: 3,
@@ -876,13 +863,27 @@ const REVIEWS = [
     featured: true
   },
   {
+    id: 30,
+    name: "HDR",
+    pageOrder: 0,                   // 0 = first on the reviews page (the newest review)
+    rating: 5,
+    text: "You're very talented and that you know what you're doing.",
+    avatar: "/images/avatars/HDR.webp",
+    game: { name: "Heist Showdown", url: "https://www.roblox.com/games/115276350266504/Heist-Showdown" },
+    // The work made for this client: a thumbnail AND a game icon (shown as two small pictures on the corner)
+    projectImages: [
+      { type: "thumbnail", src: "/images/review-work/HDR/thumbnail.webp", alt: "Game thumbnail made for HDR" },
+      { type: "icon",      src: "/images/review-work/HDR/icon.webp",      alt: "Game icon made for HDR" }
+    ],
+    featured: true                  // on the homepage "Client Reviews": this review has the slot supaa had (6th); the order follows this list
+  },
+  {
     id: 6,
     name: "supaa",
     pageOrder: 11,
     rating: 5,
     text: "fast worker good art and cheap not much else to say 5 stars",
-    avatar: "/images/avatars/supaa.webp",
-    featured: true
+    avatar: "/images/avatars/supaa.webp"
   },
   {
     id: 7,
@@ -1800,6 +1801,7 @@ function swapMegaCardImages(srcs, shape, shapes, done) {
 
 function showMegaCard(mega, link) {
   clearTimeout(megaCardHideTimer);
+  if (mega.name === "pricing") { hideMegaCard(true); return; }   // the Pricing buttons are animated scenes now: no extra preview card
   const key = link.dataset.preview;
   let data = MEGA_MENU_DATA[mega.name] && MEGA_MENU_DATA[mega.name][key];
   if (data && mega.name === "pricing") data = megaPricingCardData(key, data, mega);
@@ -1857,7 +1859,7 @@ function megaCurrencyRead() {
     const saved = window.localStorage.getItem(MEGA_CUR_KEY);
     if (MEGA_CUR_MODES.includes(saved)) return saved;
   } catch (e) {}
-  return "both";
+  return "usd";                     // default for every visitor who has not picked one yet
 }
 
 function megaCurrency() {
@@ -1974,9 +1976,9 @@ function megaProductName(key) {
 // How long each bundle stays: MEGA_FEATURE_INTERVAL (ms).
 // ----------------------------------------------------------
 const MEGA_BUNDLE_BADGES = {
-  "game-launch-pack":     { order: 1, kind: "star",    text: "Most Popular" },
-  "creator-starter-pack": { order: 2, kind: "youtube", text: "YouTube" },
-  "render-pack":          { order: 3, kind: "budget",  text: "Budget Pick" }
+  "game-launch-pack":     { order: 1 },
+  "creator-starter-pack": { order: 2 },
+  "render-pack":          { order: 3 }
 };
 const MEGA_FEATURE_INTERVAL = 3500;
 
@@ -2063,7 +2065,7 @@ function applyMegaFeature(mega) {
     feature.className = "mega-feature";
     feature.innerHTML =
       '<span class="mega-feature-art"></span><span class="mega-feature-art"></span>' +
-      '<span class="mega-feature-tags"><span class="mega-feature-tag" data-kind="star"><span class="mega-feature-tag-icon" aria-hidden="true"></span><span class="mega-feature-tag-text"></span></span><span class="mega-feature-tag mega-feature-tag--save"></span></span>' +
+      '<span class="mega-feature-tags"><span class="mega-feature-tag mega-feature-tag--save"></span></span>' +
       '<strong class="mega-feature-name"></strong>' +
       '<span class="mega-feature-line"><span class="mega-feature-price"></span><span class="mega-feature-was"></span></span>' +
       '<a class="mega-feature-go" href="/pricing/#bundles">View bundles <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>' +
@@ -2106,13 +2108,6 @@ function renderMegaFeature(mega) {
   const bundle = megaCurrentBundle(mega);
   if (!feature || !bundle) return;
   const info = megaBundleInfo(bundle);
-  const badge = megaBundleBadge(bundle);
-  const tag = feature.querySelector(".mega-feature-tag[data-kind]");
-  if (tag.dataset.kind !== badge.kind || !tag.querySelector(".mega-feature-tag-icon").firstChild) {
-    tag.dataset.kind = badge.kind;                                   // new kind = new look, the animation starts over
-    tag.querySelector(".mega-feature-tag-icon").innerHTML = MEGA_BADGE_ICONS[badge.kind] || "";
-  }
-  tag.querySelector(".mega-feature-tag-text").textContent = badge.text;
   const save = feature.querySelector(".mega-feature-tag--save");
   save.textContent = info.pct ? "Save " + info.pct + "%" : "";
   save.hidden = !info.pct;
@@ -2182,6 +2177,306 @@ function startMegaFeatureRotation(mega) {
   }, MEGA_FEATURE_INTERVAL);
 }
 
+// ----- Products button: product cards rising through the tile (bottom -> top) -----
+// Cards come from PRICING_DATA (name + price follow the currency switch). A product's picture is the
+// first one a bundle uses for it; if there is none, /images/price-<product>-01.webp is tried, and if
+// that is missing too the card keeps a coloured gradient. Columns: how many (and how fast) is CSS.
+const MEGA_STACK_COLUMNS = 3;
+const MEGA_STACK_MAX = 9;
+
+function megaProductArt(key) {
+  const data = window.PRICING_DATA;
+  let art = "";
+  ((data && data.bundles) || []).some((bundle) => bundle.items.some((item) => {
+    if (item.product === key && item.art && item.art[0]) { art = item.art[0]; return true; }
+    return false;
+  }));
+  return art || "/images/price-" + key + "-01.webp";
+}
+
+function megaStackPrice(key) {
+  const data = window.PRICING_DATA;
+  const price = (data && data.prices && data.prices[key]) || {};
+  const robux = megaCurrency() === "robux";
+  return megaPriceLabel(megaPriceNumber(price.usd), megaPriceNumber(price.robux), robux ? "robux" : "usd");
+}
+
+function applyMegaProductStack(mega) {
+  if (mega.name !== "pricing") return;
+  const link = mega.links.find((l) => l.dataset.preview === "products");
+  const data = window.PRICING_DATA;
+  if (!link || !data || !data.prices) return;
+
+  // Already built: only the prices change (currency switch)
+  const built = link.querySelector(".mega-stack");
+  if (built) {
+    built.querySelectorAll(".mega-stack-card").forEach((card) => {
+      const price = card.querySelector(".mega-stack-price");
+      const label = megaStackPrice(card.dataset.key);
+      price.textContent = label;
+      price.hidden = !label;
+    });
+    return;
+  }
+  if (mega.stackBuilding) return;
+  mega.stackBuilding = true;
+
+  // Only products whose picture really loads get a card (no empty cards)
+  const keys = Object.keys(data.prices);
+  Promise.all(keys.map((key) => new Promise((resolve) => {
+    const src = megaProductArt(key);
+    const img = new Image();
+    img.onload = () => resolve({ key: key, src: src });
+    img.onerror = () => resolve(null);
+    img.src = src;
+  }))).then((found) => {
+    const items = found.filter(Boolean).slice(0, MEGA_STACK_MAX);
+    mega.stackBuilding = false;
+    if (!items.length || link.querySelector(".mega-stack")) return;
+    const stack = document.createElement("span");
+    stack.className = "mega-stack";
+    stack.setAttribute("aria-hidden", "true");
+    const cols = [];
+    for (let c = 0; c < MEGA_STACK_COLUMNS; c++) {
+      const col = document.createElement("span");
+      col.className = "mega-stack-col";
+      const track = document.createElement("span");
+      track.className = "mega-stack-track";
+      col.appendChild(track);
+      stack.appendChild(col);
+      cols.push(track);
+    }
+    // Each column: its own products, then the same list again (the loop jumps back by exactly one list).
+    // With few pictures the list is repeated first, so a column is always taller than the tile.
+    const lists = cols.map((track, c) => items.filter((item, i) => i % MEGA_STACK_COLUMNS === c));
+    lists.forEach((list, c) => {
+      if (!list.length) list.push(items[c % items.length]);
+      let base = list.slice();
+      while (base.length < 4) base = base.concat(list);
+      base.concat(base).forEach((item) => {
+        const card = document.createElement("span");
+        card.className = "mega-stack-card";
+        card.dataset.key = item.key;
+        const art = document.createElement("span");
+        art.className = "mega-stack-art is-ready";
+        const img = document.createElement("img");
+        img.alt = "";
+        img.decoding = "async";
+        img.src = item.src;
+        art.appendChild(img);
+        const name = document.createElement("span");
+        name.className = "mega-stack-name";
+        name.textContent = megaProductName(item.key);
+        const price = document.createElement("span");
+        price.className = "mega-stack-price";
+        card.appendChild(art);
+        card.appendChild(name);
+        card.appendChild(price);
+        cols[c].appendChild(card);
+      });
+    });
+    link.insertBefore(stack, link.firstChild);
+    applyMegaProductStack(mega);      // fill in the prices
+  });
+}
+
+// ----- Bundles / Payment Methods / Estimator buttons: little animated scenes -----
+// Bundles: a deck of your bundles that shuffles (front card goes to the back every few seconds).
+// Estimator: slot-machine reels that spin and land on your total - pure CSS animation.
+// Payment Methods: a calm 3D carousel of payment logos (Robux, PayPal, Roblox, Steam, card, gift card) - pure CSS animation.
+const MEGA_DECK_INTERVAL = 2600;       // ms between shuffles
+
+function megaTileLink(mega, key) {
+  return mega.links.find((l) => l.dataset.preview === key) || null;
+}
+
+function megaTileVis(link, cls) {
+  let vis = link.querySelector("." + cls);
+  if (vis) return { vis: vis, fresh: false };
+  vis = document.createElement("span");
+  vis.className = "mega-vis " + cls;
+  vis.setAttribute("aria-hidden", "true");
+  link.insertBefore(vis, link.firstChild);
+  return { vis: vis, fresh: true };
+}
+
+function megaOnlyRobux() { return megaCurrency() === "robux" ? "robux" : "usd"; }
+
+// ---- Bundles deck ----
+function applyMegaBundleDeck(mega) {
+  const link = megaTileLink(mega, "bundles");
+  const list = megaBundleList();
+  if (!link || !list.length) return;
+  const made = megaTileVis(link, "mega-vis--bundles");
+  const vis = made.vis;
+  const bundles = list.slice(0, 4);
+  if (made.fresh) {
+    vis.innerHTML = '<span class="mega-vis-pill" hidden></span><span class="mega-deck"></span>';
+    const deck = vis.querySelector(".mega-deck");
+    bundles.forEach((bundle, i) => {
+      const card = document.createElement("span");
+      card.className = "mega-deck-card mega-deck-card--bundle";
+      card.dataset.idx = i;
+      card.dataset.pos = Math.min(i, 3);
+      // two faces: the "?" back (what you see) and the bundle itself (the card flips to it on hover)
+      card.innerHTML =
+        '<span class="mega-flip">' +
+          '<span class="mega-face mega-face--back"><span class="mega-q">?</span></span>' +
+          '<span class="mega-face mega-face--front"><span class="mega-deck-art"></span>' +
+          '<span class="mega-deck-save" hidden></span>' +
+          '<span class="mega-deck-info"><span class="mega-deck-name"></span><span class="mega-deck-price"></span></span></span>' +
+        '</span>';
+      const art = card.querySelector(".mega-deck-art");
+      const src = megaBundleInfo(bundle).arts[0];
+      if (src) {
+        const img = document.createElement("img");
+        img.alt = "";
+        img.decoding = "async";
+        img.onload = () => art.classList.add("is-ready");
+        img.onerror = () => img.remove();
+        img.src = src;
+        art.appendChild(img);
+      }
+      card.querySelector(".mega-deck-name").textContent = bundle.name;
+      deck.appendChild(card);
+    });
+  }
+  const stats = megaPricingStats();
+  const pill = vis.querySelector(".mega-vis-pill");
+  if (pill) {
+    pill.textContent = stats && stats.best > 0 ? "Save up to " + stats.best + "%" : "";
+    pill.hidden = !(stats && stats.best > 0);
+  }
+  vis.querySelectorAll(".mega-deck-card").forEach((card, i) => {
+    const info = megaBundleInfo(bundles[i]);
+    card.querySelector(".mega-deck-price").textContent = megaPriceLabel(info.usd, info.rbx, megaOnlyRobux());
+    const save = card.querySelector(".mega-deck-save");
+    save.textContent = info.pct ? "-" + info.pct + "%" : "";
+    save.hidden = !info.pct;
+  });
+}
+
+// ---- Estimator: slot-machine reels. The digits of your total spin and land one after another, with a ding ----
+function megaReelCells(final, p) {
+  // 30 cells: a pseudo-random run of digits that ends on the real digit (no two equal digits in a row)
+  const out = [];
+  let seed = 7 + p * 13;
+  let prev = -1;
+  for (let k = 0; k < 29; k++) {
+    seed = (seed * 31 + 11) % 97;
+    let d = seed % 10;
+    if (d === prev) d = (d + 3) % 10;
+    out.push(d);
+    prev = d;
+  }
+  if (out[28] === final) out[28] = (final + 4) % 10;
+  out.push(final);
+  return out;
+}
+
+function applyMegaReels(mega) {
+  const link = megaTileLink(mega, "estimator");
+  const data = window.PRICING_DATA;
+  if (!link || !data || !data.prices) return;
+  const keys = Object.keys(data.prices).filter((key) => megaPriceNumber(data.prices[key] && data.prices[key].usd)).slice(0, 3);
+  if (keys.length < 3) return;
+  const mode = megaOnlyRobux();
+  let total = 0;
+  keys.forEach((key) => {
+    const price = data.prices[key] || {};
+    total += (mode === "robux" ? megaPriceNumber(price.robux) : megaPriceNumber(price.usd)) || 0;
+  });
+  total = Math.round(total);
+  if (!total) return;
+  const made = megaTileVis(link, "mega-vis--reels");
+  const vis = made.vis;
+  const sig = mode + ":" + total;
+  if (!made.fresh && vis.dataset.sig === sig) return;      // nothing changed: let it keep spinning
+  vis.dataset.sig = sig;
+  const digits = String(total).slice(-5).split("").map(Number);
+  let reels = "";
+  digits.forEach((digit, i) => {
+    const p = digits.length - 1 - i;                        // 0 = the last digit, it lands last
+    let cells = "";
+    megaReelCells(digit, p).forEach((d) => { cells += "<i>" + d + "</i>"; });
+    reels += '<span class="mega-reel" data-p="' + p + '"><span class="mega-reel-strip">' + cells + "</span></span>";
+  });
+  vis.innerHTML =
+    '<span class="mega-slot">' +
+      '<span class="mega-slot-label">Your total</span>' +
+      '<span class="mega-slot-window">' +
+        (mode === "robux" ? "" : '<span class="mega-slot-cur">$</span>') + reels +
+        (mode === "robux" ? '<span class="mega-slot-cur mega-slot-cur--after">R$</span>' : "") +
+      "</span>" +
+      '<span class="mega-slot-lever"><i></i></span>' +
+      '<span class="mega-spark mega-spark--a"></span><span class="mega-spark mega-spark--b"></span>' +
+    "</span>";
+}
+
+// ---- Payment Methods: a calm 3D carousel of payment logos (just the logos, turning slowly) ----
+function applyMegaCarousel(mega) {
+  const link = megaTileLink(mega, "payment");
+  if (!link) return;
+  const made = megaTileVis(link, "mega-vis--carousel");
+  if (!made.fresh) return;
+  const src = (window.PRICING_DATA && window.PRICING_DATA.robuxIcon) || "/images/robux-icon.webp";
+  const hex = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2.2 20.5 7.1v9.8L12 21.8 3.5 16.9V7.1Zm0 6.1-3.4 2v3.4l3.4 2 3.4-2v-3.4Z"/></svg>';
+  const logos = [
+    { color: "#ffffff", html: '<img src="' + src + '" alt="">' },
+    { color: "#3aa0f0", html: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg>' },
+    { color: "#ff6a62", html: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></svg>' },
+    { color: "#a9bccd", html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"/><circle cx="15.4" cy="9.6" r="2.6" fill="currentColor" stroke="none"/><path d="m3.4 14 5.3 2.1"/><circle cx="8.6" cy="16.2" r="1.6"/></svg>' },
+    { color: "#9db4ff", html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/><path d="M6 15h3"/></svg>' },
+    { color: "#ffc861", html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>' }
+  ];
+  let items = "";
+  logos.forEach((logo, i) => {
+    items += '<span class="mega-ring-logo" style="--i:' + i + ';--c:' + logo.color + '">' + logo.html + '</span>';
+  });
+  made.vis.innerHTML = '<span class="mega-scene"><span class="mega-ring" style="--n:' + logos.length + '">' + items + '</span></span>';
+  made.vis.querySelectorAll(".mega-ring-logo img").forEach((img) => {
+    img.onerror = () => { img.outerHTML = hex; };      // missing icon file: a plain hexagon logo instead
+  });
+}
+
+// ---- Shuffle the decks while the menu is open ----
+function megaDeckStep(deck) {
+  const cards = Array.from(deck.querySelectorAll(".mega-deck-card"));
+  const n = cards.length;
+  if (n < 2) return;
+  cards.forEach((card) => {
+    const next = (parseInt(card.dataset.pos, 10) + n - 1) % n;      // front card goes to the back
+    card.dataset.slot = next;
+    card.dataset.pos = Math.min(next, 3);
+  });
+}
+
+function startMegaDecks(mega) {
+  if (mega.deckTimer) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  mega.deckTimer = setInterval(() => {
+    if (!mega.panel.classList.contains("is-open")) {
+      clearInterval(mega.deckTimer);
+      mega.deckTimer = null;
+      return;
+    }
+    if (document.hidden) return;
+    mega.panel.querySelectorAll(".mega-vis .mega-deck").forEach((deck) => {
+      const link = deck.closest(".mega-link");
+      if (link && link.matches(":hover, :focus-visible")) return;     // hold still while you look at it
+      megaDeckStep(deck);
+    });
+  }, MEGA_DECK_INTERVAL);
+}
+
+function applyMegaTiles(mega) {
+  if (mega.name !== "pricing") return;
+  applyMegaBundleDeck(mega);
+  applyMegaReels(mega);
+  applyMegaCarousel(mega);
+  startMegaDecks(mega);
+}
+
 // The Both / USD / Robux switch in the bottom strip (same look and storage as the pricing page)
 function buildMegaCurrency(mega) {
   const box = mega.panel.querySelector("[data-mega-currency]");
@@ -2241,6 +2536,8 @@ new MutationObserver(() => {
     if (mega.name !== "pricing") return;
     applyMegaPricing(mega);
     applyMegaFeature(mega);
+    applyMegaProductStack(mega);
+    applyMegaTiles(mega);
     syncMegaCurrency(mega);
   });
 }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-currency"] });
@@ -2275,6 +2572,8 @@ function openMega(mega, pinned) {
   applyMegaStrip(mega);
   buildMegaCurrency(mega);
   applyMegaDecor(mega);
+  applyMegaProductStack(mega);
+  applyMegaTiles(mega);
   applyMegaSideRender(mega);
   activeMega = mega;
   megaPinned = pinned;
@@ -2360,6 +2659,16 @@ function showPreview(mega, key, instant) {
 }
 
 // ----- Events for each mega menu -----
+// The menu must not pop open "by itself" when the page loads with the mouse already resting on a nav item
+// (for example right after you clicked it on the previous page), nor on the very first hover. Such an item stays
+// shut until the mouse has left it and comes back. Items the mouse reaches later work as usual.
+megaMenus.forEach((mega) => {
+  try { if (mega.item.matches(":hover")) mega.suppressed = true; } catch (e) {}
+});
+document.addEventListener("mouseover", (event) => {
+  megaMenus.forEach((mega) => { if (mega.item.contains(event.target)) mega.suppressed = true; });
+}, { capture: true, once: true });                 // the very first mouse event the page ever gets
+
 megaMenus.forEach((mega) => {
   // A link to a spot on the page you are already on closes the menu (the page just scrolls)
   mega.panel.addEventListener("click", (event) => {
@@ -2371,7 +2680,7 @@ megaMenus.forEach((mega) => {
 
   // Hover (desktop)
   mega.item.addEventListener("mouseenter", () => {
-    if (!isDesktop()) return;
+    if (!isDesktop() || mega.suppressed) return;      // clicked and the mouse never left: stay shut
     clearTimeout(megaCloseTimer);          // coming back (or moving into the panel) keeps it open
     if (activeMega === mega) return;
     clearTimeout(megaOpenTimer);
@@ -2379,6 +2688,7 @@ megaMenus.forEach((mega) => {
   });
 
   mega.item.addEventListener("mouseleave", () => {
+    if (mega.suppressed) mega.suppressed = false;      // left the item: it may open again next time
     clearTimeout(megaOpenTimer);           // the mouse only passed by: never open
     if (!isDesktop() || activeMega !== mega || megaPinned) return;
     clearTimeout(megaCloseTimer);
@@ -2392,6 +2702,8 @@ megaMenus.forEach((mega) => {
     if (isDesktop()) {
       const target = MEGA_TRIGGER_LINKS[mega.name];
       if (target) {
+        mega.suppressed = true;
+        closeMega(false);
         window.location.href = target;
         return;
       }
@@ -4702,8 +5014,10 @@ const LIGHTBOX_SETTINGS = {
     const button = event.target.closest(".review-share");
     if (!button) return;
     const hash = "#review-" + button.dataset.reviewId;
-    copyText(window.location.href.split("#")[0] + hash).then((ok) => {
-      if (!ok) window.location.hash = hash;            // could not copy: the link is now in the address bar
+    // On the homepage carousel the link opens the review on the reviews page; on the reviews page it stays on that page
+    const base = button.closest(".review-carousel") ? new URL("/reviews/", window.location.href).href : window.location.href.split("#")[0];
+    copyText(base + hash).then((ok) => {
+      if (!ok) { if (button.closest(".review-carousel")) window.location.href = base + hash; else window.location.hash = hash; }   // could not copy: the link is now in the address bar
       button.dataset.tip = ok ? "Link copied" : "Copy it from the address bar";
       button.classList.add("is-copied");
       clearTimeout(button.tipTimer);
@@ -4752,7 +5066,12 @@ const LIGHTBOX_SETTINGS = {
       controls.hidden = true;
       return;
     }
-    list.forEach((review) => track.appendChild(createReviewCard(review, { compact: false })));
+    // A review with work pictures or a "Made for" game (like HDR) is built exactly like on reviews.html
+    // (sticker pictures on the corner, game line, share button). All other reviews keep the simple card.
+    list.forEach((review) => {
+      const sameAsReviewsPage = getArtworks(review).length > 0 || (review.game && review.game.name);
+      track.appendChild(sameAsReviewsPage ? createPageCard(review) : createReviewCard(review, { compact: false }));
+    });
 
     const MAX_DOTS = 12;  // more pages than this: show "3 / 10" instead of dots
     let step = 1;         // distance between two cards

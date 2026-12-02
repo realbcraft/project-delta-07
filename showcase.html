@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pricing hero options | Bcraft Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
+<script src="/pricing-data.js?v=3"></script>
+<style>
+/* SHOWCASE ONLY: nothing here belongs on the real page except the hero you pick. Tokens come from style.css (fallbacks below). */
+:root{--color-bg:#060a14;--color-text:#f1f5fc;--color-text-muted:#9aa8c0;--color-accent:#4aa3ff;--color-accent-bright:#86c5ff;--color-orange:#ff8a3d;--rgb-blue:74,163,255;--font-display:"Bricolage Grotesque",system-ui,sans-serif;--font-main:"Figtree",system-ui,sans-serif}
+body{background:var(--color-bg);color:var(--color-text);font-family:var(--font-main)}
+.top{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.7rem 1.25rem;background:rgba(6,10,20,.92);border-bottom:1px solid rgba(var(--rgb-blue),.25)}
+.top b{font:800 1rem var(--font-display)}.top nav{display:flex;flex-wrap:wrap;gap:.35rem}
+.top a{padding:.2rem .65rem;border:1px solid rgba(var(--rgb-blue),.35);border-radius:999px;font-size:.82rem;font-weight:800;color:var(--color-text-muted)}
+.top a:hover{background:var(--color-accent-bright);color:#06122b}
+.lb{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem;max-width:1200px;margin:0 auto;padding:1.1rem 1.25rem .3rem;scroll-margin-top:3.6rem}
+.lb .n{font:800 1.6rem var(--font-display);color:var(--color-orange)}.lb b{font:800 1.15rem var(--font-display)}.lb span:last-child{color:var(--color-text-muted);font-size:.9rem}
+.h{position:relative;overflow:hidden;min-height:33rem;padding:3rem 0;display:grid;align-items:center;border-bottom:1px solid rgba(var(--rgb-blue),.18);background:radial-gradient(ellipse 55% 80% at var(--g,80%) 45%,rgba(60,130,255,.16),transparent 70%)}
+.c{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:0 1.25rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+.ctr .c{grid-template-columns:1fr;justify-items:center;text-align:center}
+.ctr .page-actions,.ctr .pc-facts{justify-content:center}.ctr .page-text{margin-inline:auto}.ctr .page-title{max-width:none}
+.page-title{max-width:14ch}.pc-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.pc-facts{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1.3rem 0 0;color:var(--color-text-muted);font-size:.92rem;font-weight:600}
+@media(max-width:860px){.c{grid-template-columns:1fr}}
+/* tiles: product artwork placeholders (real /images art is used automatically when found) */
+.t{--a:#1d3a6b;--b:#0e1c38;position:relative;display:block;flex:none;border-radius:12px;border:1px solid rgba(134,197,255,.3);background:linear-gradient(135deg,var(--a),var(--b)) center/cover;overflow:hidden;box-shadow:0 18px 30px -14px #000}
+.t::after{content:attr(data-n);position:absolute;left:.7rem;bottom:.55rem;font:800 .85rem var(--font-display);text-shadow:0 1px 8px #000}.t.l::after{display:none}
+.t.o{--a:#b8561c;--b:#4a1d08}.t.v{--a:#3b2f8f;--b:#14123d}
+.pill{position:absolute;z-index:5;padding:.2rem .7rem;border-radius:999px;background:var(--color-orange);color:#1c1004;font:800 .8rem var(--font-main)}
+/* 1 fan */
+.fan{position:relative;height:19rem}.fan .t{position:absolute;left:50%;top:50%;width:min(16rem,80%);margin:-4.5rem 0 0 min(-8rem,-40%);transform-origin:50% 150%;animation:fan 7s ease-in-out infinite}
+.fan .t:nth-child(2){animation-delay:-.4s}.fan .t:nth-child(3){animation-delay:-.8s}
+@keyframes fan{0%,100%{transform:rotate(calc(var(--r)*1deg))}50%{transform:rotate(calc(var(--r)*.2deg)) translateY(-.9rem)}}
+/* 2 marquee */
+.mq{position:absolute;left:0;display:flex;gap:1rem;width:max-content;opacity:.38;animation:mq 60s linear infinite}.mq .t{height:8.5rem}.mq.r{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}.ctr.mw::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(6,10,20,.95),rgba(6,10,20,.55) 70%,transparent)}
+/* 3 price tag */
+.tgw{position:relative;height:25rem;display:grid;justify-items:center}.str{width:2px;height:3.5rem;background:var(--color-accent-bright)}
+.sw{position:absolute;top:0;display:grid;justify-items:center;transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.tg{position:relative;width:14rem;padding:3rem 1.4rem 1.6rem;margin-top:3.3rem;border-radius:18px;border:1px solid rgba(134,197,255,.5);background:linear-gradient(160deg,#16306b,#0b1431);box-shadow:0 30px 50px -22px #000,0 0 40px -10px rgba(var(--rgb-blue),.6);text-align:center;transition:opacity .25s,transform .25s}
+.tg::before{content:"";position:absolute;top:.9rem;left:50%;width:.9rem;height:.9rem;margin-left:-.45rem;border-radius:50%;background:var(--color-bg);border:2px solid var(--color-accent-bright)}
+.tg.o{opacity:0;transform:rotateX(70deg)}.tg small{color:var(--color-text-muted);font-weight:700}.tg strong{display:block;font:800 3.2rem/1 var(--font-display);letter-spacing:-.04em}.tg b{display:block;margin-bottom:.3rem;font:800 1.1rem var(--font-display)}
+/* 4 blueprint */
+.bp{width:min(100%,32rem);margin-inline:auto}.bp .d{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 8s ease-in-out infinite}.bp .d:nth-child(2){animation-delay:.3s}.bp .d:nth-child(3){animation-delay:.6s}
+@keyframes draw{0%{stroke-dashoffset:1}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.bp .f{fill:url(#bg);opacity:0;animation:fadeio 8s infinite}.bp text{fill:var(--color-accent-bright);font:700 13px var(--font-main);opacity:0;animation:fadeio 8s infinite}.bp .pt{fill:var(--color-orange);transform-origin:220px 136px;animation:pulse 2s ease-in-out infinite}
+@keyframes fadeio{0%,30%{opacity:0}45%,85%{opacity:1}100%{opacity:0}}@keyframes pulse{50%{transform:scale(1.8)}}
+/* 5 receipt */
+.rc{width:min(100%,24rem);margin-inline:auto;padding:1.3rem;border:1px solid rgba(var(--rgb-blue),.4);border-radius:20px;background:linear-gradient(180deg,rgba(var(--rgb-blue),.14),rgba(var(--rgb-blue),.04));box-shadow:0 30px 60px -30px #000}
+.rc h4{margin:0 0 .8rem;color:var(--color-text-muted);font-size:.8rem;font-weight:800}.rc .r{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-weight:700;opacity:0;animation:row 9s infinite;animation-delay:calc(var(--i)*.7s)}
+.rc .g{color:#7ff0b8}.rc .tt{display:flex;justify-content:space-between;align-items:baseline;margin-top:1rem;opacity:0;animation:row 9s infinite 2.8s}.rc .tt b{font:800 2.6rem/1 var(--font-display);letter-spacing:-.04em}
+@keyframes row{0%{opacity:0;transform:translateX(16px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+/* 6 coin */
+.cw{display:grid;place-items:center;height:20rem;perspective:900px}.coin{position:relative;width:11rem;height:11rem;transform-style:preserve-3d;animation:spin 6s linear infinite}
+.coin b{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;backface-visibility:hidden;font:800 4.4rem var(--font-display);color:#06122b;box-shadow:inset 0 0 0 .6rem rgba(255,255,255,.25),0 0 50px -6px rgba(var(--rgb-blue),.7)}
+.coin .a{background:radial-gradient(circle at 35% 30%,#d6ebff,#4aa3ff 70%)}.coin .b2{background:radial-gradient(circle at 35% 30%,#ffd2ae,#ff8a3d 70%);transform:rotateY(180deg);font-size:3.4rem}
+@keyframes spin{to{transform:rotateY(360deg)}}.cw .sm{position:absolute;width:3.2rem;height:3.2rem;transform-style:preserve-3d}.cw .sm .coin{width:100%;height:100%;animation-duration:3s}.cw .sm b{font-size:1.3rem}.cw .sm .b2{font-size:1rem}
+/* 7 bundle */
+.stk{position:relative;height:20rem}.stk .t{position:absolute;left:50%;top:50%;width:min(14rem,70%);margin:-4rem 0 0 min(-7rem,-35%);animation:merge 6s ease-in-out infinite}
+@keyframes merge{0%,100%{transform:translate(var(--sx),var(--sy)) rotate(var(--sr))}45%,70%{transform:translate(var(--mx),var(--my)) rotate(var(--mr))}}
+.stk .pill{left:50%;top:50%;margin:3.8rem 0 0 -4rem;background:#2fd68f;color:#03281a;animation:pop 6s infinite}@keyframes pop{0%,35%{transform:scale(0)}48%{transform:scale(1.2)}55%,70%{transform:scale(1)}85%,100%{transform:scale(0)}}
+/* 8 kinetic */
+.roll{height:1.2em;overflow:hidden;font:800 clamp(1.8rem,5vw,3.4rem)/1.2 var(--font-display);color:var(--color-accent-bright)}.roll ul{margin:0;padding:0;list-style:none;animation:roll 12s infinite}
+@keyframes roll{0%,13%{transform:none}16.67%,29.67%{transform:translateY(-1.2em)}33.33%,46.33%{transform:translateY(-2.4em)}50%,63%{transform:translateY(-3.6em)}66.67%,79.67%{transform:translateY(-4.8em)}83.33%,96%{transform:translateY(-6em)}100%{transform:translateY(-7.2em)}}
+.k8{margin:0 0 .6rem;color:var(--color-text-muted);font:700 1.1rem var(--font-main)}
+/* 9 spotlight */
+.sgw{position:relative;--x:50%;--y:50%}.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}.k{padding:1rem .9rem;border:1px solid rgba(var(--rgb-blue),.14);border-radius:14px;color:rgba(154,168,192,.4);font:800 .95rem var(--font-display)}.k small{display:block;font:600 .75rem var(--font-main)}
+.sg.bt{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(circle 9rem at var(--x) var(--y),#000,transparent);mask-image:radial-gradient(circle 9rem at var(--x) var(--y),#000,transparent)}.sg.bt .k{color:#fff;border-color:var(--color-accent-bright);background:rgba(var(--rgb-blue),.22)}
+/* 10 delivery */
+.trk{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding-top:3rem}.ln{position:absolute;top:3.9rem;left:16%;right:16%;height:4px;border-radius:4px;background:rgba(255,255,255,.12)}.fl{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--color-accent),var(--color-orange));animation:fill 8s linear infinite}
+@keyframes fill{0%{width:0}70%,92%{width:100%}100%{width:100%;opacity:0}}.fc{position:absolute;top:2.1rem;left:16%;padding:.2rem .7rem;border-radius:8px;background:var(--color-orange);color:#1c1004;font:800 .8rem var(--font-main);animation:fly 8s linear infinite}
+@keyframes fly{0%{transform:translateX(-50%)}70%,92%{transform:translateX(calc(min(100vw,1200px)*.2 - 50%))}100%{opacity:0}}
+.nd{position:relative;text-align:center;font:800 1rem var(--font-display)}.nd i{display:block;width:1.9rem;height:1.9rem;margin:0 auto .7rem;border-radius:50%;border:3px solid rgba(255,255,255,.2);background:var(--color-bg);animation:lit 8s infinite}.nd small{display:block;color:var(--color-text-muted);font:600 .8rem var(--font-main)}
+@keyframes lit{0%{border-color:rgba(255,255,255,.2)}6%,88%{border-color:var(--color-accent-bright);background:var(--color-accent);box-shadow:0 0 18px var(--color-accent)}96%,100%{border-color:rgba(255,255,255,.2);background:var(--color-bg);box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="top"><b>Pricing hero options</b><nav id="nav"></nav></div>
+<main id="out"></main>
+<script>
+(function(){
+var P=(window.PRICING_DATA||{}).prices||{};
+function usd(s,f){var p=P[s]&&P[s].usd,n=p?parseFloat(String(p).replace(/[^\d.]/g,'')):NaN;return isNaN(n)?f:n}
+function money(n){return '$'+n.toFixed(2)}
+function T(s,n,ar,x,c){return '<i class="t '+(c||'')+'" data-s="'+s+'" data-n="'+n+'" style="aspect-ratio:'+ar+';'+(x||'')+'"></i>'}
+var TH=['game-thumbnails','Thumbnails',16/9],IC=['game-icons','Game Icons',1],RN=['renders','Renders',1],PF=['profile-pictures','Profile Pictures',1],YT=['youtube-thumbnails','YouTube Thumbnails',16/9],BN=['youtube-banners','Social Banners',3.2],AD=['ads-posters','Ads & Posters',4/3];
+function tile(a,x,c){return T(a[0],a[1],a[2],x,c)}
+function copy(){return '<div><h2 class="page-title">Pricing<span class="pc-dot" aria-hidden="true"></span></h2><p class="page-text">Custom Roblox GFX and UI commissions, made around your game, your channel and your ideas. Browse the products below, or grab a bundle and save.</p><div class="page-actions pc-actions" style="margin-top:2rem"><a class="button button-primary button-lg" href="#estimate">Estimate your order</a><a class="button button-secondary button-lg" href="#bundles">See Bundles</a><p class="pc-status" data-status="open"><span class="pc-status-dot"></span><span class="pc-status-label">Commission status</span><span class="pc-status-text">Commissions are open.</span></p></div><ul class="pc-facts"><li>1&ndash;3 day delivery</li><li>PSD on request</li><li>Pay with Robux, PayPal or gift cards</li></ul></div>'}
+var mqRow=function(a){var s='';a.forEach(function(x){s+=tile(x)});return s+s};
+var H=[
+['Fanned deck','Product cards fan out and settle, like a hand of cards. Closest to the current carousel hero.','',
+ '<div class="fan">'+tile(TH,'--r:-16')+tile(IC,'--r:0;width:12rem;margin-left:-6rem','o')+tile(YT,'--r:16')+'<span class="pill" style="right:12%;top:8%">Popular</span></div>'],
+['Product marquee','Two rows of artwork drift in opposite directions behind a centred headline. Shows range at a glance.','ctr mw',
+ '<div class="mq" style="top:5%">'+mqRow([TH,IC,YT,RN,PF,AD,BN])+'</div><div class="mq r" style="bottom:5%">'+mqRow([PF,AD,TH,BN,IC,RN,YT])+'</div>',1],
+['Swinging price tag','A tag hangs from the top and flips through products with their starting price.','',
+ '<div class="tgw"><div class="sw"><i class="str"></i><div class="tg" id="tg"><b></b><small>From</small><strong></strong></div></div></div>'],
+['Blueprint draw','A thumbnail frame draws itself with dimension lines, then fills in. Matches the design-grid background.','',
+ '<svg class="bp" viewBox="0 0 440 290"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5fc4"/><stop offset="1" stop-color="#0e1c38"/></linearGradient></defs><rect class="f" x="50" y="40" width="340" height="191" rx="10"/><g fill="none" stroke="#86c5ff" stroke-width="2" stroke-linecap="round"><rect class="d" pathLength="1" x="50" y="40" width="340" height="191" rx="10"/><path class="d" pathLength="1" d="M50 258h340M50 250v16M390 250v16"/><path class="d" pathLength="1" d="M418 40v191M410 40h16M410 231h16"/></g><text x="220" y="280" text-anchor="middle">1920 px</text><text x="432" y="140" transform="rotate(90 432 140)" text-anchor="middle">1080 px</text><rect class="pt" x="215" y="131" width="10" height="10" rx="2"/></svg>'],
+['Live estimate','A receipt builds line by line and the total counts up. Points straight at the estimator below.','','<div class="rc" id="rc"></div>'],
+['Two-currency coin','A 3D coin flips between dollars and Robux, the choice the page is built around.','',
+ '<div class="cw"><div class="coin"><b class="a">$</b><b class="b2">R$</b></div><div class="sm" style="left:14%;top:14%"><div class="coin" style="animation-delay:-1s"><b class="a">$</b><b class="b2">R$</b></div></div><div class="sm" style="right:12%;bottom:12%"><div class="coin" style="animation-delay:-2s"><b class="a">$</b><b class="b2">R$</b></div></div></div>'],
+['Bundle snap','Three pieces slide together into one stack and a saving badge pops. Sells the bundles.','',
+ '<div class="stk">'+tile(TH,'--sx:-6rem;--sy:-4.5rem;--sr:-8deg;--mx:-.9rem;--my:-1.4rem;--mr:-4deg')+tile(TH,'--sx:5.5rem;--sy:-2rem;--sr:7deg;--mx:.9rem;--my:.2rem;--mr:3deg','v')+tile(IC,'width:8rem;margin-left:-4rem;--sx:-4rem;--sy:4.5rem;--sr:5deg;--mx:3rem;--my:1.8rem;--mr:-5deg','o')+'<span class="pill">Bundle &amp; save</span></div>'],
+['Kinetic type','Big centred headline with a rolling list of what you can order. No artwork needed.','ctr',
+ '<div><p class="k8">Custom pricing for your</p><div class="roll"><ul><li>Thumbnails</li><li>Game Icons</li><li>Renders</li><li>Profile Pictures</li><li>Social Banners</li><li>Ads &amp; Posters</li><li>Thumbnails</li></ul></div></div>'],
+['Cursor spotlight','Product chips sit dim until your cursor lights them up. It drifts on its own when idle.','',
+ '<div class="sgw" id="sgw"></div>'],
+['Delivery track','A PNG travels along a track from deposit to delivery. Answers "how long?" in the hero.','',
+ '<div class="trk"><div class="ln"><i class="fl"></i></div><b class="fc">PNG</b><div class="nd"><i></i>Deposit in<small>50% starts the work</small></div><div class="nd"><i style="animation-delay:2.8s"></i>Designing<small>Your brief, your style</small></div><div class="nd"><i style="animation-delay:5.6s"></i>Delivered<small>1&ndash;3 days</small></div></div>']
+];
+var out=document.getElementById('out'),nav=document.getElementById('nav'),h='';
+H.forEach(function(x,i){var n=('0'+(i+1)).slice(-2);nav.insertAdjacentHTML('beforeend','<a href="#h'+n+'">'+n+'</a>');
+ h+='<div class="lb" id="h'+n+'"><span class="n">'+n+'</span><b>'+x[0]+'</b><span>'+x[1]+'</span></div><section class="h '+x[2]+'" style="--g:'+(i%2?'20%':'80%')+'" aria-label="Hero option '+n+'">'+(x[4]?x[3]:'')+'<div class="c">'+(x[2].indexOf('ctr')>-1?copy()+(x[4]?'':x[3]):copy()+(x[4]?'':'<div>'+x[3]+'</div>'))+'</div>'+'</section>'});
+out.innerHTML=h;
+// 8: roll sits under the buttons area, so move it above the buttons for a centred layout
+var rl=out.querySelectorAll('.roll');rl.forEach(function(r){var w=r.parentNode;w.parentNode.querySelector('.page-text').insertAdjacentElement('afterend',w)});
+// real artwork when found (same file names as the pricing page), placeholders otherwise
+document.querySelectorAll('.t[data-s]').forEach(function(t){var u='/images/price-'+t.getAttribute('data-s').replace('youtube-banners','youtube-banners')+'-01.webp',im=new Image();im.onload=function(){t.style.backgroundImage='url('+u+')';t.classList.add('l')};im.src=u});
+// 3 tag
+var items=[['Thumbnails','game-thumbnails',30],['Game Icons','game-icons',20],['Game Logos','game-logos',15],['Renders','renders',25],['Profile Pictures','profile-pictures',15]],ti=0,tg=document.getElementById('tg');
+function tag(){var it=items[ti%items.length],v=usd(it[1],null);tg.classList.add('o');setTimeout(function(){tg.querySelector('b').textContent=it[0];tg.querySelector('strong').textContent=v===null?'Soon':money(v);tg.classList.remove('o')},250);ti++}
+tag();setInterval(tag,2600);
+// 5 receipt
+var rc=document.getElementById('rc'),rows=[['2\u00d7 Game Thumbnails','game-thumbnails',30,2],['1\u00d7 Game Icon','game-icons',20,1],['1\u00d7 Render','renders',25,1]],sum=0,r='<h4>Example estimate</h4>';
+rows.forEach(function(x,i){var v=usd(x[1],x[2])*x[3];sum+=v;r+='<div class="r" style="--i:'+i+'"><span>'+x[0]+'</span><span>'+money(v)+'</span></div>'});
+r+='<div class="r g" style="--i:3"><span>Bundle saving</span><span>applied</span></div><div class="tt"><span>Estimated total</span><b id="tot">$0.00</b></div>';rc.innerHTML=r;
+function count(){var t=document.getElementById('tot'),s=null;(function f(ts){s=s||ts;var p=Math.min(1,(ts-s)/1200);t.textContent=money(sum*p*p*(3-2*p));if(p<1)requestAnimationFrame(f)})(performance.now())}
+setTimeout(function(){count();setInterval(count,9000)},2800);
+// 9 spotlight
+var names=[['Thumbnails','1920 \u00d7 1080'],['Game Icons','1000 \u00d7 1000'],['Game Logos','PNG'],['Renders','1000 \u00d7 1000'],['Profile Pictures','1000 \u00d7 1000'],['YouTube Thumbnails','1920 \u00d7 1080'],['Social Banners','X, YouTube, Discord'],['Ads & Posters','PNG'],['Commission Sheets','1920 \u00d7 1080']],g='';
+names.forEach(function(n){g+='<div class="k">'+n[0]+'<small>'+n[1]+'</small></div>'});
+var sgw=document.getElementById('sgw');sgw.innerHTML='<div class="sg">'+g+'</div><div class="sg bt">'+g+'</div>';
+var hov=false,tt=0;sgw.parentNode.parentNode.addEventListener('pointermove',function(e){var b=sgw.getBoundingClientRect();hov=true;sgw.style.setProperty('--x',(e.clientX-b.left)+'px');sgw.style.setProperty('--y',(e.clientY-b.top)+'px')});
+sgw.parentNode.parentNode.addEventListener('pointerleave',function(){hov=false});
+setInterval(function(){if(hov)return;tt+=.03;var b=sgw.getBoundingClientRect();sgw.style.setProperty('--x',(b.width*(.5+.4*Math.sin(tt)))+'px');sgw.style.setProperty('--y',(b.height*(.5+.4*Math.sin(tt*1.7)))+'px')},40);
+})();
+</script>
+</body>
+</html>

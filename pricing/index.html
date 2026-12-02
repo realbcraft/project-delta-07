@@ -479,6 +479,177 @@
     .pc-specs-platforms li { display: inline-flex; align-items: center; gap: 0.35em; white-space: nowrap; }
     .pc-specs-platforms svg { display: block; width: 1em; height: 1em; flex: none; }
     @media (max-width: 40rem) { .pc-specs-platforms .pc-plat-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+    /* ===== Estimator mascot: the render stands behind the top edge of the summary frame =====
+       Layers (outside to inside): .est-mascot (cuts everything off below the frame edge) > .est-mascot-pop (comes up from
+       behind the frame, hides again while the frame is stuck) > .est-mascot-float (slow floating) > .est-mascot-tilt (leans
+       to the mouse and bounces when the total changes) > the picture. Sparkles and the glow sit next to the float layer.
+       Size: change --mascot (its width and height) below. The picture is shown in a square box, bottom aligned. */
+    .est-summary:has(> .est-mascot) { --mascot: 15rem; margin-top: calc(var(--mascot) - 0.4rem); }
+    @media (min-width: 960px) {
+      .est-summary:has(> .est-mascot) { --mascot: 12rem; margin-top: 0; }      /* narrow desktops: stays clear of the text above */
+    }
+    @media (min-width: 960px) and (max-width: 1199px) {
+      .pc-estimator:has(.est-mascot) .services-lead { max-width: 34rem; }   /* the heading sentence wraps before it reaches the figure */
+    }
+    @media (min-width: 1200px) {
+      .est-summary:has(> .est-mascot) { --mascot: 15rem; }
+    }
+    @media (max-width: 959px) {
+      .est-summary:has(> .est-mascot) { position: relative; }   /* wide screens already have position: sticky */
+    }
+    .est-mascot {
+      position: absolute;
+      right: 1.6rem;
+      bottom: calc(100% - 1px);            /* stands right on the top edge of the frame */
+      z-index: 2;
+      width: var(--mascot, 11.5rem);
+      aspect-ratio: 1 / 1;
+      clip-path: inset(-150% -80% 0 -80%); /* nothing shows below the frame edge; glow and sparkles may reach out the top and sides */
+      pointer-events: none;
+    }
+    .est-mascot-pop {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(104%);
+      transition: transform 0.35s ease-in, opacity 0.25s ease;
+    }
+    .est-mascot.is-in:not(.is-stuck) .est-mascot-pop {
+      opacity: 1;
+      transform: none;
+      transition: transform 0.9s cubic-bezier(0.2, 1.45, 0.4, 1) 0.1s, opacity 0.4s ease 0.1s;   /* springs up from behind the frame */
+    }
+    .est-mascot-glow {
+      position: absolute;
+      left: 50%;
+      bottom: 4%;
+      width: 135%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(var(--rgb-blue), 0.6), rgba(var(--rgb-blue), 0.18) 55%, rgba(var(--rgb-blue), 0) 100%);
+      transform: translateX(-50%);
+      animation: est-glow 4.2s ease-in-out infinite;
+    }
+    @keyframes est-glow {
+      0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(0.95); }
+      50%      { opacity: 0.95; transform: translateX(-50%) scale(1.07); }
+    }
+    .est-mascot-float {
+      position: absolute;
+      inset: 0 0 -16px 0;                  /* reaches 16px below the frame edge, so floating never shows the bottom of the picture */
+      transform-origin: 50% 100%;
+      animation: est-float 5.6s ease-in-out infinite;
+    }
+    @keyframes est-float {
+      0%, 100% { transform: translateY(0) rotate(-0.8deg); }
+      50%      { transform: translateY(-8px) rotate(0.8deg); }
+    }
+    .est-mascot-tilt {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 100%;
+      transform: translate3d(calc(var(--mx, 0) * 8px), calc(var(--my, 0) * 4px), 0) rotate(calc(var(--mx, 0) * 2.4deg));
+      transition: transform 0.28s ease-out;
+      pointer-events: auto;
+    }
+    .est-mascot-tilt img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: 50% 100%;
+      filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(var(--rgb-blue), 0.35));
+      user-select: none;
+      -webkit-user-drag: none;
+      transform-origin: 50% 100%;
+    }
+    .est-mascot-tilt:hover img { animation: est-wiggle 0.7s ease-in-out; }
+    @keyframes est-wiggle {
+      0%, 100% { rotate: 0deg; }
+      25%      { rotate: -2.6deg; }
+      60%      { rotate: 2.2deg; }
+    }
+    /* small twinkling stars around it */
+    .est-spark {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--s, 12px);
+      height: var(--s, 12px);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.9 6.2 5.8 11.1 12 12-6.2.9-11.1 5.8-12 12-.9-6.2-5.8-11.1-12-12C6.2 11.1 11.1 6.2 12 0Z' fill='%23dff0ff'/%3E%3C/svg%3E") center / contain no-repeat;
+      filter: drop-shadow(0 0 5px rgba(134, 197, 255, 0.95));
+      opacity: 0;
+      animation: est-twinkle var(--d, 3.4s) ease-in-out var(--delay, 0s) infinite;
+    }
+    @keyframes est-twinkle {
+      0%, 100% { opacity: 0;   transform: translateY(8px) scale(0.3) rotate(0deg); }
+      35%      { opacity: 1;   transform: translateY(-4px) scale(1) rotate(45deg); }
+      70%      { opacity: 0.7; transform: translateY(-14px) scale(0.65) rotate(90deg); }
+    }
+    /* the total just changed: the figure hops, the glow flares and a few stars fly out */
+    .est-mascot.is-pop .est-mascot-tilt { animation: est-hop 0.75s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    @keyframes est-hop {
+      0%   { scale: 1 1;       translate: 0 0; }
+      30%  { scale: 1.08 0.95; translate: 0 -14px; }
+      60%  { scale: 0.98 1.03; translate: 0 2px; }
+      100% { scale: 1 1;       translate: 0 0; }
+    }
+    .est-mascot.is-pop .est-mascot-glow { animation: est-flare 0.75s ease-out; }
+    @keyframes est-flare {
+      0%   { opacity: 0.6; transform: translateX(-50%) scale(0.95); }
+      30%  { opacity: 1;   transform: translateX(-50%) scale(1.3); }
+      100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+    }
+    .est-burst {
+      position: absolute;
+      left: 50%;
+      top: 60%;
+      width: 10px;
+      height: 10px;
+      margin: -5px 0 0 -5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff, #8cc4ff 60%, rgba(140, 196, 255, 0));
+      animation: est-burst 0.85s ease-out forwards;
+    }
+    @keyframes est-burst {
+      from { opacity: 1; transform: translate(0, 0) scale(1); }
+      to   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+    }
+    @media (max-width: 559px) {
+      .est-summary:has(> .est-mascot) { --mascot: 12rem; }
+      .est-mascot { right: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .est-mascot-pop, .est-mascot.is-in:not(.is-stuck) .est-mascot-pop { opacity: 1; transform: none; transition: none; }
+      .est-mascot-glow, .est-mascot-float, .est-spark, .est-mascot-tilt:hover img { animation: none; }
+      .est-mascot-glow { opacity: 0.7; }
+      .est-spark, .est-burst { display: none; }
+      .est-mascot-tilt { transition: none; }
+    }
+
+    /* ===== Hero figure: goes down behind the "Show prices in" switch so the legs are not cut off at the hero's edge =====
+       The script below measures how far the figure has to move (--hero-art-drop). The switch sits in front of it, and the
+       very bottom of the picture fades out, so whatever is left of the cut edge dissolves behind the switch.
+       Only on wide screens: below 1100px the figure is a faint backdrop. */
+    @media (min-width: 1101px) {
+      .pc-hero .pc-hero-visual {
+        -webkit-mask-image: none;       /* the hero's own bottom fade would cut the figure at the end of the hero */
+                mask-image: none;
+      }
+      .pc-hero .pc-hero-art {
+        translate: 0 var(--hero-art-drop, 0px);
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+                mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+      }
+      #catalogue .pc-currency { position: relative; z-index: 2; }       /* the switch stays in front of the figure */
+      /* The blue glow behind the figure used to stop in a hard edge where the hero ends (the hero's own bottom fade is off above).
+         Fade the glow itself out before the bottom, so it dissolves into the page and no blue band is left behind the switch. */
+      .pc-hero .pc-hero-visual::before {
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 88%);
+                mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 88%);
+      }
+    }
   </style>
 </head>
 <body>
@@ -679,10 +850,15 @@
 
     <!-- ===== HERO ===== -->
     <section class="page-hero pc-hero" aria-labelledby="page-title">
-      <!-- HERO ARTWORK: the rose-catching render (wide cut-out, transparent background) on the right, with a blue glow behind it,
-           a slow float and a few drifting sparkles. Swap the file in the <img> below to change it. -->
-      <div class="pc-hero-visual" aria-hidden="true">
-        <img class="pc-hero-art" src="/images/rose-catching.webp" alt="" width="1408" height="1012" decoding="async" fetchpriority="high">
+      <!-- HERO ARTWORK: the holding-robux render (cut-out, transparent background) on the right, with a blue glow behind it,
+           a slow float and a few drifting sparkles. It is the same picture as the figure on the order estimator below.
+           Swap the file in the <img> below to change it. -->
+      <div class="pc-hero-visual pc-hero-visual--cards" aria-hidden="true">
+        <!-- RISING PRODUCT CARDS (built by the script below from /pricing-data.js).
+             The old holding-robux render is kept here: to bring it back, delete the <div data-hero-rise> line and remove the comment marks around the <img>.
+        <img class="pc-hero-art" src="/images/holding-robux.webp" alt="" width="1000" height="1000" decoding="async" fetchpriority="high">
+        -->
+        <div class="pc-hero-rise" data-hero-rise></div>
       </div>
       <div class="container">
         <h1 id="page-title" class="page-title">Pricing<span class="pc-dot" aria-hidden="true"></span></h1>
@@ -965,7 +1141,24 @@
         </div>
         <div class="est" data-estimator data-reveal>
           <div class="est-panel" data-est-main></div>
-          <aside class="est-summary" data-est-summary aria-label="Your estimate"></aside>
+          <aside class="est-summary" data-est-summary aria-label="Your estimate">
+            <!-- Mascot: the holding-robux render (the same file as the hero) stands on the top edge of this frame (decorative). -->
+            <div class="est-mascot" data-est-mascot aria-hidden="true">
+              <div class="est-mascot-pop">
+                <span class="est-mascot-glow"></span>
+                <span class="est-spark" style="--x: 6%; --y: 24%; --s: 14px; --d: 3.4s; --delay: 0s"></span>
+                <span class="est-spark" style="--x: 84%; --y: 12%; --s: 18px; --d: 4.1s; --delay: 0.9s"></span>
+                <span class="est-spark" style="--x: 93%; --y: 50%; --s: 11px; --d: 3.1s; --delay: 1.7s"></span>
+                <span class="est-spark" style="--x: 0%; --y: 60%; --s: 10px; --d: 3.8s; --delay: 2.3s"></span>
+                <span class="est-spark" style="--x: 64%; --y: 2%; --s: 12px; --d: 4.4s; --delay: 0.4s"></span>
+                <div class="est-mascot-float">
+                  <div class="est-mascot-tilt">
+                    <img src="/images/holding-robux.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async" draggable="false" onerror="this.closest('[data-est-mascot]').remove()">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -1642,7 +1835,7 @@
         function curRead() { try { return window.localStorage.getItem(CUR_KEY); } catch (e) { return curMemory; } }
         function curWrite(v) { curMemory = v; try { window.localStorage.setItem(CUR_KEY, v); } catch (e) {} }
         var curNow = curRead();
-        if (CUR_MODES.indexOf(curNow) < 0) curNow = 'both';
+        if (CUR_MODES.indexOf(curNow) < 0) curNow = 'usd';   // default: USD
         document.documentElement.setAttribute('data-currency', curNow);
         var curButtons = [], curSegs = [];
         // Puts the sliding pill under the chosen option (it animates by itself once the control is ready)
@@ -3181,6 +3374,272 @@
 
       // Collapsed styles only apply once the script has run, so the answers never get stuck hidden.
       list.classList.add('is-ready');
+    })();
+  </script>
+
+  <script>
+    /* Estimator mascot: comes up from behind the frame, leans to the mouse, hops when the total changes,
+       and ducks behind the frame while the frame is stuck under the header (wide screens). */
+    (function () {
+      var mascot = document.querySelector('[data-est-mascot]');
+      if (!mascot) return;
+      var aside = mascot.parentNode;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // The picture file may have empty (transparent) space at its bottom: shift it down so the figure itself sits
+      // right on the frame edge (the clipping hides whatever goes below the edge)
+      var img = mascot.querySelector('img');
+      function trimBottom() {
+        try {
+          var w = img.naturalWidth, h = img.naturalHeight;
+          if (!w || !h) return;
+          var sc = Math.min(1, 400 / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var cx = cv.getContext('2d', { willReadFrequently: true });
+          cx.drawImage(img, 0, 0, cw, ch);
+          var d = cx.getImageData(0, 0, cw, ch).data, last = -1;
+          for (var y = ch - 1; y >= 0 && last < 0; y--) {
+            for (var x = 0; x < cw; x++) { if (d[(y * cw + x) * 4 + 3] > 12) { last = y; break; } }
+          }
+          if (last < 0) return;
+          img.style.transform = 'translateY(' + (((ch - 1 - last) / ch) * 100) + '%)';
+        } catch (e) { /* keep the CSS position */ }
+      }
+      if (img) { if (img.complete && img.naturalWidth) trimBottom(); else img.addEventListener('load', trimBottom); }
+
+      // 1) Comes up the first time the frame is on screen
+      if ('IntersectionObserver' in window && !calm) {
+        var seen = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) { mascot.classList.add('is-in'); seen.disconnect(); }
+        }, { threshold: 0.2 });
+        seen.observe(aside);
+      } else {
+        mascot.classList.add('is-in');
+      }
+
+      // 2) While the frame sticks under the header it would run into the header: the figure ducks behind the frame
+      var ticking = false;
+      function checkStuck() {
+        ticking = false;
+        var cs = getComputedStyle(aside);
+        var stuck = false;
+        if (cs.position === 'sticky') {
+          var top = parseFloat(cs.top) || 0;
+          stuck = aside.getBoundingClientRect().top <= top + 1.5;
+        }
+        mascot.classList.toggle('is-stuck', stuck);
+      }
+      function queue() { if (!ticking) { ticking = true; requestAnimationFrame(checkStuck); } }
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      checkStuck();
+
+      if (calm) return;
+
+      // 3) Leans a little towards the mouse (only with a mouse, only while the figure is on screen)
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        var px = 0, py = 0, pending = false;
+        var clamp = function (n) { return Math.max(-1, Math.min(1, n)); };
+        var lean = function () {
+          pending = false;
+          var r = mascot.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) return;
+          mascot.style.setProperty('--mx', clamp((px - (r.left + r.width / 2)) / 420).toFixed(3));
+          mascot.style.setProperty('--my', clamp((py - (r.top + r.height / 2)) / 320).toFixed(3));
+        };
+        document.addEventListener('pointermove', function (e) {
+          px = e.clientX; py = e.clientY;
+          if (!pending) { pending = true; requestAnimationFrame(lean); }
+        }, { passive: true });
+        document.documentElement.addEventListener('mouseleave', function () {
+          mascot.style.setProperty('--mx', '0'); mascot.style.setProperty('--my', '0');
+        });
+      }
+
+      // 4) The estimate changed (the estimator announces every update): hop, flare and a few stars
+      var last = null, popTimer = 0;
+      function burst() {
+        var pop = mascot.querySelector('.est-mascot-pop');
+        for (var i = 0; i < 9; i++) {
+          var a = (Math.PI * 2 * i) / 9 + Math.random() * 0.5;
+          var d = 46 + Math.random() * 46;
+          var s = document.createElement('span');
+          s.className = 'est-burst';
+          s.style.setProperty('--dx', Math.round(Math.cos(a) * d) + 'px');
+          s.style.setProperty('--dy', Math.round(Math.sin(a) * d * 0.8 - 18) + 'px');
+          pop.appendChild(s);
+          setTimeout(function (n) { n.remove(); }, 900, s);
+        }
+      }
+      document.addEventListener('bcraft:estimate', function () {
+        var est = window.BCRAFT_ESTIMATE;
+        var now = est ? est.pieces + '|' + est.usd : '';
+        if (last === null) { last = now; return; }     // the first report (page load) is not a change
+        if (now === last) return;
+        last = now;
+        if (!est || !mascot.classList.contains('is-in') || mascot.classList.contains('is-stuck')) return;
+        mascot.classList.remove('is-pop');
+        void mascot.offsetWidth;                       // restart the hop if it is already running
+        mascot.classList.add('is-pop');
+        burst();
+        clearTimeout(popTimer);
+        popTimer = setTimeout(function () { mascot.classList.remove('is-pop'); }, 800);
+      });
+    })();
+  </script>
+
+  <script>
+    /* Hero: a small version of the Products carousel below. It reads the real products (.pc-slide) from this page,
+       shows one at a time with a peek of the next, moves on by itself and pauses on hover.
+       The price comes from /pricing-data.js and follows the "Show prices in" switch. */
+    (function () {
+      var host = document.querySelector('[data-hero-rise]');
+      var D = window.PRICING_DATA;
+      var src = document.querySelectorAll('.pc-slide');
+      if (!host || !D || !D.prices || !src.length) return;
+      var STEP = 3600;                                     // milliseconds per product
+      function mode() { return document.documentElement.getAttribute('data-currency') === 'robux' ? 'robux' : 'usd'; }
+      function priceOf(k) {
+        var p = D.prices[k] || {};
+        if (typeof megaPriceLabel === 'function' && typeof megaPriceNumber === 'function') return megaPriceLabel(megaPriceNumber(p.usd), megaPriceNumber(p.robux), mode());
+        return p.usd ? '$' + p.usd : '';
+      }
+      function load(list) {                                // first picture that loads, or ''
+        return new Promise(function (res) {
+          (function next(i) {
+            if (i >= list.length) return res('');
+            if (!list[i]) return next(i + 1);
+            var im = new Image(); im.onload = function () { res(list[i]); }; im.onerror = function () { next(i + 1); }; im.src = list[i];
+          })(0);
+        });
+      }
+      Promise.all(Array.prototype.map.call(src, function (s) {
+        var img = s.querySelector('[data-pc-art]');
+        var info = {
+          key: s.getAttribute('data-product'),
+          name: (s.querySelector('.pc-name') || {}).textContent || '',
+          desc: (s.querySelector('.pc-desc') || {}).textContent || '',
+          chips: Array.prototype.map.call(s.querySelectorAll('.pc-specs li'), function (li) { return li.textContent.trim(); }).slice(0, 3),
+          hot: s.classList.contains('is-featured'),
+          href: (s.querySelector('.pc-button') || {}).href || '#catalogue'
+        };
+        return load(img ? [img.getAttribute('data-pc-art'), img.getAttribute('data-pc-fallback')] : []).then(function (u) { info.art = u; return u ? info : null; });
+      })).then(function (found) {
+        var items = found.filter(Boolean);
+        if (items.length < 2) return;
+        var mini = document.createElement('div'), view = document.createElement('div'), track = document.createElement('div'), dots = document.createElement('div');
+        mini.className = 'pc-mini'; view.className = 'pc-mini-view'; track.className = 'pc-mini-track'; dots.className = 'pc-mini-dots';
+        mini.setAttribute('aria-hidden', 'true');
+        items.forEach(function (it, n) {
+          var s = document.createElement('div'); s.className = 'pc-mini-slide'; s.setAttribute('data-k', it.key); s.setAttribute('data-n', n);
+          var a = document.createElement('div'); a.className = 'pc-mini-art';
+          var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = it.art; a.appendChild(im);
+          if (it.hot) { var bd = document.createElement('span'); bd.className = 'pc-mini-badge'; bd.textContent = 'Popular'; a.appendChild(bd); }
+          var b = document.createElement('div'); b.className = 'pc-mini-body';
+          var nm = document.createElement('h3'); nm.className = 'pc-mini-name'; nm.textContent = it.name;
+          var ds = document.createElement('p'); ds.className = 'pc-mini-desc'; ds.textContent = it.desc;
+          var ch = document.createElement('ul'); ch.className = 'pc-mini-chips';
+          it.chips.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ch.appendChild(li); });
+          var buy = document.createElement('div'); buy.className = 'pc-mini-buy';
+          var pr = document.createElement('span'); pr.className = 'pc-mini-price'; pr.innerHTML = 'From <b></b>';
+          var go = document.createElement('span'); go.className = 'pc-mini-go'; go.textContent = 'Commission \u2192';
+          buy.appendChild(pr); buy.appendChild(go);
+          b.appendChild(nm); b.appendChild(ds); b.appendChild(ch); b.appendChild(buy);
+          s.appendChild(a); s.appendChild(b); track.appendChild(s);
+          var d = document.createElement('i'); dots.appendChild(d);
+        });
+        view.appendChild(track); mini.appendChild(view); mini.appendChild(dots); host.appendChild(mini);
+        function prices() { track.querySelectorAll('.pc-mini-slide').forEach(function (s) { s.querySelector('.pc-mini-price b').textContent = priceOf(s.getAttribute('data-k')); }); }
+        prices();
+        new MutationObserver(prices).observe(document.documentElement, { attributes: true, attributeFilter: ['data-currency'] });
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function lightDot(n) {                               // the dot of the product that is about to be shown fills up
+          Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.remove('is-on'); if (i === n) { void d.offsetWidth; d.classList.add('is-on'); } });
+        }
+        function mark() {                                    // the first slide in the track is the active one
+          var first = track.firstElementChild;
+          track.querySelectorAll('.pc-mini-slide').forEach(function (s) { s.classList.toggle('is-active', s === first); });
+        }
+        mark(); lightDot(0);
+        if (calm) return;
+        var gap = parseFloat(getComputedStyle(track).columnGap) || 14.4, busy = false, hold = false, visible = true, timer = null, left = STEP, last = 0;
+        function advance() {
+          if (busy) return; busy = true;
+          var shift = track.firstElementChild.offsetWidth + gap;
+          lightDot(+track.children[1].getAttribute('data-n'));
+          track.style.transition = 'transform 0.8s cubic-bezier(0.6, 0, 0.2, 1)';
+          track.style.transform = 'translateX(-' + shift + 'px)';
+          track.firstElementChild.classList.remove('is-active');
+          setTimeout(function () {
+            track.style.transition = 'none'; track.style.transform = 'none';
+            track.appendChild(track.firstElementChild);       // the card that left goes to the back of the line
+            mark(); busy = false;
+          }, 820);
+        }
+        // a simple clock: counts down only while visible and not hovered
+        setInterval(function () {
+          if (!visible || hold || document.hidden) return;
+          left -= 100;
+          if (left <= 0) { left = STEP; advance(); }
+        }, 100);
+        mini.addEventListener('mouseenter', function () { hold = true; host.classList.add('is-hold'); });
+        mini.addEventListener('mouseleave', function () { hold = false; host.classList.remove('is-hold'); });
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (e) { visible = e[0].isIntersecting; host.classList.toggle('is-off', !visible); }).observe(host);
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    /* Hero figure: moves down until its bottom edge is behind the middle of the "Show prices in" switch under the hero. */
+    (function () {
+      var art = document.querySelector('.pc-hero-art');
+      var pill = document.querySelector('#catalogue .pc-seg');
+      var visual = art && art.parentNode;
+      if (!art || !pill || !visual) return;
+      var wide = window.matchMedia('(min-width: 1101px)');
+
+      // The picture file may have empty (transparent) space at its bottom. Measure it, so it is the figure itself
+      // (not the empty part of the file) that ends behind the switch.
+      var emptyBottom = 0;      // as a fraction of the picture's height
+      function measureEmpty() {
+        try {
+          var w = art.naturalWidth, h = art.naturalHeight;
+          if (!w || !h) return;
+          var sc = Math.min(1, 400 / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var cx = cv.getContext('2d', { willReadFrequently: true });
+          cx.drawImage(art, 0, 0, cw, ch);
+          var d = cx.getImageData(0, 0, cw, ch).data, last = -1;
+          for (var y = ch - 1; y >= 0 && last < 0; y--) {
+            for (var x = 0; x < cw; x++) { if (d[(y * cw + x) * 4 + 3] > 12) { last = y; break; } }
+          }
+          if (last >= 0) emptyBottom = (ch - 1 - last) / ch;
+        } catch (e) { emptyBottom = 0; }      // pixels cannot be read: use the bottom of the file
+        place();
+      }
+
+      function place() {
+        if (!wide.matches) { art.style.removeProperty('--hero-art-drop'); return; }
+        art.style.setProperty('--hero-art-drop', '0px');
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        // the bottom of the figure now (measured from the layout, so the slow floating does not disturb it)
+        var artBottom = visual.getBoundingClientRect().top + y + art.offsetTop + art.offsetHeight * (1 - emptyBottom);
+        var p = pill.getBoundingClientRect();
+        var pillMiddle = p.top + y + p.height / 2;
+        art.style.setProperty('--hero-art-drop', Math.max(0, Math.round(pillMiddle - artBottom)) + 'px');
+      }
+      place();
+      if (art.complete && art.naturalWidth) measureEmpty(); else art.addEventListener('load', measureEmpty);
+      window.addEventListener('load', place);
+      window.addEventListener('resize', place);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+      setTimeout(place, 1400);       // once more after the page has faded in
     })();
   </script>
 </body>

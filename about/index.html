@@ -373,11 +373,14 @@
 
     <!-- ===== 3. A GLIMPSE OF MY WORK =====
          The cards are built by script.js from WORK_ITEMS, using the ids listed
-         in data-glimpse-grid. They come in pairs, one wide piece next to one
-         square piece (1 Game Thumbnails + 6 Renders, 2 YouTube Thumbnail +
-         4 Game Icons), so each row lines up. They use the same artwork files
-         as work.html and open in the same full-size viewer. To show other
-         pieces, change the ids but keep the wide / square pairs. -->
+         in data-glimpse-grid. The columns are the same as on work.html (the
+         .portfolio-grid: 1 column on phones, 2 on tablets, 3 on desktop, each
+         piece at its real shape), and the cards open in the same full-size
+         viewer. Six pieces fill three columns evenly: they go down the columns
+         in order, so keep them in pairs of one wide piece and one square piece
+         (1 Game Thumbnail + 6 Render, 2 YouTube Thumbnail + 4 Game Icon,
+         9 Game Thumbnail + 26 Profile Picture). To show other pieces, change
+         the ids but keep the pairs. -->
     <section class="section about-glimpse" aria-labelledby="glimpse-title">
       <div class="container">
         <div class="section-head" data-reveal>
@@ -385,7 +388,7 @@
           <p class="about-section-lead">A few pieces from the portfolio. Click one to see it full size.</p>
         </div>
 
-        <div class="glimpse-grid" data-glimpse-grid="1,6,2,4"></div>
+        <div class="portfolio-grid" data-glimpse-grid="1,6,2,4,9,26"></div>
         <noscript><p class="portfolio-empty">The gallery needs JavaScript to display.</p></noscript>
 
         <div class="work-footer" data-reveal>

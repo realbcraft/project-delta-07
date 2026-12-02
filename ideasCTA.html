@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten creative “Commission me” sections</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@property --sx{syntax:"<percentage>";inherits:false;initial-value:30%}
+@property --sy{syntax:"<percentage>";inherits:false;initial-value:30%}
+@property --p{syntax:"<integer>";inherits:true;initial-value:0}
+:root{--bg:#060a14;--text:#f1f5fc;--muted:#9aa8c0;--accent:#3aa0f0;--green:#2fd68f;--line:rgba(200,210,226,.14);
+ --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.55 var(--body);padding:0 1.25rem 4rem}
+a{color:inherit;text-decoration:none}
+.intro{max-width:64rem;margin:0 auto;padding:4rem 0 2.5rem}
+.intro h1{font:800 clamp(2.1rem,5vw,3.4rem)/1.03 var(--display);letter-spacing:-.02em;max-width:40rem}
+.intro p{margin-top:.9rem;color:var(--muted);max-width:38rem}
+.item{max-width:64rem;margin:0 auto 3.4rem}
+.item h2{font:800 1.25rem/1.2 var(--display)}
+.item .note{color:var(--muted);font-size:.95rem;margin:.2rem 0 1rem;max-width:44rem}
+.item .note b{color:var(--text);font-weight:700}
+.stage{position:relative;overflow:hidden;isolation:isolate;min-height:24rem;display:grid;align-items:center;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#0e1b36,#070d1b)}
+.cp{position:relative;z-index:5;padding:2.5rem 2.2rem;max-width:30rem}
+.ctr{justify-items:center;text-align:center}.ctr .cp{max-width:34rem}
+.cp h3{font:800 clamp(1.8rem,4.2vw,2.8rem)/1.04 var(--display);letter-spacing:-.025em}
+.cp p{margin-top:.7rem;color:#c6d3ee}
+.btn{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.4rem;padding:.95rem 1.9rem;border-radius:999px;font:800 1.02rem var(--body);background:linear-gradient(180deg,#6fc0ff,#2f93ec);color:#03111f;box-shadow:0 10px 26px -10px rgba(58,160,240,.9),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .3s cubic-bezier(.3,1.4,.4,1)}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.w{background:#fff;color:#0a1226;box-shadow:none}
+.im{position:relative;display:block;overflow:hidden;background:linear-gradient(135deg,#1e4fa8,#0b1d44)}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rd{border-radius:10px;border:1px solid rgba(255,255,255,.16)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glass{background:rgba(7,13,27,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:20px;border:1px solid var(--line)}
+
+/* 1 snap together: pieces fly in and lock into a grid */
+.v1{position:absolute;right:2rem;top:50%;width:46%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.v1 .im{aspect-ratio:4/3;animation:snap 8s cubic-bezier(.3,1.3,.4,1) infinite;animation-delay:calc(var(--i)*.18s)}
+@keyframes snap{0%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.6);opacity:0}16%{opacity:1}30%{transform:none}33%{transform:scale(1.05)}36%,86%{transform:none;opacity:1}96%,100%{transform:scale(.94);opacity:0}}
+
+/* 2 orbit: pieces circle behind a glass panel */
+.v2{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 32s linear infinite}
+.v2 .t{position:absolute;left:0;top:0;transform:rotate(var(--a)) translateX(11.5rem) rotate(calc(var(--a)*-1))}
+.v2 .t div{width:6.4rem;aspect-ratio:4/3;margin:-2.4rem 0 0 -3.2rem;animation:spin 32s linear infinite reverse}
+
+/* 3 prints dropping onto a pile */
+.v3{position:absolute;right:0;top:0;bottom:0;width:44%}
+.pr{position:absolute;left:50%;top:50%;width:10.5rem;aspect-ratio:4/5;margin:-6.6rem 0 0 -5.25rem;padding:.45rem .45rem 1.5rem;background:#f4f1ea;border-radius:4px;box-shadow:0 14px 26px -10px #000;animation:pd 9s ease infinite;animation-delay:calc(var(--i)*.55s)}
+.pr .im{height:100%}
+@keyframes pd{0%{transform:translateY(-140%) rotate(var(--r0));opacity:0}6%{opacity:1}14%{transform:translate(var(--dx),0) rotate(var(--r))}17%{transform:translate(var(--dx),-3%) rotate(var(--r))}20%,84%{transform:translate(var(--dx),0) rotate(var(--r))}94%,100%{transform:translate(170%,-10%) rotate(18deg);opacity:0}}
+
+/* 4 spotlight roaming over a wall of art */
+.v4{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:.35rem;padding:.35rem}
+.v4::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 11rem at var(--sx) var(--sy),transparent 0,rgba(4,8,18,.94) 100%);animation:sl 11s ease-in-out infinite}
+@keyframes sl{0%,100%{--sx:18%;--sy:30%}25%{--sx:78%;--sy:28%}50%{--sx:62%;--sy:76%}75%{--sx:24%;--sy:72%}}
+
+/* 5 a floor of artwork rolling towards you */
+.v5{position:absolute;left:0;right:0;bottom:0;height:64%;perspective:420px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 38%);mask-image:linear-gradient(transparent,#000 38%)}
+.pl{position:absolute;left:-35%;right:-35%;bottom:-25%;height:260%;transform-origin:50% 100%;transform:rotateX(64deg)}
+.pg{display:grid;grid-template-columns:repeat(8,1fr);gap:1rem;animation:fwd 10s linear infinite}
+.pg .im{aspect-ratio:4/3;border-radius:8px}
+@keyframes fwd{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.v5::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:2;background:linear-gradient(90deg,transparent,var(--accent),transparent);box-shadow:0 0 24px 4px rgba(58,160,240,.6)}
+.s5 .cp{align-self:start;padding-top:2.2rem}
+
+/* 6 a brief being typed */
+.s6{grid-template-columns:1fr 1fr}
+.win{margin:2rem;padding:0 0 1.2rem;border-radius:14px;border:1px solid var(--line);background:#0a1226;box-shadow:0 20px 40px -20px #000}
+.win b{display:flex;gap:.4rem;padding:.7rem .9rem;border-bottom:1px solid var(--line)}.win b i{width:.6rem;height:.6rem;border-radius:50%;background:rgba(255,255,255,.2)}
+.win label{display:block;padding:1rem 1.1rem .4rem;color:var(--muted);font-size:.8rem;font-weight:700}
+.ty{display:block;margin:0 1.1rem;overflow:hidden;white-space:nowrap;width:0;font:500 .95rem ui-monospace,Menlo,Consolas,monospace;border-right:2px solid var(--accent);animation:typ 10s steps(35,end) infinite,blink .8s step-end infinite}
+@keyframes typ{0%,6%{width:0}38%,88%{width:35ch}96%,100%{width:0}}
+@keyframes blink{50%{border-color:transparent}}
+.sent{display:inline-flex;align-items:center;gap:.4rem;margin:1rem 1.1rem 0;padding:.4rem .9rem;border-radius:999px;background:rgba(47,214,143,.16);border:1px solid rgba(47,214,143,.6);color:#7af3bf;font-weight:700;font-size:.85rem;opacity:0;animation:sn 10s ease infinite}
+@keyframes sn{0%,42%{opacity:0;transform:translateY(8px)}48%,88%{opacity:1;transform:none}94%,100%{opacity:0}}
+
+/* 7 a render bar that fills, then the button arrives */
+.bar{width:min(100%,26rem);margin:1.6rem auto 0;text-align:left;animation:rp 8s ease-in-out infinite}
+@keyframes rp{0%{--p:0}55%,92%{--p:100}100%{--p:0}}
+.bar span{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#c6d3ee}
+.bar em{font-style:normal;counter-reset:n var(--p)}.bar em::after{content:counter(n) "%"}
+.tr{height:.8rem;margin-top:.5rem;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.tr i{display:block;height:100%;width:calc(var(--p)*1%);border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--green));box-shadow:0 0 18px rgba(58,160,240,.7)}
+.pops{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem}
+.pops .im{width:5.2rem;aspect-ratio:4/3;opacity:0}
+@keyframes pp0{0%,14%{opacity:0;transform:scale(.6) translateY(10px)}20%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:scale(.8)}}@keyframes pp1{0%,25%{opacity:0;transform:scale(.6) translateY(10px)}31%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:scale(.8)}}@keyframes pp2{0%,36%{opacity:0;transform:scale(.6) translateY(10px)}42%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:scale(.8)}}@keyframes pp3{0%,47%{opacity:0;transform:scale(.6) translateY(10px)}53%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:scale(.8)}}
+.pops .im:nth-child(1){animation:pp0 8s ease infinite}.pops .im:nth-child(2){animation:pp1 8s ease infinite}.pops .im:nth-child(3){animation:pp2 8s ease infinite}.pops .im:nth-child(4){animation:pp3 8s ease infinite}
+.s7 .btn{animation:bs 8s cubic-bezier(.3,1.4,.4,1) infinite}
+@keyframes bs{0%,56%{opacity:0;transform:translateY(12px) scale(.9)}64%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+
+/* 8 stickers floating round the button, they spread out on hover */
+.sk{position:absolute;z-index:4;left:var(--x);top:var(--y);padding:.45rem 1rem;border-radius:999px;background:var(--b);color:var(--f,#fff);font:800 .9rem var(--body);rotate:var(--r);box-shadow:0 10px 20px -10px #000;animation:bob var(--t) ease-in-out infinite;transition:translate .6s cubic-bezier(.3,1.3,.4,1)}
+@keyframes bob{50%{transform:translateY(-.8rem)}}
+.s8:hover .sk{translate:var(--hx) var(--hy)}
+
+/* 9 a contact sheet that "develops" frame by frame */
+.s9{grid-template-columns:1fr 1.15fr;background:radial-gradient(60% 80% at 80% 50%,rgba(255,60,60,.12),transparent 70%),linear-gradient(160deg,#150d14,#0a0710)}
+.v9{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;padding:1.5rem 1.8rem 1.5rem 0}
+.v9 .im{aspect-ratio:4/3;border-radius:4px;animation:dv 8s ease-in-out infinite;animation-delay:calc(var(--i)*.35s)}
+.v9 .im::after{content:attr(data-n);position:absolute;left:.3rem;bottom:.2rem;font:700 .6rem ui-monospace,monospace;color:#ffb3b3;text-shadow:0 1px 2px #000}
+@keyframes dv{0%,6%{filter:grayscale(1) brightness(.3) blur(5px)}24%,76%{filter:none}94%,100%{filter:grayscale(1) brightness(.3) blur(5px)}}
+
+/* 10 curtains opening on the stage */
+.v10{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:.35rem;padding:.35rem;opacity:.55}
+.s10 .cp{z-index:2}
+.cr{position:absolute;top:0;bottom:0;width:50.4%;z-index:8;background:linear-gradient(90deg,rgba(0,0,0,.45),transparent 22%,rgba(0,0,0,.3) 50%,transparent 78%,rgba(0,0,0,.45)),repeating-linear-gradient(90deg,#2b1b66 0 2.1rem,#3d2a8a 2.1rem 4.2rem);animation:ct 10s cubic-bezier(.7,0,.3,1) infinite}
+.cr.l{left:0;--o:-102%;border-right:3px solid #6fc0ff}.cr.r{right:0;--o:102%;border-left:3px solid #6fc0ff}
+@keyframes ct{0%,10%{transform:none}30%,70%{transform:translateX(var(--o))}90%,100%{transform:none}}
+.vl{position:absolute;left:0;right:0;top:0;height:2.2rem;z-index:9;background:linear-gradient(#1b1142,#2b1b66);border-bottom:3px solid #6fc0ff;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+
+@media(max-width:760px){.s6,.s9{grid-template-columns:1fr}.v1,.v3{opacity:.4;width:80%}.v2 .t{transform:rotate(var(--a)) translateX(8rem) rotate(calc(var(--a)*-1))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.ty{width:35ch}.sent,.pops .im,.s7 .btn{opacity:1}.cr{display:none}}
+</style>
+</head>
+<body>
+<header class="intro"><h1>Ten creative “Commission me” sections</h1><p>Each one is built around an idea made with CSS: pieces that snap together, orbit, drop, get lit up, roll toward you, get typed, rendered, stuck on, developed or revealed. Tell me which ones you want and where they go.</p></header>
+
+<section class="item"><h2>Snap together</h2><p class="note"><b>Good for:</b> Home. Your pieces fly in from all sides and lock into a grid, then loop.</p>
+ <div class="stage"><div class="cp"><h3>Every piece fits your brand.</h3><p>Thumbnails, icons and logos that match.</p><a class="btn" href="#">Commission Me</a></div><div class="v1" data-d="snap"></div></div></section>
+<section class="item"><h2>Orbit</h2><p class="note"><b>Good for:</b> Services. Your work circles behind a frosted panel with the button.</p>
+ <div class="stage ctr" style="min-height:27rem"><div class="v2" data-d="orbit"></div><div class="cp glass"><h3>Your idea, in orbit.</h3><p>Pick a product and I’ll make it real.</p><a class="btn" href="#">Commission Me</a></div></div></section>
+<section class="item"><h2>Prints on a pile</h2><p class="note"><b>Good for:</b> About or Contact. Printed pieces drop onto a pile one after another, then get swept away.</p>
+ <div class="stage"><div class="cp"><h3>Fresh off the press.</h3><p>Every commission is made for you.</p><a class="btn" href="#">Start your order</a></div><div class="v3" data-d="prints"></div></div></section>
+<section class="item"><h2>Spotlight</h2><p class="note"><b>Good for:</b> the end of the Work page. A moving light lights up pieces of a dark wall.</p>
+ <div class="stage ctr" style="min-height:26rem"><div class="v4" data-d="spot"></div><div class="cp glass"><h3>Want to be next on the wall?</h3><a class="btn" href="#">Commission Me</a></div></div></section>
+<section class="item"><h2>Rolling floor</h2><p class="note"><b>Good for:</b> a bold last section. Artwork rolls toward you across a glowing horizon.</p>
+ <div class="stage s5 ctr" style="min-height:28rem"><div class="v5"><div class="pl"><div class="pg" data-d="floor"></div></div></div><div class="cp"><h3>Step onto the grid.</h3><a class="btn" href="#">Commission Me</a></div></div></section>
+<section class="item"><h2>Typed brief</h2><p class="note"><b>Good for:</b> Contact. A mock message types itself out, “sends”, and shows how easy it is.</p>
+ <div class="stage s6"><div class="cp"><h3>Just tell me your idea.</h3><p>One sentence is enough to start.</p><a class="btn" href="#">Start your order</a></div>
+  <div class="win"><b><i></i><i></i><i></i></b><label>Your idea</label><span class="ty">I need a thumbnail for my obby game</span><span class="sent">✓ Sent, I’ll reply soon</span></div></div></section>
+<section class="item"><h2>Render bar</h2><p class="note"><b>Good for:</b> Pricing. A progress bar fills, pieces pop up as it passes, then the button arrives at 100%.</p>
+ <div class="stage s7 ctr"><div class="cp"><h3>Rendering your idea…</h3><div class="bar"><span>Almost there <em></em></span><div class="tr"><i></i></div></div><div class="pops" data-d="pops"></div><a class="btn" href="#">Commission Me</a></div></div></section>
+<section class="item"><h2>Stickers</h2><p class="note"><b>Good for:</b> a fun last section. Stickers bob around the button and spread out when you hover.</p>
+ <div class="stage s8 ctr" style="min-height:26rem"><div class="cp"><h3>Made your way.</h3><p>Custom, clean and quick.</p><a class="btn" href="#">Commission Me</a></div>
+  <span class="sk" style="--x:8%;--y:16%;--b:#2f93ec;--r:-8deg;--t:4s;--hx:-1.4rem;--hy:-1rem">Fast</span><span class="sk" style="--x:76%;--y:12%;--b:#fff;--f:#0a1226;--r:6deg;--t:5s;--hx:1.4rem;--hy:-1rem">1–3 days</span>
+  <span class="sk" style="--x:6%;--y:66%;--b:#8b7cff;--r:5deg;--t:4.6s;--hx:-1.4rem;--hy:1rem">Custom</span><span class="sk" style="--x:78%;--y:68%;--b:#2fd68f;--f:#04251a;--r:-6deg;--t:5.4s;--hx:1.4rem;--hy:1rem">USD or Robux</span>
+  <span class="sk" style="--x:30%;--y:84%;--b:#ff8a3d;--f:#1c1004;--r:-3deg;--t:4.2s;--hx:0;--hy:1.2rem">Clean</span><span class="sk" style="--x:58%;--y:6%;--b:#0a1226;--r:3deg;--t:5.2s;--hx:0;--hy:-1.2rem">Open now</span></div></section>
+<section class="item"><h2>Contact sheet</h2><p class="note"><b>Good for:</b> Work or Services. Frames “develop” from dark and blurred to sharp, one after another.</p>
+ <div class="stage s9"><div class="cp"><h3>Let’s develop your idea.</h3><p>From rough sketch to finished piece.</p><a class="btn" href="#">Commission Me</a></div><div class="v9" data-d="sheet"></div></div></section>
+<section class="item"><h2>Curtains</h2><p class="note"><b>Good for:</b> the big finish of Home. Velvet curtains open on your call to action, then close again.</p>
+ <div class="stage s10 ctr" style="min-height:26rem"><div class="v10" data-d="stage"></div><div class="cp"><h3>The show starts with you.</h3><p>Tell me what to create.</p><a class="btn w" href="#">Commission Me</a></div><i class="vl"></i><div class="cr l"></div><div class="cr r"></div></div></section>
+
+<script>
+const IM=["/images/price-game-thumbnails-01.webp","/images/price-youtube-thumbnails-01.webp","/images/price-renders-01.webp","/images/price-ads-posters-01.webp","/images/work/featured-gfx-01.webp","/images/work/portfolio-thumbnail-01.webp","/images/mega-menu/all-graphics.webp","/images/mega-menu/game-thumbnails.webp","/images/mega-menu/youtube-thumbnails.webp","/images/mega-menu/profile-pictures.webp"];
+const TONE=["#1e4fa8,#0b1d44","#4b3fb3,#171244","#127a8a,#08202c","#2c6fd1,#10305f","#5a4aa8,#1a1a4a"];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function im(i,c){const s=document.createElement("span"),g=new Image();s.className="im "+(c||"");g.alt="";g.onerror=()=>g.remove();g.src=IM[i%IM.length];s.style.background="linear-gradient(135deg,"+TONE[i%5]+")";s.appendChild(g);return s}
+const B={
+ snap(d){for(let i=0;i<6;i++){const m=im(i,"rd");m.style.setProperty("--i",i);m.style.setProperty("--x",rnd(-14,14)+"rem");m.style.setProperty("--y",rnd(-10,10)+"rem");m.style.setProperty("--r",rnd(-40,40)+"deg");d.appendChild(m)}},
+ orbit(d){for(let i=0;i<7;i++){const t=document.createElement("div"),c=document.createElement("div");t.className="t";t.style.setProperty("--a",(i*360/7)+"deg");c.appendChild(im(i,"rd"));c.firstChild.style.cssText+="width:100%;height:100%;display:block;aspect-ratio:4/3";t.appendChild(c);d.appendChild(t)}},
+ prints(d){for(let i=0;i<5;i++){const p=document.createElement("div");p.className="pr";p.style.setProperty("--i",i);p.style.setProperty("--r",rnd(-9,9)+"deg");p.style.setProperty("--r0",rnd(-40,40)+"deg");p.style.setProperty("--dx",rnd(-2.2,2.2)+"rem");p.appendChild(im(i+2));d.appendChild(p)}},
+ spot(d){for(let i=0;i<10;i++)d.appendChild(im(i))},
+ floor(d){for(let i=0;i<56;i++)d.appendChild(im(i,"rd"))},
+ pops(d){for(let i=0;i<4;i++)d.appendChild(im(i+3,"rd"))},
+ sheet(d){for(let i=0;i<8;i++){const m=im(i+1);m.style.setProperty("--i",i);m.dataset.n=String(i+1).padStart(2,"0")+"A";d.appendChild(m)}},
+ stage(d){for(let i=0;i<10;i++)d.appendChild(im(i+2))}
+};
+document.querySelectorAll("[data-d]").forEach(d=>B[d.dataset.d](d));
+</script>
+</body>
+</html>
