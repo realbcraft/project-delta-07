@@ -650,6 +650,33 @@
                 mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 88%);
       }
     }
+
+    /* ===== Product cards: "What's covered" button + popover (built by the script above the pricing script) =====
+       The popover opens inside the card (the cards clip anything that sticks out). Text lives in CARD_INFO in that script. */
+    .pc-info { position: relative; }
+    .pc-info-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.28rem 0.8rem 0.28rem 0.32rem; border: 1px solid rgba(var(--rgb-blue), 0.3); border-radius: 999px; background: rgba(var(--rgb-blue), 0.08); color: var(--color-text-muted); font: inherit; font-size: 0.8rem; font-weight: 700; line-height: 1.2; cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease; }
+    .pc-info-q { display: grid; place-items: center; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: rgba(var(--rgb-blue), 0.24); color: var(--color-accent-bright); font-size: 0.74rem; font-weight: 800; line-height: 1; }
+    .pc-info-btn:hover, .pc-info.is-open .pc-info-btn { border-color: var(--color-accent-bright); background: rgba(var(--rgb-blue), 0.16); color: var(--color-text); }
+    .pc-info-btn:focus-visible, .pc-info-link:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 2px; }
+    .pc-info-pop { position: absolute; z-index: 6; left: 0; right: 0; bottom: calc(100% + 0.5rem); max-height: 19rem; overflow: auto; padding: 0.9rem 1rem 0.95rem; border: 1px solid rgba(var(--rgb-blue), 0.4); border-radius: 14px; background: linear-gradient(180deg, #101a36, #0a1024); box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.95); cursor: default; animation: pc-info-in 0.22s ease both; }
+    .pc-info-pop[hidden] { display: none; }
+    @keyframes pc-info-in { from { opacity: 0; transform: translateY(6px); } }
+    .pc-info-h { margin: 0 0 0.35rem; color: var(--color-text); font-size: 0.8rem; font-weight: 800; }
+    .pc-info-h:not(:first-child) { margin-top: 0.75rem; }
+    .pc-info-list { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+    .pc-info-list li { display: flex; align-items: flex-start; gap: 0.5rem; color: #c3cde0; font-size: 0.86rem; line-height: 1.4; }
+    .pc-info-list li::before { content: ""; flex: none; width: 0.9em; height: 0.9em; margin-top: 0.22em; -webkit-mask: var(--pc-info-icon) center / contain no-repeat; mask: var(--pc-info-icon) center / contain no-repeat; }
+    .pc-info-list.is-yes { --pc-info-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    .pc-info-list.is-yes li::before { background-color: var(--color-accent-bright); }
+    .pc-info-list.is-no { --pc-info-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 4 8 8M12 4l-8 8' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"); }
+    .pc-info-list.is-no li { color: var(--color-text-muted); }
+    .pc-info-list.is-no li::before { background-color: rgba(255, 255, 255, 0.42); }
+    .pc-info-free { margin: 0.8rem 0 0; padding-top: 0.7rem; border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--color-text-muted); font-size: 0.8rem; line-height: 1.45; }
+    .pc-info-free strong { color: #7ff0b8; font-weight: 700; }
+    .pc-info-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.7rem; color: var(--color-accent-bright); font-size: 0.86rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+    .pc-info-link:hover { text-decoration-thickness: 2px; }
+    @media (pointer: coarse) { .pc-info-btn { padding-block: 0.4rem; } }
+    @media (prefers-reduced-motion: reduce) { .pc-info-pop { animation: none; } .pc-info-btn { transition: none; } }
   </style>
 </head>
 <body>
@@ -850,16 +877,6 @@
 
     <!-- ===== HERO ===== -->
     <section class="page-hero pc-hero" aria-labelledby="page-title">
-      <!-- HERO ARTWORK: the holding-robux render (cut-out, transparent background) on the right, with a blue glow behind it,
-           a slow float and a few drifting sparkles. It is the same picture as the figure on the order estimator below.
-           Swap the file in the <img> below to change it. -->
-      <div class="pc-hero-visual pc-hero-visual--cards" aria-hidden="true">
-        <!-- RISING PRODUCT CARDS (built by the script below from /pricing-data.js).
-             The old holding-robux render is kept here: to bring it back, delete the <div data-hero-rise> line and remove the comment marks around the <img>.
-        <img class="pc-hero-art" src="/images/holding-robux.webp" alt="" width="1000" height="1000" decoding="async" fetchpriority="high">
-        -->
-        <div class="pc-hero-rise" data-hero-rise></div>
-      </div>
       <div class="container">
         <h1 id="page-title" class="page-title">Pricing<span class="pc-dot" aria-hidden="true"></span></h1>
         <p class="page-text">
@@ -1514,6 +1531,120 @@
       </div>
     </div>
   </footer>
+
+  <!-- Product cards: "What’s covered" button and popover. Runs before the pricing script so the carousel treats the new buttons like the rest.
+       EDIT THE TEXT HERE ONLY (CARD_INFO). Every card uses the same three parts: Covers, Not included, then the free extras and a link to the add-ons.
+       The "Extra characters (up to N in total)" numbers match CHARACTER_LIMITS in the estimator. -->
+  <script>
+    (function () {
+      var CARD_INFO = {
+        'game-thumbnails':    { covers: ['Composed scene built around your game', '1 character'],                              not: ['Extra characters (up to 3 in total)', 'Roblox page mockup'] },
+        'game-icons':         { covers: ['Icon designed to stay clear at small sizes', '1 character'],                          not: ['Extra characters (up to 2 in total)', 'Roblox page mockup'] },
+        'game-logos':         { covers: ['Text logo for your game'],                                                            not: ['Characters or scene art', 'Roblox page mockup'] },   // no character limit is listed for logos yet
+        'renders':            { covers: ['1 polished render of your character', 'Plain background'],                           not: ['More than 1 character per render'] },
+        'profile-pictures':   { covers: ['1 character', 'Simple background'],                                                   not: ['More than 1 character per picture'] },
+        'youtube-thumbnails': { covers: ['Custom thumbnail for your video', '1 character'],                                     not: ['Extra characters (up to 2 in total)'] },
+        'youtube-banners':    { covers: ['Banner made in the right size for each platform', '1 character'],                     not: ['Extra characters (up to 2 in total)'] },
+        'ads-posters':        { covers: ['Custom ad or poster artwork', 'Plain background', '1 character'],                      not: ['Extra characters (up to 2 in total)'] },
+        'commission-sheets':  { covers: ['Layout and styling of your sheet', '1 character'],                                     not: ['More than 1 character per sheet', 'Writing your prices (send them as text)'] }
+      };
+      var FREE_EXTRAS = 'PSD file, transparent background, extra file formats, logo or username.';
+      var ARROW = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      function make(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+      }
+      function makeList(items, cls) {
+        var ul = make('ul', 'pc-info-list ' + cls);
+        items.forEach(function (t) { ul.appendChild(make('li', '', t)); });
+        return ul;
+      }
+
+      var open = null;   // { wrap, btn, pop }
+      function closeInfo(returnFocus) {
+        if (!open) return;
+        open.pop.hidden = true;
+        open.btn.setAttribute('aria-expanded', 'false');
+        open.wrap.classList.remove('is-open');
+        if (returnFocus) open.btn.focus();
+        open = null;
+      }
+      function openInfo(entry) {
+        closeInfo(false);
+        entry.pop.hidden = false;
+        entry.btn.setAttribute('aria-expanded', 'true');
+        entry.wrap.classList.add('is-open');
+        open = entry;
+      }
+
+      document.querySelectorAll('.pc-slide[data-product]').forEach(function (slide) {
+        var id = slide.getAttribute('data-product'), info = CARD_INFO[id];
+        var specs = slide.querySelector('.pc-body .pc-specs');
+        if (!info || !specs) return;
+        var name = slide.querySelector('.pc-name').textContent.trim();
+
+        var wrap = make('div', 'pc-info');
+        var btn = make('button', 'pc-info-btn');
+        btn.type = 'button';
+        btn.id = 'pc-info-btn-' + id;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', 'pc-info-' + id);
+        btn.setAttribute('aria-label', 'What\u2019s covered: ' + name);
+        var q = make('span', 'pc-info-q', '?');
+        q.setAttribute('aria-hidden', 'true');
+        btn.appendChild(q);
+        btn.appendChild(make('span', '', 'What\u2019s covered'));
+
+        var pop = make('div', 'pc-info-pop');
+        pop.id = 'pc-info-' + id;
+        pop.hidden = true;
+        pop.setAttribute('role', 'region');
+        pop.setAttribute('aria-labelledby', btn.id);
+        pop.appendChild(make('p', 'pc-info-h', 'Covers'));
+        pop.appendChild(makeList(info.covers, 'is-yes'));
+        pop.appendChild(make('p', 'pc-info-h', 'Not included'));
+        pop.appendChild(makeList(info.not, 'is-no'));
+        var free = make('p', 'pc-info-free');
+        free.appendChild(make('strong', '', 'Free on request: '));
+        free.appendChild(document.createTextNode(FREE_EXTRAS));
+        pop.appendChild(free);
+        var link = make('a', 'pc-info-link');
+        link.href = '#estimate';
+        link.innerHTML = 'See add-ons in the estimator ' + ARROW;
+        pop.appendChild(link);
+
+        wrap.appendChild(btn);
+        wrap.appendChild(pop);
+        specs.insertAdjacentElement('afterend', wrap);
+
+        var entry = { wrap: wrap, btn: btn, pop: pop };
+        btn.addEventListener('click', function () { if (open === entry) closeInfo(false); else openInfo(entry); });
+        pop.addEventListener('pointerdown', function (e) { e.stopPropagation(); });   // a swipe that starts on the text must not drag the carousel
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeInfo(false);
+          if (window.bcraftOpenAddons) window.bcraftOpenAddons(id);
+          else { var s = document.getElementById('estimate'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+
+        // moving to another product closes it
+        if ('MutationObserver' in window) {
+          new MutationObserver(function () { if (open === entry && !slide.classList.contains('is-active')) closeInfo(false); })
+            .observe(slide, { attributes: true, attributeFilter: ['class'] });
+        }
+      });
+
+      document.addEventListener('pointerdown', function (e) { if (open && !open.wrap.contains(e.target)) closeInfo(false); });
+      document.addEventListener('keydown', function (e) {
+        if (!open) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeInfo(true); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') closeInfo(false);
+      });
+    })();
+  </script>
 
   <!-- Pricing page only. The three things you will edit are right here:
        COMMISSION_STATUS ("open", "limited" or "closed"), PRICES (set usd and robux as text;
@@ -2372,6 +2503,17 @@
           showEstimate();
           showToast(name, a.getAttribute('href'));
         });
+        // "See add-ons in the estimator" on a product's "What's covered" popover: adds that product, opens the add-ons and scrolls to them
+        window.bcraftOpenAddons = function (id) {
+          var name = addProduct(id);
+          setAddonsOpen(true);
+          addCard.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+          addCard.classList.remove('is-nudge');
+          void addCard.offsetWidth;
+          addCard.classList.add('is-nudge');
+          window.setTimeout(function () { addCard.classList.remove('is-nudge'); }, 3600);
+          if (name) showToast(name, '/contact/?product=' + encodeURIComponent(id));
+        };
 
         // ---- The right side: slots that are filled again on every change ----
         var sumTitle = el('h3', 'est-sum-title');
@@ -3490,108 +3632,6 @@
     })();
   </script>
 
-  <script>
-    /* Hero: a small version of the Products carousel below. It reads the real products (.pc-slide) from this page,
-       shows one at a time with a peek of the next, moves on by itself and pauses on hover.
-       The price comes from /pricing-data.js and follows the "Show prices in" switch. */
-    (function () {
-      var host = document.querySelector('[data-hero-rise]');
-      var D = window.PRICING_DATA;
-      var src = document.querySelectorAll('.pc-slide');
-      if (!host || !D || !D.prices || !src.length) return;
-      var STEP = 3600;                                     // milliseconds per product
-      function mode() { return document.documentElement.getAttribute('data-currency') === 'robux' ? 'robux' : 'usd'; }
-      function priceOf(k) {
-        var p = D.prices[k] || {};
-        if (typeof megaPriceLabel === 'function' && typeof megaPriceNumber === 'function') return megaPriceLabel(megaPriceNumber(p.usd), megaPriceNumber(p.robux), mode());
-        return p.usd ? '$' + p.usd : '';
-      }
-      function load(list) {                                // first picture that loads, or ''
-        return new Promise(function (res) {
-          (function next(i) {
-            if (i >= list.length) return res('');
-            if (!list[i]) return next(i + 1);
-            var im = new Image(); im.onload = function () { res(list[i]); }; im.onerror = function () { next(i + 1); }; im.src = list[i];
-          })(0);
-        });
-      }
-      Promise.all(Array.prototype.map.call(src, function (s) {
-        var img = s.querySelector('[data-pc-art]');
-        var info = {
-          key: s.getAttribute('data-product'),
-          name: (s.querySelector('.pc-name') || {}).textContent || '',
-          desc: (s.querySelector('.pc-desc') || {}).textContent || '',
-          chips: Array.prototype.map.call(s.querySelectorAll('.pc-specs li'), function (li) { return li.textContent.trim(); }).slice(0, 3),
-          hot: s.classList.contains('is-featured'),
-          href: (s.querySelector('.pc-button') || {}).href || '#catalogue'
-        };
-        return load(img ? [img.getAttribute('data-pc-art'), img.getAttribute('data-pc-fallback')] : []).then(function (u) { info.art = u; return u ? info : null; });
-      })).then(function (found) {
-        var items = found.filter(Boolean);
-        if (items.length < 2) return;
-        var mini = document.createElement('div'), view = document.createElement('div'), track = document.createElement('div'), dots = document.createElement('div');
-        mini.className = 'pc-mini'; view.className = 'pc-mini-view'; track.className = 'pc-mini-track'; dots.className = 'pc-mini-dots';
-        mini.setAttribute('aria-hidden', 'true');
-        items.forEach(function (it, n) {
-          var s = document.createElement('div'); s.className = 'pc-mini-slide'; s.setAttribute('data-k', it.key); s.setAttribute('data-n', n);
-          var a = document.createElement('div'); a.className = 'pc-mini-art';
-          var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = it.art; a.appendChild(im);
-          if (it.hot) { var bd = document.createElement('span'); bd.className = 'pc-mini-badge'; bd.textContent = 'Popular'; a.appendChild(bd); }
-          var b = document.createElement('div'); b.className = 'pc-mini-body';
-          var nm = document.createElement('h3'); nm.className = 'pc-mini-name'; nm.textContent = it.name;
-          var ds = document.createElement('p'); ds.className = 'pc-mini-desc'; ds.textContent = it.desc;
-          var ch = document.createElement('ul'); ch.className = 'pc-mini-chips';
-          it.chips.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ch.appendChild(li); });
-          var buy = document.createElement('div'); buy.className = 'pc-mini-buy';
-          var pr = document.createElement('span'); pr.className = 'pc-mini-price'; pr.innerHTML = 'From <b></b>';
-          var go = document.createElement('span'); go.className = 'pc-mini-go'; go.textContent = 'Commission \u2192';
-          buy.appendChild(pr); buy.appendChild(go);
-          b.appendChild(nm); b.appendChild(ds); b.appendChild(ch); b.appendChild(buy);
-          s.appendChild(a); s.appendChild(b); track.appendChild(s);
-          var d = document.createElement('i'); dots.appendChild(d);
-        });
-        view.appendChild(track); mini.appendChild(view); mini.appendChild(dots); host.appendChild(mini);
-        function prices() { track.querySelectorAll('.pc-mini-slide').forEach(function (s) { s.querySelector('.pc-mini-price b').textContent = priceOf(s.getAttribute('data-k')); }); }
-        prices();
-        new MutationObserver(prices).observe(document.documentElement, { attributes: true, attributeFilter: ['data-currency'] });
-        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        function lightDot(n) {                               // the dot of the product that is about to be shown fills up
-          Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.remove('is-on'); if (i === n) { void d.offsetWidth; d.classList.add('is-on'); } });
-        }
-        function mark() {                                    // the first slide in the track is the active one
-          var first = track.firstElementChild;
-          track.querySelectorAll('.pc-mini-slide').forEach(function (s) { s.classList.toggle('is-active', s === first); });
-        }
-        mark(); lightDot(0);
-        if (calm) return;
-        var gap = parseFloat(getComputedStyle(track).columnGap) || 14.4, busy = false, hold = false, visible = true, timer = null, left = STEP, last = 0;
-        function advance() {
-          if (busy) return; busy = true;
-          var shift = track.firstElementChild.offsetWidth + gap;
-          lightDot(+track.children[1].getAttribute('data-n'));
-          track.style.transition = 'transform 0.8s cubic-bezier(0.6, 0, 0.2, 1)';
-          track.style.transform = 'translateX(-' + shift + 'px)';
-          track.firstElementChild.classList.remove('is-active');
-          setTimeout(function () {
-            track.style.transition = 'none'; track.style.transform = 'none';
-            track.appendChild(track.firstElementChild);       // the card that left goes to the back of the line
-            mark(); busy = false;
-          }, 820);
-        }
-        // a simple clock: counts down only while visible and not hovered
-        setInterval(function () {
-          if (!visible || hold || document.hidden) return;
-          left -= 100;
-          if (left <= 0) { left = STEP; advance(); }
-        }, 100);
-        mini.addEventListener('mouseenter', function () { hold = true; host.classList.add('is-hold'); });
-        mini.addEventListener('mouseleave', function () { hold = false; host.classList.remove('is-hold'); });
-        if ('IntersectionObserver' in window) {
-          new IntersectionObserver(function (e) { visible = e[0].isIntersecting; host.classList.toggle('is-off', !visible); }).observe(host);
-        }
-      });
-    })();
-  </script>
 
   <script>
     /* Hero figure: moves down until its bottom edge is behind the middle of the "Show prices in" switch under the hero. */

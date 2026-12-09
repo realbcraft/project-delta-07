@@ -283,7 +283,7 @@ const MOUSE_LIGHT = true;
 const SEASON_MODE = "auto";
 const SEASON_WINDOWS = {
   halloween: { from: [10, 10],  to: [10, 31] },
-  christmas: { from: [12, 10],  to: [12, 26] },
+  christmas: { from: [12, 15],  to: [12, 26] },
   summer:    { from: [6, 1],   to: [8, 31] }
 };
 const SEASON_YEAR = new Date().getFullYear();
