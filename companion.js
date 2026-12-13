@@ -39,7 +39,7 @@
   var VISIT_KEY = "sx-pal-visits";                         // visit count (one small number)
   var BEST_KEY = "sx-pal-best";                            // best score of "Catch the pixel"
   var SS_COUNTED = "sx-pal-counted", SS_GREETED = "sx-pal-greeted", SS_DISMISS = "sx-pal-dismiss", SS_QUIET = "sx-pal-quiet";
-  var SEASON_DECO = { 9: "halloween-ghosts", 11: "christmas-aurora" };   // first-visit decoration when nothing is saved (month 0-11)
+  var SEASON_DECO = { halloween: "halloween-ghosts", christmas: "christmas-aurora" };   // first-visit decoration when nothing is saved (follows the site season)
 
   // Where the sibling files live (same folder as this script)
   var cs = document.currentScript || document.querySelector("script[src*='companion.js']");
@@ -52,10 +52,7 @@
   var MENU = [
     { label: "Say something", icon: "\uD83D\uDCAC", act: "quip" },
     { label: "High five", icon: "\u270B", act: "five" },
-    { label: "Design roulette", icon: "\uD83C\uDFB2", act: "roll" },
     { label: "Catch the pixel", icon: "\uD83C\uDFAF", act: "game" },
-    { label: "What should I order?", icon: "\uD83D\uDED2", act: "quiz" },
-    { label: "Confetti!", icon: "\uD83C\uDF89", act: "party" },
     { label: "Cursor pal", icon: "\u2728", act: "sparkle", fineOnly: true },
     { label: "Mute comments", icon: "\uD83D\uDD07", act: "mute" }
   ];
@@ -130,14 +127,13 @@
     }
     function seasonKey() {
       var a = (document.documentElement.getAttribute("data-season") || (document.body && document.body.getAttribute("data-season")) || "").toLowerCase();
-      var k = null, m;
+      var k = null;
       if (a) {
         if (/hallo|spook/.test(a)) k = "halloween";
         else if (/christ|xmas/.test(a)) k = "christmas";
-      } else {
-        m = new Date().getMonth();
-        k = m === 9 ? "halloween" : m === 11 ? "christmas" : null;
       }
+      // No data-season on the page = no season (SEASON_MODE "none", or another season): always the classic blue.
+      // (It used to fall back to the calendar month, so December stayed red even with the season off.)
       return k && SEASONS[k] ? k : null;
     }
     function quipPool() {
@@ -337,13 +333,17 @@
 
     // Same avatar decoration the visitor picked on the socials page (or the seasonal one on a first visit)
     var saved = lsGet(DECO_KEY);
-    var decoId = saved === "none" ? null : (saved || SEASON_DECO[new Date().getMonth()] || null);
     var decoSet = false;                                     // true once the socials picker has told us what is active
-    if (decoId && /^[a-z0-9-]+$/i.test(decoId)) {
-      probe(["/images/decorations/socials-deco-" + decoId], ["webp", "gif"], function (src) {
-        if (src && !decoSet) { deco.src = src; deco.hidden = false; }
-      });
+    function loadSeasonDeco() {
+      var decoId = saved === "none" ? null : (saved || SEASON_DECO[seasonKey()] || null);
+      if (decoId && /^[a-z0-9-]+$/i.test(decoId)) {
+        probe(["/images/decorations/socials-deco-" + decoId], ["webp", "gif"], function (src) {
+          if (src && !decoSet && deco.hidden) { deco.src = src; deco.hidden = false; }
+        });
+      }
     }
+    loadSeasonDeco();
+    window.addEventListener("load", loadSeasonDeco);          // script.js may set data-season after this file ran
     // On the socials page the picker announces every change, so the picture follows it live
     window.addEventListener("sx-deco-change", function (e) {
       var d = (e && e.detail) || {};

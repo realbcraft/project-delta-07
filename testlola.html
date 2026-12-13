@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News card: 5 ways to show a wide banner</title>
+  <style>
+    :root {
+      --bg: #070d1f; --surface: #0b1330; --text: #eef3ff; --muted: #9fb0d4;
+      --blue: 74, 163, 255; --orange: 255, 138, 61; --line: rgba(74, 163, 255, 0.25);
+      --ratio: 1430 / 366;                      /* the real banner shape (about 3.9 : 1) */
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 2.5rem 1.2rem 5rem; background: radial-gradient(ellipse at 50% -10%, #14224d, var(--bg) 60%); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 66rem; margin: 0 auto; }
+    h1 { margin: 0 0 0.4rem; font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: -0.02em; }
+    h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+    .lead, .note, .caption { margin: 0 0 1.2rem; color: var(--muted); max-width: 48rem; }
+    .caption { margin: 1rem 0 0; font-size: 0.9rem; } .caption b { color: var(--text); }
+    .lead code { color: #cfe3ff; }
+    .block { margin: 0 0 3.4rem; }
+    .step { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; margin-right: 0.5rem; border-radius: 50%; background: rgb(var(--orange)); color: #1a0a02; font-size: 0.9rem; font-weight: 800; }
+
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+    .tag { padding: 0.2rem 0.65rem; border-radius: 8px; background: rgb(var(--orange)); color: #1a0a02; font-weight: 800; }
+    .pill { padding: 0.18rem 0.7rem; border-radius: 999px; border: 1px solid rgba(var(--blue), 0.5); background: rgba(var(--blue), 0.1); color: #8fc8ff; font-weight: 700; }
+    .btns { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .btn { padding: 0.7rem 1.3rem; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; transition: transform 0.2s, background-color 0.2s; }
+    .btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.12); }
+    .btn.primary { border-color: transparent; background: linear-gradient(180deg, #2f8bff, #0f62d6); box-shadow: 0 10px 24px -12px rgba(var(--blue), 0.9); }
+    .banner { display: block; width: 100%; height: 100%; }
+
+    /* ---------- 1. Newest post: big card, the banner fades into the card ---------- */
+    .big { position: relative; display: grid; min-height: 18rem; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: 0 30px 60px -40px #000; }
+    .big .art { position: absolute; inset: 0 0 0 36%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 44%); mask-image: linear-gradient(90deg, transparent, #000 44%); }
+    .big .art img { object-fit: cover; object-position: 100% 50%; transform: scale(1.15); transform-origin: 100% 50%; transition: transform 1s ease; }   /* only the picture content is moved to the right: Santa, mug and moon */
+    .big:hover .art img { transform: scale(1.22); }
+    .big .body { position: relative; z-index: 1; align-self: center; max-width: 37rem; padding: 2.2rem 2.4rem; }
+    .big h3 { margin: 0 0 0.6rem; font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.08; letter-spacing: -0.03em; }
+    .big .sum { margin: 0 0 1.4rem; color: var(--muted); max-width: 32rem; }
+
+    /* ---------- 2. Older posts: the list rows of the news page ---------- */
+    .list { display: grid; gap: 1rem; }
+    .row { position: relative; display: flex; align-items: center; gap: 1.2rem; min-height: 9.3rem; padding: 1rem 1.2rem 1rem 2rem; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); transition: border-color 0.25s, transform 0.25s; }
+    .row:hover { border-color: rgba(var(--blue), 0.6); transform: translateX(3px); }
+    .thumb { position: relative; flex: none; width: 11.9rem; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; }
+    .row .text { flex: 1; min-width: 0; }
+    .row h4 { margin: 0 0 0.25rem; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.02em; }
+    .row p { margin: 0; color: var(--muted); }
+    .arrow { flex: none; color: #8fc8ff; font-size: 1.3rem; }
+    .ph { display: grid; place-items: center; width: 100%; height: 100%; color: rgba(255, 255, 255, 0.9); font-weight: 800; font-size: 0.8rem; text-align: center; }
+    .ph.a { background: linear-gradient(135deg, #1a8f2a, #0b1a14); } .ph.b { background: linear-gradient(135deg, #2c5aa8, #101b3a); } .ph.c { background: linear-gradient(135deg, #e0701a, #2a1236); }
+
+    /* the 3 ways to show the thin banner in a row */
+    #rows[data-mode="strip"] .xmas .thumb { aspect-ratio: var(--ratio); align-self: center; }
+    #rows[data-mode="crop"] .xmas .thumb img { object-fit: cover; object-position: 88% 50%; }
+    #rows[data-mode="fade"] .xmas { padding-left: 0; }
+    #rows[data-mode="fade"] .xmas .thumb { align-self: stretch; width: 22rem; aspect-ratio: auto; margin: -1rem 0; border: 0; border-radius: 0; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent); mask-image: linear-gradient(90deg, #000 62%, transparent); }
+    #rows[data-mode="fade"] .xmas .thumb img { object-fit: cover; object-position: 100% 50%; transform: scale(1.5); transform-origin: 100% 50%; }   /* same box as before, the content is moved so Santa sits in the solid part */
+    #rows[data-mode="fade"] .xmas .text { margin-left: -2rem; position: relative; }
+
+    .switch { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 1.4rem; padding: 0.3rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.03); }
+    .switch button { padding: 0.5rem 0.95rem; border: 0; border-radius: 10px; background: none; color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
+    .switch button[aria-pressed="true"] { background: rgba(var(--blue), 0.2); color: var(--text); box-shadow: inset 0 0 0 1px rgba(var(--blue), 0.5); }
+
+    @media (max-width: 760px) {
+      .big .art { inset: 0; opacity: 0.45; -webkit-mask-image: linear-gradient(0deg, transparent, #000); mask-image: linear-gradient(0deg, transparent, #000); }
+      .big .body { padding: 1.6rem; }
+      .row { flex-wrap: wrap; padding: 1rem; } .thumb { width: 100%; } .arrow { display: none; }
+      #rows[data-mode="strip"] .xmas .thumb { width: 100%; }
+      #rows[data-mode="fade"] .xmas { padding: 1rem; } #rows[data-mode="fade"] .xmas .thumb { width: 100%; margin: 0; aspect-ratio: var(--ratio); -webkit-mask-image: none; mask-image: none; } #rows[data-mode="fade"] .xmas .text { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Christmas news post: fade-in look</h1>
+  <p class="lead">Your choice, the banner that fades into the card. First the post while it is the newest one (big card, zoomed on Santa), then how it sits in the normal list of older news like the ones on your news page. Your real banner is used when <code>images/christmas-popup-01.webp</code> sits next to this page; until then a stand-in banner is drawn.</p>
+
+  <section class="block">
+    <h2><span class="step">1</span>While it is the newest post (big card)</h2>
+    <p class="note">The picture stays on the right side of the card and melts into the background, as before. Only its content is moved, so Santa (with the mug and the moon) is in view and the lettering is mostly hidden.</p>
+    <article class="big">
+      <div class="art"><img class="banner" alt="Christmas sale: 20% off"></div>
+      <div class="body">
+        <div class="meta"><span class="tag">Latest</span><span class="pill">Promotions</span><span>December 13, 2026</span></div>
+        <h3>🎄 The Christmas Sale is here: 20% Off!</h3>
+        <p class="sum">Treat yourself (or your game) this Christmas! My Christmas sale is live with 20% off until December 26th. Santa has approved it.</p>
+        <div class="btns"><button class="btn primary">Read more</button><button class="btn">Commission Me</button></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="block">
+    <h2><span class="step">2</span>Once it is no longer the newest (list row, like your older posts)</h2>
+    <p class="note">The rows below copy the look of your news page (small picture left, label and date, title, text, arrow). The first row is the Christmas post. Switch between three ways to place the wide banner in such a row:</p>
+    <div class="switch" role="group" aria-label="Banner look in the list row">
+      <button type="button" data-set="fade" aria-pressed="true">A. Fade-in (matches the big card)</button>
+      <button type="button" data-set="crop" aria-pressed="false">B. Zoomed thumbnail</button>
+      <button type="button" data-set="strip" aria-pressed="false">C. Thin strip</button>
+    </div>
+    <div class="list" id="rows" data-mode="fade">
+      <a class="row xmas">
+        <div class="thumb"><img class="banner" alt="Christmas sale: 20% off"></div>
+        <div class="text">
+          <div class="meta"><span class="pill">Promotions</span><span>December 13, 2026</span></div>
+          <h4>🎄 The Christmas Sale is here: 20% Off!</h4>
+          <p>Treat yourself (or your game) this Christmas! My Christmas sale is live with 20% off until December 26th. Santa has approved it.</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="row">
+        <div class="thumb"><div class="ph a">$5 off (stand-in)</div></div>
+        <div class="text">
+          <div class="meta"><span class="pill">Promotions</span><span>October 22, 2026</span></div>
+          <h4>New Client Offer: Get $5.00 Off Your First Commission!</h4>
+          <p>We're introducing a special welcome offer for new Bcraft Designs clients! New clients can receive $5.00 or 1.500 Robux off their first eligible commission!</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="row">
+        <div class="thumb"><div class="ph b">Website (stand-in)</div></div>
+        <div class="text">
+          <div class="meta"><span class="pill">Announcements</span><span>October 20, 2026</span></div>
+          <h4>my brand new website is live</h4>
+          <p>my work, pricing, client reviews and contact details are all in one place now. Better than ever!</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="row">
+        <div class="thumb"><div class="ph c">Halloween (stand-in)</div></div>
+        <div class="text">
+          <div class="meta"><span class="pill">Promotions</span><span>October 2026</span></div>
+          <h4>20% Off Everything Halloween Sale</h4>
+          <p>Everything is 20% off during my Halloween sale, which runs until October 31st.</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+    <p class="caption" id="caption"></p>
+  </section>
+</div>
+<script>
+  /* Your banner file. Save it next to this page, or put the full path here. */
+  var BANNER = "images/christmas-popup-01.webp";
+
+  /* Stand-in banner (drawn in code) that is used until the real file is found */
+  var FALLBACK = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1430 366">' +
+    '<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0a1233"/><stop offset=".6" stop-color="#16265e"/><stop offset="1" stop-color="#3a1020"/></linearGradient></defs>' +
+    '<rect width="1430" height="366" fill="url(#g)"/>' +
+    '<circle cx="1010" cy="70" r="62" fill="#c9ccd6" opacity=".85"/>' +
+    '<g fill="#fff" opacity=".7"><circle cx="90" cy="60" r="3"/><circle cx="300" cy="300" r="4"/><circle cx="640" cy="50" r="3"/><circle cx="860" cy="320" r="3"/><circle cx="1200" cy="260" r="4"/></g>' +
+    '<text x="170" y="150" font-family="Impact,Arial Black,sans-serif" font-size="120" fill="#fff">CHRISTMAS SALE</text>' +
+    '<text x="250" y="305" font-family="Impact,Arial Black,sans-serif" font-size="150" fill="#e8ecf8">20% OFF</text>' +
+    '<rect x="1000" y="170" width="90" height="100" rx="14" fill="#e03a3a"/><rect x="1090" y="195" width="26" height="46" rx="12" fill="none" stroke="#e03a3a" stroke-width="12"/>' +
+    '<circle cx="1260" cy="190" r="86" fill="#d92c2c"/><circle cx="1260" cy="215" r="58" fill="#f5e6d8"/><path d="M1180 150q80-120 160 0z" fill="#d92c2c"/><circle cx="1260" cy="85" r="18" fill="#fff"/>' +
+    '</svg>');
+
+  var imgs = document.querySelectorAll("img.banner");
+  var probe = new Image();
+  probe.onload = function () { imgs.forEach(function (i) { i.src = BANNER; }); };
+  probe.onerror = function () { imgs.forEach(function (i) { i.src = FALLBACK; }); };
+  imgs.forEach(function (i) { i.src = FALLBACK; });      /* show something right away */
+  probe.src = BANNER;
+</script>
+<script>
+  var captions = {
+    fade: "<b>A. Fade-in:</b> the picture stays at the left edge of the row and melts into the card, as before. Only its content is moved, so Santa and the mug are in view instead of the lettering.",
+    crop: "<b>B. Zoomed thumbnail:</b> a normal 16:9 thumbnail like the other posts, filled by the banner with Santa in view. Same size as the rest, but the text part of the banner is cropped away.",
+    strip: "<b>C. Thin strip:</b> the whole banner, uncropped, as a thin thumbnail. Everything stays readable but it is small and the row looks emptier next to the others."
+  };
+  var rows = document.getElementById("rows"), cap = document.getElementById("caption");
+  function setMode(m) {
+    rows.setAttribute("data-mode", m);
+    document.querySelectorAll(".switch button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === m)); });
+    cap.innerHTML = captions[m];
+  }
+  document.querySelectorAll(".switch button").forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.set); }); });
+  setMode("fade");
+</script>
+</body>
+</html>

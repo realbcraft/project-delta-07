@@ -393,26 +393,26 @@
     .pc-bundles-save[hidden] { display: none; }
 
     .tc-grid { --t: 74, 163, 255; --tc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-      display: grid; grid-template-columns: 1fr 1.22fr 1fr; gap: 1.2rem; align-items: center; max-width: 74rem; margin-inline: auto; padding-block: 0.6rem; }
+      display: grid; grid-template-columns: 1fr 1.22fr 1fr; gap: 1rem; align-items: center; max-width: 60rem; margin-inline: auto; padding-block: 0.5rem; }
 
     /* ---- Card ---- */
-    .tc-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; background: var(--color-surface); box-shadow: 0 30px 60px -38px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04); transition: transform 0.25s var(--tc-ease); }
+    .tc-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; background: var(--color-surface); box-shadow: 0 30px 60px -38px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04); transition: transform 0.25s var(--tc-ease); }
     /* Hover: the card only lifts a little, nothing else changes (mouse devices only) */
     @media (hover: hover) { .tc-card:hover { transform: translateY(-4px); } }
 
     /* Featured card: bigger (it is taller than the other two), with a soft violet border and a faint violet tint */
-    .tc-card.is-popular { --t: 150, 115, 255; --u: 1.25rem; border: 1px solid transparent;
+    .tc-card.is-popular { --t: 150, 115, 255; --u: 1.05rem; border: 1px solid transparent;
       background: linear-gradient(180deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0) 45%) padding-box, linear-gradient(var(--color-surface), var(--color-surface)) padding-box, linear-gradient(145deg, rgba(196, 174, 255, 0.7), rgba(120, 92, 230, 0.4) 55%, rgba(160, 120, 255, 0.5)) border-box;
       box-shadow: 0 40px 80px -44px rgba(120, 90, 230, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
 
     /* ---- Artwork collage ---- */
-    .tc-stage { position: relative; height: 12.5rem; background: radial-gradient(ellipse 75% 90% at 50% 125%, rgba(var(--t), 0.32), transparent 70%), rgba(255, 255, 255, 0.02); }
-    .tc-card.is-popular .tc-stage { height: 18rem; background: radial-gradient(ellipse 80% 90% at 50% 125%, rgba(139, 92, 246, 0.3), transparent 70%), rgba(255, 255, 255, 0.02); }
-    .tc-tile { --th: 6.2rem; position: absolute; z-index: var(--z, 2); top: 54%; left: calc(50% + var(--dx, 0) * var(--u, 1rem)); width: min(calc(var(--th) * var(--ar, 1.6)), 8.8rem); aspect-ratio: var(--ar, 1.6); overflow: hidden;
+    .tc-stage { position: relative; height: 10.2rem; background: radial-gradient(ellipse 75% 90% at 50% 125%, rgba(var(--t), 0.32), transparent 70%), rgba(255, 255, 255, 0.02); }
+    .tc-card.is-popular .tc-stage { height: 14.4rem; background: radial-gradient(ellipse 80% 90% at 50% 125%, rgba(139, 92, 246, 0.3), transparent 70%), rgba(255, 255, 255, 0.02); }
+    .tc-tile { --th: 5rem; position: absolute; z-index: var(--z, 2); top: 54%; left: calc(50% + var(--dx, 0) * var(--u, 1rem)); width: min(calc(var(--th) * var(--ar, 1.6)), 7.1rem); aspect-ratio: var(--ar, 1.6); overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; background: rgba(var(--t), 0.3); box-shadow: 0 16px 24px -10px rgba(0, 0, 0, 0.85);
       transform: translate(-50%, -50%) rotate(calc(var(--r, 0) * 1deg)) scale(var(--sc, 1)); transition: transform 0.35s var(--tc-ease);
       animation: tc-deal 0.45s var(--tc-ease) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
-    .tc-card.is-popular .tc-tile { --th: 8.8rem; width: min(calc(var(--th) * var(--ar, 1.6)), 12.2rem); box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.85); }
+    .tc-card.is-popular .tc-tile { --th: 7.1rem; width: min(calc(var(--th) * var(--ar, 1.6)), 9.8rem); box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.85); }
     .tc-tile img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
     .tc-tile.is-missing { display: grid; place-items: center; border-style: dashed; color: rgba(255, 255, 255, 0.75); font-size: 0.72rem; font-weight: 700; text-align: center; line-height: 1.1; padding: 0.2rem; }
     .tc-tile[data-p="profile-pictures"] { width: calc(var(--th) * 0.92); aspect-ratio: 1; border-radius: 50%; }
@@ -426,26 +426,26 @@
     .tc-off { position: absolute; z-index: 20; top: 0.85rem; right: 0.85rem; padding: 0.25rem 0.75rem; border-radius: 999px; background: #2fd68f; color: #03281a; font-size: 0.82rem; font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; }
 
     /* ---- Body ---- */
-    .tc-body { display: flex; flex: 1; flex-direction: column; gap: 1rem; padding: 1.3rem 1.4rem 1.4rem; }
-    .tc-card.is-popular .tc-body { gap: 1.1rem; padding: 1.6rem 1.7rem 1.7rem; }
-    .tc-name { margin: 0; font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
-    .tc-card.is-popular .tc-name { font-size: 1.8rem; }
-    .tc-text { margin: 0.45rem 0 0; color: #c3cde0; font-size: 0.94rem; line-height: 1.45; }
-    .tc-card.is-popular .tc-text { font-size: 1rem; }
+    .tc-body { display: flex; flex: 1; flex-direction: column; gap: 0.8rem; padding: 1.05rem 1.15rem 1.15rem; }
+    .tc-card.is-popular .tc-body { gap: 0.9rem; padding: 1.25rem 1.4rem 1.4rem; }
+    .tc-name { margin: 0; font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+    .tc-card.is-popular .tc-name { font-size: 1.5rem; }
+    .tc-text { margin: 0.45rem 0 0; color: #c3cde0; font-size: 0.86rem; line-height: 1.42; }
+    .tc-card.is-popular .tc-text { font-size: 0.9rem; }
     .tc-group { display: grid; gap: 0.45rem; }
     .tc-group-label { color: var(--color-text-muted); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
     .tc-card.is-popular .tc-group-label { color: #b9a8ee; }
-    .tc-chips li { font-size: 0.82rem; }
-    .tc-card.is-popular .tc-chips li { border-color: rgba(170, 140, 255, 0.28); background-color: rgba(139, 92, 246, 0.08); font-size: 0.86rem; }
+    .tc-chips li { font-size: 0.76rem; }
+    .tc-card.is-popular .tc-chips li { border-color: rgba(170, 140, 255, 0.28); background-color: rgba(139, 92, 246, 0.08); font-size: 0.8rem; }
 
     /* ---- Price + button ---- */
-    .tc-foot { display: grid; gap: 0.9rem; margin-top: auto; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+    .tc-foot { display: grid; gap: 0.75rem; margin-top: auto; padding-top: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.07); }
     .tc-card.is-popular .tc-foot { border-top-color: rgba(170, 140, 255, 0.16); }
     .tc-price { display: grid; gap: 0.35rem; }
     .tc-from { color: var(--color-text-muted); font-size: 0.8rem; font-weight: 700; }
     .tc-price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.7rem; }
-    .tc-usd { font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-    .tc-card.is-popular .tc-usd { font-size: 3rem; }
+    .tc-usd { font-family: var(--font-display); font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .tc-card.is-popular .tc-usd { font-size: 2.5rem; }
     .tc-usd.is-unset { font-size: 1.1rem; letter-spacing: 0; }
     .tc-rbx { display: inline-flex; align-items: center; gap: 0.3rem; color: #c3cde0; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
     .tc-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; color: var(--color-text-muted); font-size: 0.88rem; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -453,10 +453,10 @@
     .tc-save { display: inline-flex; align-items: center; padding: 0.2rem 0.65rem; border-radius: 999px; background: rgba(47, 214, 143, 0.16); border: 1px solid rgba(47, 214, 143, 0.5); color: #7ff0b8; font-size: 0.84rem; font-weight: 800; }
     .pc-robux-icon { vertical-align: -0.1em; }
     .tc-rbx .pc-robux-icon, .tc-old .pc-robux-icon { width: 0.95em; height: 0.95em; }
-    .tc-buy .button { width: 100%; justify-content: center; padding-block: 0.9rem; border-radius: 13px; font-size: 1.02rem; font-weight: 800; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, filter 0.2s ease; }
+    .tc-buy .button { width: 100%; justify-content: center; padding-block: 0.75rem; border-radius: 12px; font-size: 0.95rem; font-weight: 800; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, filter 0.2s ease; }
     .tc-buy .button:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3), 0 14px 26px -12px rgba(74, 163, 255, 0.55); }
     .tc-buy .button:active { transform: translateY(3px); filter: none; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
-    .tc-card.is-popular .tc-buy .button { padding-block: 1.05rem; font-size: 1.1rem; }
+    .tc-card.is-popular .tc-buy .button { padding-block: 0.85rem; font-size: 1rem; }
 
     /* Chips get a small check, so "Includes" reads as a list of what you get */
     .tc-grid { --tc-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
@@ -469,10 +469,10 @@
 
     /* ---- Tablets and phones: stack, featured card first ---- */
     @media (max-width: 960px) {
-      .tc-grid { grid-template-columns: minmax(0, 1fr); max-width: 27rem; gap: 1.1rem; padding-block: 0.4rem; }
+      .tc-grid { grid-template-columns: minmax(0, 1fr); max-width: 23rem; gap: 1rem; padding-block: 0.4rem; }
       .tc-card.is-popular { order: -1; margin-block: 0; }
     }
-    @media (max-width: 560px) { .tc-card.is-popular .tc-stage { height: 15.5rem; } .tc-stage { height: 11.5rem; } }
+    @media (max-width: 560px) { .tc-card.is-popular .tc-stage { height: 13rem; } .tc-stage { height: 9.6rem; } }
     @media (prefers-reduced-motion: reduce) { .tc-card, .tc-tile { animation: none; transition: none; } }
     /* ---- Social Banners card: platform chips use the normal spec-chip look; only the icon is added ---- */
     .pc-specs-platforms { flex-wrap: nowrap; }
@@ -532,26 +532,24 @@
       animation: est-glow 4.2s ease-in-out infinite;
     }
     @keyframes est-glow {
-      0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(0.95); }
-      50%      { opacity: 0.95; transform: translateX(-50%) scale(1.07); }
+      0%, 100% { opacity: 0.3;  transform: translateX(-50%) scale(0.98); }
+      50%      { opacity: 0.5;  transform: translateX(-50%) scale(1.03); }
     }
     .est-mascot-float {
       position: absolute;
       inset: 0 0 -16px 0;                  /* reaches 16px below the frame edge, so floating never shows the bottom of the picture */
       transform-origin: 50% 100%;
-      animation: est-float 5.6s ease-in-out infinite;
+      animation: est-float 7s ease-in-out infinite;
     }
     @keyframes est-float {
-      0%, 100% { transform: translateY(0) rotate(-0.8deg); }
-      50%      { transform: translateY(-8px) rotate(0.8deg); }
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
     }
     .est-mascot-tilt {
       position: absolute;
       inset: 0;
       transform-origin: 50% 100%;
-      transform: translate3d(calc(var(--mx, 0) * 8px), calc(var(--my, 0) * 4px), 0) rotate(calc(var(--mx, 0) * 2.4deg));
-      transition: transform 0.28s ease-out;
-      pointer-events: auto;
+      pointer-events: none;                /* no reaction to the mouse */
     }
     .est-mascot-tilt img {
       display: block;
@@ -559,16 +557,10 @@
       height: 100%;
       object-fit: contain;
       object-position: 50% 100%;
-      filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(var(--rgb-blue), 0.35));
+      filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 16px rgba(var(--rgb-blue), 0.18));
       user-select: none;
       -webkit-user-drag: none;
       transform-origin: 50% 100%;
-    }
-    .est-mascot-tilt:hover img { animation: est-wiggle 0.7s ease-in-out; }
-    @keyframes est-wiggle {
-      0%, 100% { rotate: 0deg; }
-      25%      { rotate: -2.6deg; }
-      60%      { rotate: 2.2deg; }
     }
     /* small twinkling stars around it */
     .est-spark {
@@ -591,15 +583,15 @@
     .est-mascot.is-pop .est-mascot-tilt { animation: est-hop 0.75s cubic-bezier(0.3, 1.6, 0.5, 1); }
     @keyframes est-hop {
       0%   { scale: 1 1;       translate: 0 0; }
-      30%  { scale: 1.08 0.95; translate: 0 -14px; }
+      30%  { scale: 1.03 0.98; translate: 0 -6px; }
       60%  { scale: 0.98 1.03; translate: 0 2px; }
       100% { scale: 1 1;       translate: 0 0; }
     }
     .est-mascot.is-pop .est-mascot-glow { animation: est-flare 0.75s ease-out; }
     @keyframes est-flare {
-      0%   { opacity: 0.6; transform: translateX(-50%) scale(0.95); }
-      30%  { opacity: 1;   transform: translateX(-50%) scale(1.3); }
-      100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+      0%   { opacity: 0.3; transform: translateX(-50%) scale(0.98); }
+      30%  { opacity: 0.55; transform: translateX(-50%) scale(1.1); }
+      100% { opacity: 0.3; transform: translateX(-50%) scale(1); }
     }
     .est-burst {
       position: absolute;
@@ -622,10 +614,9 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .est-mascot-pop, .est-mascot.is-in:not(.is-stuck) .est-mascot-pop { opacity: 1; transform: none; transition: none; }
-      .est-mascot-glow, .est-mascot-float, .est-spark, .est-mascot-tilt:hover img { animation: none; }
+      .est-mascot-glow, .est-mascot-float, .est-spark { animation: none; }
       .est-mascot-glow { opacity: 0.7; }
       .est-spark, .est-burst { display: none; }
-      .est-mascot-tilt { transition: none; }
     }
 
     /* ===== Hero figure: goes down behind the "Show prices in" switch so the legs are not cut off at the hero's edge =====
@@ -677,6 +668,185 @@
     .pc-info-link:hover { text-decoration-thickness: 2px; }
     @media (pointer: coarse) { .pc-info-btn { padding-block: 0.4rem; } }
     @media (prefers-reduced-motion: reduce) { .pc-info-pop { animation: none; } .pc-info-btn { transition: none; } }
+
+    /* ===== Product cards: several images per card (slider with dots, auto-advance). Built by buildGallery() in the pricing script. ===== */
+    .pc-gal-track { position: absolute; inset: 0; display: flex; transition: transform .45s cubic-bezier(.22, .8, .3, 1); }
+    .pc-gal-track .work-image { position: static; flex: 0 0 100%; min-width: 0; }
+    .pc-gal-dots { position: absolute; left: 0; right: 0; bottom: .45rem; z-index: 3; display: flex; justify-content: center; pointer-events: none; }
+    .pc-gal-pill { display: inline-flex; padding: .05rem .3rem; border-radius: 999px; background: rgba(6, 10, 20, .55); pointer-events: auto; }
+    .pc-gal-dots button { display: grid; place-items: center; width: 1.1rem; height: 1.1rem; padding: 0; border: 0; background: none; cursor: pointer; }
+    .pc-gal-dots button::after { content: ""; width: .5rem; height: .5rem; border-radius: 999px; background: rgba(255, 255, 255, .55); transition: width .25s, background-color .25s; }
+    .pc-gal-dots button[aria-current="true"]::after { width: 1.2rem; background: #fff; }
+    .pc-gal-dots button:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 1px; }
+    @media (pointer: coarse) { .pc-gal-dots button { width: 1.5rem; height: 1.5rem; } }
+    @media (prefers-reduced-motion: reduce) { .pc-gal-track, .pc-gal-dots button::after { transition: none; } }
+
+    /* ===== Pricing intro and product cards are one section (the hero) ===== */
+    .pc-catalogue.pc-hero { padding-top: var(--space-5, 2.5rem); }
+    .pc-catalogue.pc-hero .page-title { margin: 0; font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1; }
+    .pc-catalogue.pc-hero .page-text { margin: 0.6rem 0 1.1rem; }
+    .pc-hero-foot { margin-top: var(--space-3, 1.5rem); text-align: center; }
+    .pc-hero-foot .pc-facts { justify-content: center; }
+    .pc-catalogue.pc-hero .pc-hero-foot .pc-pay-hint { max-width: 48rem; margin: 1rem auto 0; text-align: center; }
+
+    /* ===== How It Works: one step at a time (tabs, progress bar, Back / Next). Works without JavaScript too: then all four steps are shown. ===== */
+    .hiw { display: grid; grid-template-columns: minmax(0, 16rem) 1fr; gap: 1.25rem; }
+    .hiw-tabs { display: grid; gap: 0.5rem; align-content: start; }
+    .hiw:not(.is-js) .hiw-tabs, .hiw:not(.is-js) .hiw-bar, .hiw:not(.is-js) .hiw-nav { display: none; }
+    .hiw:not(.is-js) { grid-template-columns: 1fr; }
+    .hiw-tab { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem 1rem; border: 1px solid transparent; border-radius: var(--radius-card); background: none; color: var(--color-text-muted); font: inherit; font-weight: 600; text-align: left; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+    .hiw-tab:hover { background: rgba(var(--rgb-blue), 0.05); }
+    .hiw-tab i { display: grid; place-items: center; flex: none; width: 1.95rem; height: 1.95rem; border: 1px solid rgba(var(--rgb-blue), 0.4); border-radius: 50%; font: 700 0.82rem var(--font-display); font-style: normal; transition: background-color 0.15s, color 0.15s; }
+    .hiw-tab[aria-selected="true"] { border-color: rgba(var(--rgb-blue), 0.45); background: rgba(var(--rgb-blue), 0.1); color: var(--color-text); }
+    .hiw-tab[aria-selected="true"] i { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-accent-dark-text); }
+    .hiw-tab:focus-visible, .hiw-nav .button:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 3px; }
+    .hiw-panels { display: grid; gap: 1rem; }
+    .hiw-panel { padding: 1.8rem; border: 1px solid rgba(var(--rgb-blue), 0.22); border-radius: var(--radius-mega); background: radial-gradient(500px circle at 100% 0, rgba(var(--rgb-blue), 0.16), transparent 60%), rgba(255, 255, 255, 0.02); }
+    .hiw-panel[hidden] { display: none; }
+    .hiw-panel.is-in { animation: hiw-rise 0.35s ease both; }
+    @keyframes hiw-rise { from { opacity: 0; transform: translateY(8px); } }
+    .hiw-grid { display: grid; grid-template-columns: 1fr minmax(0, 20rem); align-items: center; gap: 1.8rem; }
+    .hiw-chip { display: grid; place-items: center; width: 3.3rem; height: 3.3rem; margin-bottom: 1rem; border-radius: var(--radius-card); background: linear-gradient(135deg, rgba(var(--rgb-blue), 0.3), rgba(var(--rgb-blue), 0.08)); color: var(--color-accent-bright); box-shadow: inset 0 0 0 1px rgba(var(--rgb-blue), 0.32); }
+    .hiw-chip svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .hiw-panel h3 { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.03em; }
+    .hiw-panel p { margin: 0; color: var(--color-text-muted); font-size: 1rem; }
+    .hiw-panel .pc-specs { margin-top: 0.9rem; }
+    .hiw .hiw-hot li { border-color: rgba(var(--rgb-orange), 0.4); background: rgba(var(--rgb-orange), 0.09); color: var(--color-orange-bright); }
+    .hiw-art { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid rgba(var(--rgb-blue), 0.24); border-radius: 12px; background: linear-gradient(135deg, rgba(var(--rgb-blue), 0.3), rgba(var(--rgb-violet), 0.16) 60%, var(--color-surface)); }
+    .hiw-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .hiw-bar { height: 4px; margin-top: 1.4rem; overflow: hidden; border-radius: 4px; background: rgba(255, 255, 255, 0.08); }
+    .hiw-bar i { display: block; width: 25%; height: 100%; background: linear-gradient(90deg, var(--color-button), var(--color-accent-bright)); transition: width 0.4s ease; }
+    .hiw-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 0.9rem; color: var(--color-text-muted); font-size: 0.85rem; }
+    .hiw-nav .button:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+    @media (max-width: 860px) {
+      .hiw, .hiw-grid { grid-template-columns: 1fr; }
+      .hiw-tabs { grid-template-columns: repeat(4, 1fr); }
+      .hiw-tab { justify-content: center; padding: 0.7rem; }
+      .hiw-tab span { display: none; }
+      .hiw-panel { padding: 1.4rem; }
+      .hiw-panel h3 { font-size: 1.45rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hiw-panel.is-in { animation: none; } .hiw-bar i, .hiw-tab, .hiw-tab i { transition: none; } }
+
+
+
+    /* ===== Light cut-offs ===== */
+    /* The dot cluster in the hero used to start right under the top bar with a hard edge: now it reaches up behind the bar */
+    .pc-hero::after { top: calc(var(--header-height) * -1); height: calc(100% + var(--header-height)); }
+    /* The glow of the middle card was clipped by the carousel window (overflow hidden, only 1.25rem of room). Sideways stays clipped, upwards the glow can breathe */
+    .pc-viewport { overflow: hidden; overflow-x: clip; overflow-y: visible; }
+
+    /* ===== "Show prices in" sits at the right end of the buttons row ===== */
+    .pc-hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 1.5rem; }
+    .pc-hero-row .pc-currency { flex: none; margin-bottom: 0.4rem; }
+
+    /* ===== PAYMENT METHODS: pick a method, the frame fills in (same pattern as How It Works, with colour + motion) ===== */
+    @property --pm-rgb { syntax: "<number>#"; inherits: true; initial-value: 59, 155, 255; }
+    .pm-k-paypal { --pm-rgb: 59, 155, 255;  --pm-a: #2f86f0; --pm-b: #06307a; }
+    .pm-k-robux  { --pm-rgb: var(--rgb-orange); --pm-a: rgb(var(--rgb-orange)); --pm-b: color-mix(in srgb, rgb(var(--rgb-orange)) 32%, #1a0a02); }
+    .pm-k-roblox { --pm-rgb: 59, 155, 255;  --pm-a: #2f86f0; --pm-b: #06307a; }
+    .pm-k-steam  { --pm-rgb: 59, 155, 255;  --pm-a: #2f86f0; --pm-b: #06307a; }
+    .pm-k-other  { --pm-rgb: var(--rgb-orange); --pm-a: rgb(var(--rgb-orange)); --pm-b: color-mix(in srgb, rgb(var(--rgb-orange)) 32%, #1a0a02); }
+
+    .pm { display: grid; grid-template-columns: minmax(0, 16rem) 1fr; gap: 1.25rem; margin-top: 1.2rem; align-items: stretch; }
+    .pm-tabs { display: grid; grid-auto-rows: 1fr; gap: 0.5rem; }
+    .pm-tab { position: relative; display: flex; align-items: center; gap: 0.8rem; padding: 0.5rem 0.8rem; border: 1px solid transparent; border-radius: var(--radius-card); background: none; color: var(--color-text-muted); font: inherit; font-weight: 600; text-align: left; cursor: pointer; overflow: hidden; transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.3s; }
+    .pm-tab::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: rgb(var(--pm-rgb)); box-shadow: 0 0 12px rgba(var(--pm-rgb), 0.9); transform: scaleY(0); transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); }
+    .pm-tab:hover { background: rgba(var(--pm-rgb), 0.09); color: var(--color-text); transform: translateX(3px); }
+    .pm-tab[aria-selected="true"] { border-color: rgba(var(--pm-rgb), 0.5); background: linear-gradient(90deg, rgba(var(--pm-rgb), 0.22), rgba(var(--pm-rgb), 0.05)); color: var(--color-text); box-shadow: 0 12px 28px -18px rgba(var(--pm-rgb), 0.95); }
+    .pm-tab[aria-selected="true"]::before { transform: scaleY(1); }
+    .pm-tab:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 3px; }
+    .pm-mark { position: relative; display: grid; place-items: center; flex: none; width: 2.3rem; height: 2.3rem; border-radius: 11px; background: linear-gradient(135deg, rgba(var(--pm-rgb), 0.38), rgba(var(--pm-rgb), 0.12)); box-shadow: inset 0 0 0 1px rgba(var(--pm-rgb), 0.55); color: #fff; transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1); }
+    .pm-ico { width: 1.15rem; height: 1.15rem; display: block; }
+    .pm-mark img { width: 1.35rem; height: 1.35rem; object-fit: contain; display: block; }
+    .pm-name { flex: 1; min-width: 0; }
+    .pm-tag { position: relative; flex: none; overflow: hidden; padding: 0.15rem 0.6rem; border-radius: 999px; background: rgba(var(--pm-rgb), 0.2); border: 1px solid rgba(var(--pm-rgb), 0.65); color: #d8ebff; font-family: var(--font-main); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+    .pm-tag::before { content: "\2605"; margin-right: 0.3rem; color: #ffd36b; }
+    .pm-tag::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%); transform: translateX(-130%); display: none; }
+
+    .pm-frame { --pm-rgb: 59, 155, 255; position: relative; display: flex; flex-direction: column; gap: 1rem; padding: 1.4rem; border: 1px solid rgba(var(--pm-rgb), 0.38); border-radius: var(--radius-mega); overflow: hidden; background: radial-gradient(520px circle at 100% 0, rgba(var(--pm-rgb), 0.26), transparent 62%), radial-gradient(420px circle at 0 100%, rgba(var(--pm-rgb), 0.12), transparent 66%), rgba(255, 255, 255, 0.02); box-shadow: 0 30px 60px -40px rgba(var(--pm-rgb), 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06); transition: --pm-rgb 0.55s ease; }
+    .pm-frame[data-active="paypal"] { --pm-rgb: 59, 155, 255; }
+    .pm-frame[data-active="robux"]  { --pm-rgb: var(--rgb-orange); }
+    .pm-frame[data-active="roblox"] { --pm-rgb: 59, 155, 255; }
+    .pm-frame[data-active="steam"]  { --pm-rgb: 59, 155, 255; }
+    .pm-frame[data-active="other"]  { --pm-rgb: var(--rgb-orange); }
+    .pm-panels { display: grid; flex: 1; align-items: center; min-height: 0; }
+    .pm-panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; pointer-events: none; }
+    .pm-panel.is-on { visibility: visible; opacity: 1; pointer-events: auto; }
+    .pm-grid { display: grid; grid-template-columns: 1fr minmax(0, 16rem); align-items: center; gap: 1.6rem; }
+    .pm-copy { min-width: 0; }
+    .pm-panel h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 0.35rem; font-family: var(--font-display); font-size: 1.8rem; line-height: 1.15; letter-spacing: -0.03em; }
+    .pm-desc { margin: 0; color: var(--color-text-muted); font-size: 1rem; }
+    .pm-desc a { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
+    .pm-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0 0; padding: 0; list-style: none; }
+    .pm-chips li { display: inline-flex; align-items: center; padding: 0.22rem 0.7rem; border-radius: 999px; border: 1px solid rgba(var(--pm-rgb), 0.42); background: rgba(var(--pm-rgb), 0.13); color: #e6eefc; font-size: 0.78rem; font-weight: 700; }
+    .pm-chips li::before { content: ""; width: 0.4rem; height: 0.4rem; margin-right: 0.45rem; border-radius: 50%; background: rgb(var(--pm-rgb)); box-shadow: 0 0 8px rgba(var(--pm-rgb), 0.95); }
+    .pm-note { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.9rem 0 0; padding: 0.6rem 0.8rem; border-radius: 12px; border: 1px solid rgba(var(--pm-rgb), 0.38); background: rgba(var(--pm-rgb), 0.1); color: var(--color-silver); font-size: 0.86rem; line-height: 1.45; }
+    .pm-note strong { color: var(--color-text); }
+    .pm-note img { flex: none; width: 1.3rem; height: 1.3rem; object-fit: contain; filter: brightness(0) invert(1); }
+
+    .pm-art { --rx: 0deg; --ry: 0deg; position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.2); background: radial-gradient(120% 90% at 20% 0, rgba(255, 255, 255, 0.22), transparent 55%), linear-gradient(135deg, var(--pm-a), var(--pm-b)); box-shadow: 0 24px 42px -24px rgba(var(--pm-rgb), 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.06); color: #fff; }
+    .pm-art::before { content: ""; position: absolute; z-index: 0; width: 46%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.3); }
+    .pm-art::after { content: ""; position: absolute; z-index: 2; inset: -50% -30%; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.3) 50%, transparent 60%); transform: translateX(-130%); pointer-events: none; display: none; }
+    .pm-orb { position: absolute; z-index: 0; border-radius: 50%; filter: blur(20px); pointer-events: none; }
+    .pm-orb-1 { width: 7rem; height: 7rem; left: -1.5rem; top: -1.5rem; background: rgba(255, 255, 255, 0.22); }
+    .pm-orb-2 { width: 6rem; height: 6rem; right: -1rem; bottom: -1.5rem; background: rgba(var(--pm-rgb), 0.5); }
+    .pm-spark { position: absolute; z-index: 1; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.75); opacity: 0; display: none; }
+    .pm-art-icon { position: relative; z-index: 1; display: grid; place-items: center; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.35)); }
+    .pm-art-icon .pm-ico { width: 4.4rem; height: 4.4rem; }
+    .pm-art-icon img { width: 4.6rem; height: 4.6rem; object-fit: contain; display: block; }
+    .pm-glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.3), transparent 55%); opacity: 0; transition: opacity 0.25s; }
+    .pm-glare { display: none; }
+
+    .pm-panel.is-on .pm-copy > * { animation: pm-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+    .pm-panel.is-on .pm-copy > :nth-child(2) { animation-delay: 0.06s; }
+    .pm-panel.is-on .pm-copy > :nth-child(3) { animation-delay: 0.12s; }
+    .pm-panel.is-on .pm-copy > :nth-child(4) { animation-delay: 0.18s; }
+
+    .pm-dep { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.8rem 1rem; border-radius: 14px; border: 1px solid rgba(var(--rgb-blue), 0.24); background: rgba(6, 10, 20, 0.45); }
+    .pm-dep-icon { display: grid; place-items: center; flex: none; width: 2.1rem; height: 2.1rem; border-radius: 10px; background: rgba(var(--rgb-blue), 0.16); box-shadow: inset 0 0 0 1px rgba(var(--rgb-blue), 0.45); color: var(--color-accent-bright); }
+    .pm-dep-icon svg { width: 1.1rem; height: 1.1rem; }
+    .pm-dep-body { min-width: 0; flex: 1; }
+    .pm-dep-body p { margin: 0; color: var(--color-silver); font-size: 0.9rem; line-height: 1.45; }
+    .pm-dep-body strong { color: var(--color-text); }
+    .pm-dep-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-top: 0.6rem; }
+    .pm-dep-bar span { display: block; }
+    .pm-dep-bar i { position: relative; display: block; height: 6px; border-radius: 6px; overflow: hidden; background: rgba(255, 255, 255, 0.1); }
+    .pm-dep-bar i::after { content: ""; position: absolute; inset: 0; transform-origin: left; background: linear-gradient(90deg, var(--color-button), var(--color-accent-bright)); }
+    .pm-dep-bar .s2 i::after { background: linear-gradient(90deg, rgb(var(--rgb-orange)), color-mix(in srgb, rgb(var(--rgb-orange)) 55%, #fff)); }
+    .pm-dep-bar b { display: block; margin-top: 0.3rem; color: var(--color-text-muted); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .pm-frame.is-replay .pm-dep-bar i::after { animation: pm-fill 0.9s cubic-bezier(0.3, 0.9, 0.3, 1) backwards 0.2s; }
+    .pm-frame.is-replay .pm-dep-bar .s2 i::after { animation-delay: 0.55s; }
+
+    @keyframes pm-rise { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes pm-art-in { from { opacity: 0; transform: perspective(700px) rotateY(-18deg) scale(0.88); } }
+    @keyframes pm-pop { 0% { transform: scale(0.7) rotate(-12deg); } 60% { transform: scale(1.14) rotate(4deg); } 100% { transform: none; } }
+    @keyframes pm-ping { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
+    @keyframes pm-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
+    @keyframes pm-ring { from { transform: scale(0.55); opacity: 0.7; } to { transform: scale(2.6); opacity: 0; } }
+    @keyframes pm-shine { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+    @keyframes pm-drift { from { transform: translate(0, 0); } to { transform: translate(16px, -12px); } }
+    @keyframes pm-twinkle { 0%, 100% { opacity: 0; transform: translateY(6px) scale(0.4); } 50% { opacity: 1; transform: translateY(-6px) scale(1); } }
+    @keyframes pm-fill { from { transform: scaleX(0); } }
+    @keyframes pm-pulse { 0% { box-shadow: inset 0 0 0 1px rgba(var(--rgb-blue), 0.45), 0 0 0 0 rgba(var(--rgb-blue), 0.5); } 70%, 100% { box-shadow: inset 0 0 0 1px rgba(var(--rgb-blue), 0.45), 0 0 0 0.7rem rgba(var(--rgb-blue), 0); } }
+
+    @media (max-width: 860px) {
+      .pm { grid-template-columns: 1fr; gap: 0.9rem; }
+      .pm-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .pm-tab { padding: 0.4rem 0.8rem 0.4rem 0.45rem; border-color: rgba(var(--pm-rgb), 0.25); }
+      .pm-tab:hover { transform: none; }
+      .pm-tab .pm-tag { display: none; }
+      .pm-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .pm-art { order: -1; aspect-ratio: 16 / 6; }
+      .pm-art-icon .pm-ico { width: 3.2rem; height: 3.2rem; }
+      .pm-art-icon img { width: 3.4rem; height: 3.4rem; }
+      .pm-frame { padding: 1.1rem; }
+      .pm-panel h3 { font-size: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pm *, .pm *::before, .pm *::after { animation: none !important; transition: none !important; }
+      .pm-frame { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -875,14 +1045,25 @@
 
   <main id="top">
 
-    <!-- ===== HERO ===== -->
-    <section class="page-hero pc-hero" aria-labelledby="page-title">
+    <!-- ===== PRODUCT CAROUSEL =====
+         Each slide has id / data-product = the slug used in the commission link:
+         contact.html?product=<slug>
+         The first two slides are the featured ones (class "is-featured", shown with a Popular badge).
+         The carousel loops: after the last slide comes the first again.
+         ARTWORK: each preview loads the file named in data-pc-art. Until that file
+         exists, the labelled slot shows instead. Swap the path for any real artwork.
+         MORE PICTURES: a card shows up to 3 pictures: its own plus random pieces of the same kind from the portfolio (the WORK list in script.js). To pick them yourself, list them in data-pc-more.
+         PRICES: edit PRICES in the script at the bottom of this page. -->
+    <section class="page-hero pc-hero pc-catalogue" id="catalogue" aria-labelledby="page-title">
       <div class="container">
-        <h1 id="page-title" class="page-title">Pricing<span class="pc-dot" aria-hidden="true"></span></h1>
+        <div class="section-head pc-hero-head" data-reveal>
+          <h1 id="page-title" class="page-title">Pricing<span class="pc-dot" aria-hidden="true"></span></h1>
+        </div>
         <p class="page-text">
           Custom Roblox GFX and UI commissions, made around your game, your channel
           and your ideas. Browse the products below, or grab a bundle and save.
         </p>
+        <div class="pc-hero-row">
         <div class="page-actions pc-actions">
           <a class="button button-primary button-lg" href="#estimate">Estimate your order</a>
           <a class="button button-secondary button-lg pc-bundles-btn" href="#bundles">See Bundles <span class="pc-bundles-save" data-bundles-save hidden></span></a>
@@ -896,28 +1077,6 @@
             <span class="pc-status-text">Commissions are open.</span>
           </p>
         </div>
-        <!-- Quick facts (same facts as the FAQ and cards further down) -->
-        <ul class="pc-facts" aria-label="Quick facts">
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.4"/></svg>1&ndash;3 day delivery</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 1.8h5l3 3V14H4z"/><path d="M9 1.8v3h3"/></svg>PSD on request</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.8" y="3.6" width="12.4" height="9" rx="1.8"/><path d="M1.8 6.6h12.4"/></svg>Pay with Robux, PayPal or gift cards</li>
-        </ul>
-        <p class="pc-pay-hint">Prices are shown in USD and Robux. Paying in Robux? <a href="#payments">Check the 30% gamepass tax note</a> under Payment Methods.</p>
-      </div>
-    </section>
-
-    <!-- ===== PRODUCT CAROUSEL =====
-         Each slide has id / data-product = the slug used in the commission link:
-         contact.html?product=<slug>
-         The first two slides are the featured ones (class "is-featured", shown with a Popular badge).
-         The carousel loops: after the last slide comes the first again.
-         ARTWORK: each preview loads the file named in data-pc-art. Until that file
-         exists, the labelled slot shows instead. Swap the path for any real artwork.
-         PRICES: edit PRICES in the script at the bottom of this page. -->
-    <section class="pc-catalogue" id="catalogue" aria-labelledby="catalogue-title">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <h2 id="catalogue-title" class="section-title">Products</h2>
           <div data-currency-toggle></div>
         </div>
       </div>
@@ -925,7 +1084,7 @@
       <div class="pc-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Products">
         <div class="pc-track">
           <div class="pc-viewport" data-viewport tabindex="0" aria-label="Product slides. Use the left and right arrow keys to move between products.">
-            <article class="pc-slide is-featured" id="game-thumbnails" data-product="game-thumbnails" role="group" aria-roledescription="slide" aria-label="1 of 9: Thumbnails">
+            <article class="pc-slide is-featured" id="game-thumbnails" data-product="game-thumbnails" role="group" aria-roledescription="slide" aria-label="1 of 8: Thumbnails">
               <div class="pc-stage">
                 <span class="pc-badge">Popular</span>
                 <p class="tag pc-price-note" data-note hidden></p>
@@ -945,7 +1104,7 @@
                 <a class="pc-portfolio" href="/work/#game-thumbnails" aria-label="See Thumbnails in the portfolio">View in portfolio <svg class="pc-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </article>
-            <article class="pc-slide is-featured" id="game-icons" data-product="game-icons" role="group" aria-roledescription="slide" aria-label="2 of 9: Game Icons">
+            <article class="pc-slide is-featured" id="game-icons" data-product="game-icons" role="group" aria-roledescription="slide" aria-label="2 of 8: Game Icons">
               <div class="pc-stage">
                 <span class="pc-badge">Popular</span>
                 <p class="tag pc-price-note" data-note hidden></p>
@@ -965,27 +1124,7 @@
                 <a class="pc-portfolio" href="/work/#game-icons" aria-label="See Game Icons in the portfolio">View in portfolio <svg class="pc-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </article>
-            <article class="pc-slide" id="game-logos" data-product="game-logos" role="group" aria-roledescription="slide" aria-label="3 of 9: Game Logos">
-              <div class="pc-stage">
-                
-                <p class="tag pc-price-note" data-note hidden></p>
-                <div class="pc-art r-wide">
-                  <img class="work-image" data-pc-art="/images/price-game-logos-01.webp" data-pc-fallback="/images/work/featured-logo-01.webp" alt="Example of Game Logos artwork by Bcraft Designs" loading="lazy">
-                </div>
-              </div>
-              <div class="pc-body">
-                <h3 class="pc-name">Game Logos</h3>
-                <p class="pc-desc">Custom text logos for your game. A bold wordmark that pairs with your game icon and stands out anywhere.</p>
-                <ul class="pc-specs" aria-label="Details"><li>PNG</li><li>1&ndash;3 days</li></ul>
-                <div class="pc-buy">
-                  <!-- PRICE: filled in from PRICES in the script at the bottom of this page. Edit prices there only. -->
-                  <p class="pc-price" data-price-for="game-logos"><span class="pc-price-from">From</span><span class="pc-price-row"><span class="pc-price-amount is-unset" data-usd>Price coming soon</span><span class="pc-price-robux" data-robux hidden></span></span></p>
-                  <a class="button button-primary pc-button" href="/contact/?product=game-logos" aria-label="Commission Game Logos">Commission <svg class="pc-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                </div>
-                <a class="pc-portfolio" href="/work/#game-logos" aria-label="See Game Logos in the portfolio">View in portfolio <svg class="pc-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-              </div>
-            </article>
-            <article class="pc-slide" id="renders" data-product="renders" role="group" aria-roledescription="slide" aria-label="4 of 9: Renders">
+            <article class="pc-slide" id="renders" data-product="renders" role="group" aria-roledescription="slide" aria-label="3 of 8: Renders">
               <div class="pc-stage">
                 
                 <p class="tag pc-price-note" data-note hidden></p>
@@ -1005,7 +1144,7 @@
                 <a class="pc-portfolio" href="/work/#renders" aria-label="See Renders in the portfolio">View in portfolio <svg class="pc-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </article>
-            <article class="pc-slide" id="profile-pictures" data-product="profile-pictures" role="group" aria-roledescription="slide" aria-label="5 of 9: Profile Pictures">
+            <article class="pc-slide" id="profile-pictures" data-product="profile-pictures" role="group" aria-roledescription="slide" aria-label="4 of 8: Profile Pictures">
               <div class="pc-stage">
                 
                 <p class="tag pc-price-note" data-note hidden></p>
@@ -1025,7 +1164,7 @@
                 <a class="pc-portfolio" href="/work/#profile-pictures" aria-label="See Profile Pictures in the portfolio">View in portfolio <svg class="pc-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </article>
-            <article class="pc-slide" id="youtube-thumbnails" data-product="youtube-thumbnails" role="group" aria-roledescription="slide" aria-label="6 of 9: YouTube Thumbnails">
+            <article class="pc-slide" id="youtube-thumbnails" data-product="youtube-thumbnails" role="group" aria-roledescription="slide" aria-label="5 of 8: YouTube Thumbnails">
               <div class="pc-stage">
                 
                 <p class="tag pc-price-note" data-note hidden></p>
@@ -1045,7 +1184,7 @@
                 <a class="pc-portfolio" href="/work/#youtube-thumbnails" aria-label="See YouTube Thumbnails in the portfolio">View in portfolio <svg class="pc-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </article>
-            <article class="pc-slide" id="youtube-banners" data-product="youtube-banners" role="group" aria-roledescription="slide" aria-label="7 of 9: Social Banners">
+            <article class="pc-slide" id="youtube-banners" data-product="youtube-banners" role="group" aria-roledescription="slide" aria-label="6 of 8: Social Banners">
               <div class="pc-stage">
                 
                 <p class="tag pc-price-note" data-note hidden></p>
@@ -1065,7 +1204,7 @@
                 <a class="pc-portfolio" href="/work/#youtube-banners" aria-label="See Social Banners in the portfolio">View in portfolio <svg class="pc-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </article>
-            <article class="pc-slide" id="ads-posters" data-product="ads-posters" role="group" aria-roledescription="slide" aria-label="8 of 9: Ads and Posters">
+            <article class="pc-slide" id="ads-posters" data-product="ads-posters" role="group" aria-roledescription="slide" aria-label="7 of 8: Ads and Posters">
               <div class="pc-stage">
                 
                 <p class="tag pc-price-note" data-note hidden></p>
@@ -1085,7 +1224,7 @@
                 <a class="pc-portfolio" href="/work/#ads" aria-label="See Ads &amp; Posters in the portfolio">View in portfolio <svg class="pc-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </article>
-            <article class="pc-slide" id="commission-sheets" data-product="commission-sheets" role="group" aria-roledescription="slide" aria-label="9 of 9: Commission / Price Sheet Designs">
+            <article class="pc-slide" id="commission-sheets" data-product="commission-sheets" role="group" aria-roledescription="slide" aria-label="8 of 8: Commission / Price Sheet Designs">
               <div class="pc-stage">
                 
                 <p class="tag pc-price-note" data-note hidden></p>
@@ -1111,13 +1250,12 @@
         </div>
 
         <div class="pc-controls">
-          <p class="pc-count" data-count aria-live="polite"><span class="pc-pos" data-pos>1</span> / 9</p>
+          <p class="pc-count" data-count aria-live="polite"><span class="pc-pos" data-pos>1</span> / 8</p>
         </div>
 
         <div class="pc-chips" role="group" aria-label="Choose a product">
           <button class="pc-chip is-featured" type="button" data-chip aria-label="Go to Thumbnails" aria-current="true"><span class="pc-chip-label">Thumbnails</span></button>
           <button class="pc-chip is-featured" type="button" data-chip aria-label="Go to Game Icons" aria-current="false"><span class="pc-chip-label">Game Icons</span></button>
-          <button class="pc-chip" type="button" data-chip aria-label="Go to Game Logos" aria-current="false"><span class="pc-chip-label">Game Logos</span></button>
           <button class="pc-chip" type="button" data-chip aria-label="Go to Renders" aria-current="false"><span class="pc-chip-label">Renders</span></button>
           <button class="pc-chip" type="button" data-chip aria-label="Go to Profile Pictures" aria-current="false"><span class="pc-chip-label">Profile Pictures</span></button>
           <button class="pc-chip" type="button" data-chip aria-label="Go to YouTube Thumbnails" aria-current="false"><span class="pc-chip-label">YouTube Thumbnails</span></button>
@@ -1125,6 +1263,16 @@
           <button class="pc-chip" type="button" data-chip aria-label="Go to Ads and Posters" aria-current="false"><span class="pc-chip-label">Ads &amp; Posters</span></button>
           <button class="pc-chip" type="button" data-chip aria-label="Go to Commission / Price Sheet Designs" aria-current="false"><span class="pc-chip-label">Commission / Price Sheet Designs</span></button>
         </div>
+      </div>
+      <!-- Quick facts and payment hint: under the cards -->
+      <div class="container pc-hero-foot">
+        <!-- Quick facts (same facts as the FAQ and cards further down) -->
+        <ul class="pc-facts" aria-label="Quick facts">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.4"/></svg>1&ndash;3 day delivery</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 1.8h5l3 3V14H4z"/><path d="M9 1.8v3h3"/></svg>PSD on request</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.8" y="3.6" width="12.4" height="9" rx="1.8"/><path d="M1.8 6.6h12.4"/></svg>Pay with Robux, PayPal or gift cards</li>
+        </ul>
+        <p class="pc-pay-hint">Prices are shown in USD and Robux. Paying in Robux? <a href="#payments">Check the 30% gamepass tax note</a> under Payment Methods.</p>
       </div>
     </section>
 
@@ -1144,7 +1292,26 @@
       </div>
     </section>
 
-    <!-- SECTION ORDER: bundles > order estimator > custom requests > how it works > read before ordering > payment methods > FAQ > closing call to action. -->
+    <!-- ===== PAYMENT METHODS =====
+         Five informational cards (not checkout buttons). PayPal, Roblox and Steam use the
+         simple-icons marks (white); Robux uses the Robux icon (ROBUX_ICON in the script at the bottom).
+         No fees, rates or instructions are shown.
+         To hide the whole section until the list is confirmed, add the hidden attribute
+         to the <section> tag below. -->
+    <section class="payments payments-compact" id="payments" aria-labelledby="payments-title">
+      <div class="container">
+        <div class="payments-panel payments-panel-solo" data-reveal>
+          <div class="payments-content">
+            <h2 id="payments-title" class="payments-title">Payment Methods</h2>
+            <p class="payments-lead">Pick whichever works best for you.</p>
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="pm-i-paypal" viewBox="0 0 24 24"><path fill="currentColor" d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></symbol><symbol id="pm-i-roblox" viewBox="0 0 24 24"><path fill="currentColor" d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></symbol><symbol id="pm-i-steam" viewBox="0 0 24 24"><path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></symbol><symbol id="pm-i-other" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></symbol></svg>
+            <div class="pm" data-pm><div class="pm-tabs" role="tablist" aria-label="Payment methods" aria-orientation="vertical"><button type="button" class="pm-tab pm-k-paypal" role="tab" id="pm-tab-paypal" aria-selected="true" aria-controls="pm-panel-paypal" tabindex="0" data-pm-tab="paypal"><span class="pm-mark"><svg class="pm-ico" aria-hidden="true" focusable="false"><use href="#pm-i-paypal"/></svg></span><span class="pm-name">PayPal</span><span class="pm-tag">Featured</span></button><button type="button" class="pm-tab pm-k-robux" role="tab" id="pm-tab-robux" aria-selected="false" aria-controls="pm-panel-robux" tabindex="-1" data-pm-tab="robux"><span class="pm-mark"><img data-robux-icon alt="" width="32" height="32" decoding="async" draggable="false"></span><span class="pm-name">Robux</span></button><button type="button" class="pm-tab pm-k-roblox" role="tab" id="pm-tab-roblox" aria-selected="false" aria-controls="pm-panel-roblox" tabindex="-1" data-pm-tab="roblox"><span class="pm-mark"><svg class="pm-ico" aria-hidden="true" focusable="false"><use href="#pm-i-roblox"/></svg></span><span class="pm-name">Roblox Gift Cards</span></button><button type="button" class="pm-tab pm-k-steam" role="tab" id="pm-tab-steam" aria-selected="false" aria-controls="pm-panel-steam" tabindex="-1" data-pm-tab="steam"><span class="pm-mark"><svg class="pm-ico" aria-hidden="true" focusable="false"><use href="#pm-i-steam"/></svg></span><span class="pm-name">Steam Gift Cards</span></button><button type="button" class="pm-tab pm-k-other" role="tab" id="pm-tab-other" aria-selected="false" aria-controls="pm-panel-other" tabindex="-1" data-pm-tab="other"><span class="pm-mark"><svg class="pm-ico" aria-hidden="true" focusable="false"><use href="#pm-i-other"/></svg></span><span class="pm-name">Other Gift Cards</span></button></div><div class="pm-frame is-replay" data-active="paypal"><div class="pm-panels"><div class="pm-panel pm-k-paypal is-on" role="tabpanel" id="pm-panel-paypal" aria-labelledby="pm-tab-paypal"><div class="pm-grid"><div class="pm-copy"><h3>PayPal<span class="pm-tag">Featured</span></h3><p class="pm-desc">Pay by PayPal. Quick and familiar if you already have an account.</p><ul class="pm-chips"><li>Digital payment</li><li>Quick and familiar</li></ul></div><div class="pm-art" data-pm-tilt aria-hidden="true"><span class="pm-orb pm-orb-1"></span><span class="pm-orb pm-orb-2"></span><i class="pm-spark" style="left:18%;top:24%;animation-delay:0.2s"></i><i class="pm-spark" style="left:78%;top:18%;animation-delay:1.1s"></i><i class="pm-spark" style="left:70%;top:74%;animation-delay:2s"></i><i class="pm-spark" style="left:24%;top:70%;animation-delay:2.7s"></i><span class="pm-art-icon"><svg class="pm-ico" aria-hidden="true" focusable="false"><use href="#pm-i-paypal"/></svg></span><span class="pm-glare"></span></div></div></div><div class="pm-panel pm-k-robux" role="tabpanel" id="pm-panel-robux" aria-labelledby="pm-tab-robux"><div class="pm-grid"><div class="pm-copy"><h3>Robux</h3><p class="pm-desc">Pay with Robux for your Roblox-related commission.</p><ul class="pm-chips"><li>Sent through a gamepass</li><li>No tax with Roblox Plus</li></ul><p class="pm-note"><img src="https://static.wikia.nocookie.net/roblox/images/4/40/BuilderIcons-Filled_Regular_-_roblox_plus.svg/revision/latest/scale-to-width-down/213?cb=20261005191530" alt="Roblox Plus" width="20" height="20" loading="lazy" referrerpolicy="no-referrer"><span><strong>30% gamepass tax.</strong> Payments need to cover it, unless you have Roblox Plus. With Roblox Plus you don&rsquo;t need to cover it.</span></p></div><div class="pm-art" data-pm-tilt aria-hidden="true"><span class="pm-orb pm-orb-1"></span><span class="pm-orb pm-orb-2"></span><i class="pm-spark" style="left:18%;top:24%;animation-delay:0.2s"></i><i class="pm-spark" style="left:78%;top:18%;animation-delay:1.1s"></i><i class="pm-spark" style="left:70%;top:74%;animation-delay:2s"></i><i class="pm-spark" style="left:24%;top:70%;animation-delay:2.7s"></i><span class="pm-art-icon"><img data-robux-icon alt="" width="32" height="32" decoding="async" draggable="false"></span><span class="pm-glare"></span></div></div></div><div class="pm-panel pm-k-roblox" role="tabpanel" id="pm-panel-roblox" aria-labelledby="pm-tab-roblox"><div class="pm-grid"><div class="pm-copy"><h3>Roblox Gift Cards</h3><p class="pm-desc">Send a Roblox gift card as payment for your commission.</p><ul class="pm-chips"><li>Gift card</li><li>Sent as payment</li></ul></div><div class="pm-art" data-pm-tilt aria-hidden="true"><span class="pm-orb pm-orb-1"></span><span class="pm-orb pm-orb-2"></span><i class="pm-spark" style="left:18%;top:24%;animation-delay:0.2s"></i><i class="pm-spark" style="left:78%;top:18%;animation-delay:1.1s"></i><i class="pm-spark" style="left:70%;top:74%;animation-delay:2s"></i><i class="pm-spark" style="left:24%;top:70%;animation-delay:2.7s"></i><span class="pm-art-icon"><svg class="pm-ico" aria-hidden="true" focusable="false"><use href="#pm-i-roblox"/></svg></span><span class="pm-glare"></span></div></div></div><div class="pm-panel pm-k-steam" role="tabpanel" id="pm-panel-steam" aria-labelledby="pm-tab-steam"><div class="pm-grid"><div class="pm-copy"><h3>Steam Gift Cards</h3><p class="pm-desc">Steam gift cards are accepted in EUR (&euro;).</p><ul class="pm-chips"><li>Gift card</li><li>EUR (&euro;) only</li></ul></div><div class="pm-art" data-pm-tilt aria-hidden="true"><span class="pm-orb pm-orb-1"></span><span class="pm-orb pm-orb-2"></span><i class="pm-spark" style="left:18%;top:24%;animation-delay:0.2s"></i><i class="pm-spark" style="left:78%;top:18%;animation-delay:1.1s"></i><i class="pm-spark" style="left:70%;top:74%;animation-delay:2s"></i><i class="pm-spark" style="left:24%;top:70%;animation-delay:2.7s"></i><span class="pm-art-icon"><svg class="pm-ico" aria-hidden="true" focusable="false"><use href="#pm-i-steam"/></svg></span><span class="pm-glare"></span></div></div></div><div class="pm-panel pm-k-other" role="tabpanel" id="pm-panel-other" aria-labelledby="pm-tab-other"><div class="pm-grid"><div class="pm-copy"><h3>Other Gift Cards</h3><p class="pm-desc">Have another gift card in mind? <a href="/contact/">Contact me</a> and we can work it out.</p><ul class="pm-chips"><li>Gift card</li><li>Contact me first</li></ul></div><div class="pm-art" data-pm-tilt aria-hidden="true"><span class="pm-orb pm-orb-1"></span><span class="pm-orb pm-orb-2"></span><i class="pm-spark" style="left:18%;top:24%;animation-delay:0.2s"></i><i class="pm-spark" style="left:78%;top:18%;animation-delay:1.1s"></i><i class="pm-spark" style="left:70%;top:74%;animation-delay:2s"></i><i class="pm-spark" style="left:24%;top:70%;animation-delay:2.7s"></i><span class="pm-art-icon"><svg class="pm-ico" aria-hidden="true" focusable="false"><use href="#pm-i-other"/></svg></span><span class="pm-glare"></span></div></div></div></div><div class="pm-dep"><span class="pm-dep-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8l5 1.8v4c0 3-2.2 5.1-5 6.2-2.8-1.1-5-3.2-5-6.2v-4z"/><path d="M6 8l1.5 1.5L10.3 6.6"/></svg></span><div class="pm-dep-body"><p><strong>Deposit.</strong> I require a 50% deposit before starting work. The remaining balance is due before delivering the finished GFX.</p><div class="pm-dep-bar" aria-hidden="true"><span class="s1"><i></i><b>50% to start</b></span><span class="s2"><i></i><b>50% before delivery</b></span></div></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION ORDER: bundles > payment methods > order estimator > custom requests > how it works > read before ordering > FAQ > closing call to action. -->
 
     <!-- ===== ORDER ESTIMATOR =====
          Built by the script at the bottom of the page. Prices come from PRICES and BUNDLES there, the add-ons from ADDONS (also there),
@@ -1165,9 +1332,6 @@
                 <span class="est-mascot-glow"></span>
                 <span class="est-spark" style="--x: 6%; --y: 24%; --s: 14px; --d: 3.4s; --delay: 0s"></span>
                 <span class="est-spark" style="--x: 84%; --y: 12%; --s: 18px; --d: 4.1s; --delay: 0.9s"></span>
-                <span class="est-spark" style="--x: 93%; --y: 50%; --s: 11px; --d: 3.1s; --delay: 1.7s"></span>
-                <span class="est-spark" style="--x: 0%; --y: 60%; --s: 10px; --d: 3.8s; --delay: 2.3s"></span>
-                <span class="est-spark" style="--x: 64%; --y: 2%; --s: 12px; --d: 4.4s; --delay: 0.4s"></span>
                 <div class="est-mascot-float">
                   <div class="est-mascot-tilt">
                     <img src="/images/holding-robux.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async" draggable="false" onerror="this.closest('[data-est-mascot]').remove()">
@@ -1203,32 +1367,68 @@
           <h2 id="process-title" class="section-title">How It Works</h2>
         </div>
 
-        <ol class="process-steps process-steps-4">
-          <li class="process-step" data-reveal>
-            <span class="process-num" aria-hidden="true">1</span>
-            <h3 class="process-title">Choose Your Product</h3>
-            <p class="process-text">Browse the products and bundles above and pick what fits your project. Custom requests are welcome too.</p>
-            <ul class="pc-specs process-meta" aria-label="Details"><li>Products or bundles</li></ul>
-          </li>
-          <li class="process-step" data-reveal data-reveal-index="1">
-            <span class="process-num" aria-hidden="true">2</span>
-            <h3 class="process-title">Share Your Vision</h3>
-            <p class="process-text">Contact me with your idea, references, and any important details.</p>
-            <ul class="pc-specs process-meta" aria-label="Details"><li>Via the Contact page</li></ul>
-          </li>
-          <li class="process-step" data-reveal data-reveal-index="2">
-            <span class="process-num" aria-hidden="true">3</span>
-            <h3 class="process-title">Confirm the Details</h3>
-            <p class="process-text">We&rsquo;ll discuss your requirements and confirm the project details. Work starts once the deposit is in.</p>
-            <ul class="pc-specs process-meta" aria-label="Details"><li>50% deposit to start</li></ul>
-          </li>
-          <li class="process-step" data-reveal data-reveal-index="3">
-            <span class="process-num" aria-hidden="true">4</span>
-            <h3 class="process-title">Get Your Creation</h3>
-            <p class="process-text">I&rsquo;ll create your custom design, usually within 1&ndash;3 days depending on complexity. The remaining balance is due before I deliver the finished GFX.</p>
-            <ul class="pc-specs process-meta" aria-label="Details"><li>1&ndash;3 days</li></ul>
-          </li>
-        </ol>
+        <div class="hiw" data-hiw data-reveal>
+          <div class="hiw-tabs" role="tablist" aria-label="How it works: steps">
+            <button type="button" class="hiw-tab" role="tab" id="hiw-tab-1" aria-controls="hiw-panel-1" aria-label="Step 1: Choose Your Product"><i>1</i><span>Choose Your Product</span></button>
+            <button type="button" class="hiw-tab" role="tab" id="hiw-tab-2" aria-controls="hiw-panel-2" aria-label="Step 2: Share Your Vision"><i>2</i><span>Share Your Vision</span></button>
+            <button type="button" class="hiw-tab" role="tab" id="hiw-tab-3" aria-controls="hiw-panel-3" aria-label="Step 3: Confirm the Details"><i>3</i><span>Confirm the Details</span></button>
+            <button type="button" class="hiw-tab" role="tab" id="hiw-tab-4" aria-controls="hiw-panel-4" aria-label="Step 4: Get Your Creation"><i>4</i><span>Get Your Creation</span></button>
+          </div>
+          <div class="hiw-main">
+            <div class="hiw-panels">
+              <div class="hiw-panel" role="tabpanel" id="hiw-panel-1" aria-labelledby="hiw-tab-1">
+                <div class="hiw-grid">
+                  <div>
+                    <span class="hiw-chip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                    <h3>Choose Your Product</h3>
+                    <p>Browse the products and bundles above and pick what fits your project. Custom requests are welcome too.</p>
+                    <ul class="pc-specs process-meta" aria-label="Details"><li>Products or bundles</li></ul>
+                  </div>
+                  <span class="hiw-art"><img src="/images/work/portfolio-game-thumbnail-03.webp" alt="Example of a game thumbnail by Bcraft Designs" loading="lazy" decoding="async"></span>
+                </div>
+              </div>
+              <div class="hiw-panel" role="tabpanel" id="hiw-panel-2" aria-labelledby="hiw-tab-2">
+                <div class="hiw-grid">
+                  <div>
+                    <span class="hiw-chip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.9A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h3"/></svg></span>
+                    <h3>Share Your Vision</h3>
+                    <p>Contact me with your idea, references, and any important details.</p>
+                    <ul class="pc-specs process-meta" aria-label="Details"><li>Via the Contact page</li></ul>
+                  </div>
+                  <span class="hiw-art"><img src="/images/work/portfolio-thumbnail-01.webp" alt="Example of a thumbnail by Bcraft Designs" loading="lazy" decoding="async"></span>
+                </div>
+              </div>
+              <div class="hiw-panel" role="tabpanel" id="hiw-panel-3" aria-labelledby="hiw-tab-3">
+                <div class="hiw-grid">
+                  <div>
+                    <span class="hiw-chip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.2c0 4.4-3 7.8-7 9.8-4-2-7-5.4-7-9.8V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                    <h3>Confirm the Details</h3>
+                    <p>We&rsquo;ll discuss your requirements and confirm the project details. Work starts once the deposit is in.</p>
+                    <ul class="pc-specs process-meta" aria-label="Details"><li>50% deposit to start</li></ul>
+                  </div>
+                  <span class="hiw-art"><img src="/images/work/portfolio-gfx-01.webp" alt="Example of GFX by Bcraft Designs" loading="lazy" decoding="async"></span>
+                </div>
+              </div>
+              <div class="hiw-panel" role="tabpanel" id="hiw-panel-4" aria-labelledby="hiw-tab-4">
+                <div class="hiw-grid">
+                  <div>
+                    <span class="hiw-chip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+                    <h3>Get Your Creation</h3>
+                    <p>I&rsquo;ll create your custom design, usually within 1&ndash;3 days depending on complexity. The remaining balance is due before I deliver the finished GFX.</p>
+                    <ul class="pc-specs process-meta hiw-hot" aria-label="Details"><li>1&ndash;3 days</li></ul>
+                  </div>
+                  <span class="hiw-art"><img src="/images/work/portfolio-game-thumbnail-07.webp" alt="Example of a finished game thumbnail by Bcraft Designs" loading="lazy" decoding="async"></span>
+                </div>
+              </div>
+            </div>
+            <div class="hiw-bar" aria-hidden="true"><i></i></div>
+            <div class="hiw-nav">
+              <button type="button" class="button button-secondary hiw-back">Back</button>
+              <span class="hiw-count" aria-live="polite"></span>
+              <button type="button" class="button button-primary hiw-next">Next</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1243,101 +1443,6 @@
             <p class="pc-tos-text">Every commission is subject to the Bcraft Designs Terms of Service. Please take a moment to understand the terms before commissioning. Clear expectations, better commissions.</p>
           </div>
           <a class="button button-secondary" href="/tos/">Read the Terms of Service <svg class="pc-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== PAYMENT METHODS =====
-         Five informational cards (not checkout buttons). PayPal, Roblox and Steam use the
-         simple-icons marks (white); Robux uses the Robux icon (ROBUX_ICON in the script at the bottom).
-         No fees, rates or instructions are shown.
-         To hide the whole section until the list is confirmed, add the hidden attribute
-         to the <section> tag below. -->
-    <section class="payments payments-compact" id="payments" aria-labelledby="payments-title">
-      <div class="container">
-        <div class="payments-panel payments-panel-solo" data-reveal>
-          <div class="payments-content">
-            <h2 id="payments-title" class="payments-title">Payment Methods</h2>
-            <p class="payments-lead">Pick whichever works best for you.</p>
-            <ul class="pay-grid">
-              <li class="pay-card pay-card--robux pay-card--featured">
-                <div class="pay-card-stage">
-                  <div class="pay-card-face">
-                    <div class="pay-card-bg"></div>
-                    <div class="pay-card-mark" aria-hidden="true"><img class="pay-logo-img" data-robux-icon alt=""></div>
-                    <div class="pay-card-glare"></div>
-                  </div>
-                </div>
-                <div class="pay-card-caption">
-                  <h3 class="pay-card-name">Robux</h3>
-                  <p class="pay-card-desc">Pay with Robux for your Roblox-related commission.</p>
-                </div>
-              </li>
-              <li class="pay-card pay-card--paypal pay-card--featured">
-                <div class="pay-card-stage">
-                  <div class="pay-card-face">
-                    <div class="pay-card-bg"></div>
-                    <div class="pay-card-mark" aria-hidden="true"><svg class="pay-logo" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="currentColor" d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg></div>
-                    <div class="pay-card-glare"></div>
-                  </div>
-                </div>
-                <div class="pay-card-caption">
-                  <h3 class="pay-card-name">PayPal</h3>
-                  <p class="pay-card-desc">A convenient digital payment option.</p>
-                </div>
-              </li>
-              <li class="pay-card pay-card--roblox">
-                <div class="pay-card-stage">
-                  <div class="pay-card-face">
-                    <div class="pay-card-bg"></div>
-                    <div class="pay-card-mark" aria-hidden="true"><svg class="pay-logo" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="currentColor" d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></svg></div>
-                    <div class="pay-card-glare"></div>
-                  </div>
-                </div>
-                <div class="pay-card-caption">
-                  <h3 class="pay-card-name">Roblox Gift Cards</h3>
-                  <p class="pay-card-desc">Roblox gift cards accepted.</p>
-                </div>
-              </li>
-              <li class="pay-card pay-card--steam">
-                <div class="pay-card-stage">
-                  <div class="pay-card-face">
-                    <div class="pay-card-bg"></div>
-                    <div class="pay-card-mark" aria-hidden="true"><svg class="pay-logo" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></div>
-                    <div class="pay-card-glare"></div>
-                  </div>
-                </div>
-                <div class="pay-card-caption">
-                  <h3 class="pay-card-name">Steam Gift Cards</h3>
-                  <p class="pay-card-desc">Steam gift cards in EUR (&euro;).</p>
-                </div>
-              </li>
-              <li class="pay-card pay-card--gift">
-                <div class="pay-card-stage">
-                  <div class="pay-card-face">
-                    <div class="pay-card-bg"></div>
-                    <div class="pay-card-mark" aria-hidden="true"><svg class="pay-logo pay-logo-line" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg></div>
-                    <div class="pay-card-glare"></div>
-                  </div>
-                </div>
-                <div class="pay-card-caption">
-                  <h3 class="pay-card-name">Other Gift Cards</h3>
-                  <p class="pay-card-desc">Have another gift card in mind? <a href="/contact/">Contact me</a> to discuss it.</p>
-                </div>
-              </li>
-            </ul>
-            <!-- Two short notes: the Robux gamepass tax and the deposit. -->
-            <div class="pay-notes">
-              <p class="pc-roblox-note">
-                <img class="pc-roblox-plus" src="https://static.wikia.nocookie.net/roblox/images/4/40/BuilderIcons-Filled_Regular_-_roblox_plus.svg/revision/latest/scale-to-width-down/213?cb=20261005191530" alt="Roblox Plus" width="20" height="20" loading="lazy" referrerpolicy="no-referrer">
-                <span><strong>Paying in Robux?</strong> Payments need to cover the 30% Roblox gamepass tax, unless you have Roblox Plus. With Roblox Plus you don&rsquo;t need to cover it.</span>
-              </p>
-              <p class="pc-roblox-note">
-                <svg class="pc-note-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8l5 1.8v4c0 3-2.2 5.1-5 6.2-2.8-1.1-5-3.2-5-6.2v-4z"/><path d="M6 8l1.5 1.5L10.3 6.6"/></svg>
-                <span><strong>Deposit.</strong> I require a 50% deposit before starting work. The remaining balance is due before delivering the finished GFX.</span>
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1534,19 +1639,18 @@
 
   <!-- Product cards: "What’s covered" button and popover. Runs before the pricing script so the carousel treats the new buttons like the rest.
        EDIT THE TEXT HERE ONLY (CARD_INFO). Every card uses the same three parts: Covers, Not included, then the free extras and a link to the add-ons.
-       The "Extra characters (up to N in total)" numbers match CHARACTER_LIMITS in the estimator. -->
+       The character numbers come from Terms of Service section 07 (characters included in the price; extra ones are the Character add-on) and match CHARACTER_LIMITS in the estimator. -->
   <script>
     (function () {
       var CARD_INFO = {
-        'game-thumbnails':    { covers: ['Composed scene built around your game', '1 character'],                              not: ['Extra characters (up to 3 in total)', 'Roblox page mockup'] },
-        'game-icons':         { covers: ['Icon designed to stay clear at small sizes', '1 character'],                          not: ['Extra characters (up to 2 in total)', 'Roblox page mockup'] },
-        'game-logos':         { covers: ['Text logo for your game'],                                                            not: ['Characters or scene art', 'Roblox page mockup'] },   // no character limit is listed for logos yet
-        'renders':            { covers: ['1 polished render of your character', 'Plain background'],                           not: ['More than 1 character per render'] },
-        'profile-pictures':   { covers: ['1 character', 'Simple background'],                                                   not: ['More than 1 character per picture'] },
-        'youtube-thumbnails': { covers: ['Custom thumbnail for your video', '1 character'],                                     not: ['Extra characters (up to 2 in total)'] },
-        'youtube-banners':    { covers: ['Banner made in the right size for each platform', '1 character'],                     not: ['Extra characters (up to 2 in total)'] },
-        'ads-posters':        { covers: ['Custom ad or poster artwork', 'Plain background', '1 character'],                      not: ['Extra characters (up to 2 in total)'] },
-        'commission-sheets':  { covers: ['Layout and styling of your sheet', '1 character'],                                     not: ['More than 1 character per sheet', 'Writing your prices (send them as text)'] }
+        'game-thumbnails':    { covers: ['Composed scene built around your game', 'Up to 3 characters'],                        not: ['Characters beyond 3 (add-on)', 'Roblox page mockup'] },
+        'game-icons':         { covers: ['Icon designed to stay clear at small sizes', 'Up to 2 characters'],                    not: ['Characters beyond 2 (add-on)', 'Roblox page mockup'] },
+        'renders':            { covers: ['1 polished render of your character', 'Plain background'],                           not: ['More than 1 character (add-on)'] },
+        'profile-pictures':   { covers: ['1 character', 'Simple background'],                                                   not: ['More than 1 character (add-on)'] },
+        'youtube-thumbnails': { covers: ['Custom thumbnail for your video', 'Up to 2 characters'],                              not: ['Characters beyond 2 (add-on)'] },
+        'youtube-banners':    { covers: ['Banner made in the right size for each platform', 'Up to 2 characters'],              not: ['Characters beyond 2 (add-on)'] },
+        'ads-posters':        { covers: ['Custom ad or poster artwork', 'Plain background', 'Up to 2 characters'],                not: ['Characters beyond 2 (add-on)'] },
+        'commission-sheets':  { covers: ['Layout and styling of your sheet', '1 character'],                                     not: ['More than 1 character (add-on)', 'Writing your prices (send them as text)'] }
       };
       var FREE_EXTRAS = 'PSD file, transparent background, extra file formats, logo or username.';
       var ARROW = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1637,7 +1741,8 @@
         }
       });
 
-      document.addEventListener('pointerdown', function (e) { if (open && !open.wrap.contains(e.target)) closeInfo(false); });
+      // only the button and the popover count as "inside" (the wrapper is full width, so empty space beside the button must close it); capture phase so nothing can swallow the click
+      document.addEventListener('pointerdown', function (e) { if (open && !open.btn.contains(e.target) && !open.pop.contains(e.target)) closeInfo(false); }, true);
       document.addEventListener('keydown', function (e) {
         if (!open) return;
         if (e.key === 'Escape') { e.preventDefault(); closeInfo(true); }
@@ -2350,8 +2455,8 @@
         viewBtn.addEventListener('click', function () { setAddonsOpen(!collapse.classList.contains('is-open')); });
         var addHint = el('p', 'est-hint', 'Pick a product first, then add extras.');
         collapseInner.appendChild(addHint);
-        // Info box under the Character add-on: the most characters one piece of each product can have (listed in the order of the product cards).
-        // It only informs: the counter above still lets people go higher. Game Logos is not listed yet.
+        // Info box under the Character add-on: the characters included in each product's price, as in Terms of Service section 07 (listed in the order of the product cards).
+        // It only informs: extra characters cost the add-on price each, so the counter above has no cap.
         var CHARACTER_LIMITS = [
           { id: 'game-thumbnails',    label: 'Game Thumbnails',    max: 3 },
           { id: 'game-icons',         label: 'Game Icons',         max: 2 },
@@ -2367,13 +2472,13 @@
           var box = el('li', 'est-charnote');
           var head = el('div', 'est-charnote-head');
           head.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5.5M12 7.6v.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>');
-          head.appendChild(el('span', '', 'Max characters per piece'));
+          head.appendChild(el('span', '', 'Characters included per piece'));
           box.appendChild(head);
           var grid = el('ul', 'est-charnote-grid');
           CHARACTER_LIMITS.forEach(function (c) {
             var item = el('li', 'est-charnote-item');
             item.appendChild(el('span', 'est-charnote-name', c.label));
-            item.appendChild(el('strong', 'est-charnote-max', 'Max ' + c.max));
+            item.appendChild(el('strong', 'est-charnote-max', 'Up to ' + c.max));
             grid.appendChild(item);
             charNoteItems[c.id] = item;
           });
@@ -3288,6 +3393,149 @@
         image.src = src;
       }
 
+      // ---- Several images on one card: a slider with dots that moves on by itself every 5 seconds ----
+      // The card keeps its own picture (data-pc-art) as the first one and adds random pieces of the same kind from your
+      // portfolio (the WORK list in script.js, matched to the product with WORK_PRICING_SLUG). Every visit shows a new mix.
+      // GALLERY_MAX is the most pictures one card shows in total, its own one included.
+      // To choose the pictures yourself instead, list them on the <img>:  data-pc-more="/images/a.webp, /images/b.webp"
+      // Pieces with a very different shape from the card's frame are skipped (16:9 art would be squashed into the Social Banners strip).
+      // A card with nothing to add (no matching portfolio category) stays a single picture.
+      // The slider only moves by itself on the card in the middle, and it pauses while the mouse is on it, while a keyboard
+      // user is on its dots, while the tab is hidden, and always for people who ask their device for reduced motion.
+      var GALLERY_SECONDS = 5;
+      var GALLERY_MAX = 3;
+      var GALLERY_SHAPE_TOLERANCE = 1.4;
+      var reduceMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function shuffled(list) {
+        var a = list.slice(), i, j, t;
+        for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+        return a;
+      }
+      function galleryCandidates(img, slide) {
+        var more = img.getAttribute('data-pc-more');
+        if (more) return more.split(',').map(function (u) { return u.trim(); }).filter(Boolean);
+        if (typeof WORK_ITEMS === 'undefined' || typeof WORK_PRICING_SLUG === 'undefined') return [];   // both come from script.js
+        var slug = slide.getAttribute('data-product');
+        var own = [img.getAttribute('data-pc-art'), img.getAttribute('data-pc-fallback')];
+        return shuffled(WORK_ITEMS.filter(function (w) {
+          return WORK_PRICING_SLUG[w.category] === slug && own.indexOf(w.image) === -1;
+        }).map(function (w) { return w.image; })).slice(0, 8);
+      }
+      function findGalleryExtras(img, art, slide, done) {
+        var list = galleryCandidates(img, slide), found = [];
+        var manual = !!img.getAttribute('data-pc-more');
+        var frame = art.offsetWidth && art.offsetHeight ? art.offsetWidth / art.offsetHeight : 0;
+        (function next(n) {
+          if (found.length >= GALLERY_MAX - 1 || n >= list.length) { done(found); return; }
+          var probe = new Image();
+          probe.onload = function () {
+            var r = probe.naturalWidth / probe.naturalHeight;
+            if (manual || !frame || !r || Math.max(r, frame) / Math.min(r, frame) <= GALLERY_SHAPE_TOLERANCE) found.push(list[n]);
+            next(n + 1);
+          };
+          probe.onerror = function () { next(n + 1); };
+          probe.src = list[n];
+        })(0);
+      }
+
+      function buildGallery(img) {
+        var art = img.closest('.pc-art'), slide = img.closest('.pc-slide');
+        if (!art || !slide || art.getAttribute('data-gallery')) return;
+        art.setAttribute('data-gallery', '1');
+        function start() {
+          var run = function () { findGalleryExtras(img, art, slide, function (extras) { if (extras.length) mountGallery(img, art, slide, extras); }); };
+          // script.js (the portfolio list) can still be loading: wait for it
+          if (typeof WORK_ITEMS === 'undefined' && document.readyState !== 'complete') window.addEventListener('load', run, { once: true });
+          else run();
+        }
+        // pick the extra pictures only when the card is close to the screen
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) { io.disconnect(); start(); }
+          }, { rootMargin: '300px' });
+          io.observe(art);
+        } else start();
+      }
+
+      function mountGallery(first, art, slide, extras) {
+        var baseAlt = first.getAttribute('alt') || '';
+        var track = document.createElement('div');
+        track.className = 'pc-gal-track';
+        art.insertBefore(track, first);
+        track.appendChild(first);
+        var imgs = [first];
+        extras.forEach(function (url) {
+          var m = new Image();
+          m.className = 'work-image is-loaded';
+          m.src = url;
+          m.decoding = 'async';
+          m.draggable = false;
+          track.appendChild(m);
+          imgs.push(m);
+        });
+        var total = imgs.length, cur = 0, timer = 0, hovered = false, focused = false, inView = true, dots = [];
+
+        function button(cls, label, text) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = cls;
+          b.setAttribute('aria-label', label);
+          if (text) b.textContent = text;
+          b.addEventListener('click', function (e) { e.stopPropagation(); });
+          return b;
+        }
+        var dotsBox = document.createElement('div'), pill = document.createElement('div');
+        dotsBox.className = 'pc-gal-dots';
+        pill.className = 'pc-gal-pill';
+        pill.setAttribute('role', 'group');
+        pill.setAttribute('aria-label', 'Example images');
+        for (var k = 0; k < total; k++) {
+          (function (n) {
+            var d = button('', 'Show example ' + (n + 1) + ' of ' + total);
+            d.addEventListener('click', function () { go(n); });
+            dots.push(d);
+            pill.appendChild(d);
+          })(k);
+        }
+        dotsBox.appendChild(pill);
+        art.appendChild(dotsBox);
+
+        function canPlay() {
+          return slide.classList.contains('is-active') && !document.hidden && !hovered && !focused && inView && !reduceMotionMQ.matches;
+        }
+        function schedule() {
+          clearTimeout(timer);
+          timer = 0;
+          if (canPlay()) timer = setTimeout(function () { go(cur + 1); }, GALLERY_SECONDS * 1000);
+        }
+        function go(n) {
+          cur = (n + total) % total;
+          track.style.transform = 'translateX(' + (-100 * cur) + '%)';
+          imgs.forEach(function (m, j) {
+            m.alt = baseAlt + ' (' + (j + 1) + ' of ' + total + ')';
+            m.setAttribute('aria-hidden', j === cur ? 'false' : 'true');
+          });
+          dots.forEach(function (d, j) { d.setAttribute('aria-current', j === cur ? 'true' : 'false'); });
+          schedule();
+        }
+
+        // pausing: mouse over the picture, keyboard focus on the dots, hidden tab, card not in the middle, card off screen
+        art.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovered = true; schedule(); } });
+        art.addEventListener('pointerleave', function () { hovered = false; schedule(); });
+        art.addEventListener('focusin', function () { focused = !!art.querySelector(':focus-visible'); schedule(); });
+        art.addEventListener('focusout', function () { focused = false; schedule(); });
+        document.addEventListener('visibilitychange', schedule);
+        if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener('change', schedule);
+        if ('MutationObserver' in window) {
+          new MutationObserver(schedule).observe(slide, { attributes: true, attributeFilter: ['class'] });
+        }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; schedule(); }, { threshold: 0.2 }).observe(art);
+        }
+        go(0);
+      }
+
       // ---- Artwork: shows the real file if it exists, otherwise the labelled slot stays ----
       // Each example is shown at its real resolution (the social banner at a wide banner shape, 2560 x 423).
       // Anything that is not 16:9 is centred at its own shape instead of being cropped to fill the frame.
@@ -3303,6 +3551,7 @@
           img.classList.add('is-loaded');
           var art = img.closest('.pc-art');
           if (art) art.classList.add('has-art');
+          buildGallery(img);   // extra pictures for this card, if any (see the gallery code above)
           var stage = art && art.closest('.pc-stage');
           var slide = img.closest('.pc-slide');
           if (!art || !stage || !slide) return;
@@ -3487,6 +3736,57 @@
       window.requestAnimationFrame(function () { root.classList.add('is-ready'); });
     })();
   </script>
+  <!-- How It Works: steps one at a time. Tabs, Back / Next and the arrow keys; without JavaScript all four steps are simply shown. -->
+  <script>
+    (function () {
+      document.querySelectorAll('[data-hiw]').forEach(function (root) {
+        var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+        var panels = [].slice.call(root.querySelectorAll('[role="tabpanel"]'));
+        var bar = root.querySelector('.hiw-bar i'), count = root.querySelector('.hiw-count');
+        var back = root.querySelector('.hiw-back'), next = root.querySelector('.hiw-next');
+        var cur = 0, total = panels.length;
+        root.classList.add('is-js');
+
+        function show(k, focus, animate) {
+          cur = k;
+          tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === k ? 'true' : 'false'); t.tabIndex = j === k ? 0 : -1; });
+          panels.forEach(function (p, j) {
+            p.hidden = j !== k;
+            p.classList.remove('is-in');
+            if (j === k && animate) { void p.offsetWidth; p.classList.add('is-in'); }
+          });
+          bar.style.width = ((k + 1) / total * 100) + '%';
+          count.textContent = 'Step ' + (k + 1) + ' of ' + total;
+          back.disabled = k === 0;
+          next.disabled = k === total - 1;
+          if (focus) tabs[k].focus();
+        }
+        tabs.forEach(function (t, k) {
+          t.addEventListener('click', function () { show(k, false, true); });
+          t.addEventListener('keydown', function (e) {
+            var n = null;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (cur + 1) % total;
+            else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (cur - 1 + total) % total;
+            else if (e.key === 'Home') n = 0;
+            else if (e.key === 'End') n = total - 1;
+            if (n === null) return;
+            e.preventDefault();
+            show(n, true, true);
+          });
+        });
+        back.addEventListener('click', function () { show(cur - 1, false, true); });
+        next.addEventListener('click', function () { show(cur + 1, false, true); });
+
+        // a picture that does not load is removed, so the blue panel behind it shows instead of a broken icon
+        root.querySelectorAll('img').forEach(function (img) {
+          function drop() { img.remove(); }
+          if (img.complete && !img.naturalWidth) drop(); else img.addEventListener('error', drop);
+        });
+        show(0, false, false);
+      });
+    })();
+  </script>
+
   <!-- FAQ accordion: buttons toggle aria-expanded; Up / Down / Home / End move between questions. -->
   <script>
     (function () {
@@ -3580,33 +3880,13 @@
 
       if (calm) return;
 
-      // 3) Leans a little towards the mouse (only with a mouse, only while the figure is on screen)
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        var px = 0, py = 0, pending = false;
-        var clamp = function (n) { return Math.max(-1, Math.min(1, n)); };
-        var lean = function () {
-          pending = false;
-          var r = mascot.getBoundingClientRect();
-          if (r.bottom < 0 || r.top > window.innerHeight) return;
-          mascot.style.setProperty('--mx', clamp((px - (r.left + r.width / 2)) / 420).toFixed(3));
-          mascot.style.setProperty('--my', clamp((py - (r.top + r.height / 2)) / 320).toFixed(3));
-        };
-        document.addEventListener('pointermove', function (e) {
-          px = e.clientX; py = e.clientY;
-          if (!pending) { pending = true; requestAnimationFrame(lean); }
-        }, { passive: true });
-        document.documentElement.addEventListener('mouseleave', function () {
-          mascot.style.setProperty('--mx', '0'); mascot.style.setProperty('--my', '0');
-        });
-      }
-
       // 4) The estimate changed (the estimator announces every update): hop, flare and a few stars
       var last = null, popTimer = 0;
       function burst() {
         var pop = mascot.querySelector('.est-mascot-pop');
-        for (var i = 0; i < 9; i++) {
-          var a = (Math.PI * 2 * i) / 9 + Math.random() * 0.5;
-          var d = 46 + Math.random() * 46;
+        for (var i = 0; i < 4; i++) {
+          var a = (Math.PI * 2 * i) / 4 + Math.random() * 0.5;
+          var d = 30 + Math.random() * 24;
           var s = document.createElement('span');
           s.className = 'est-burst';
           s.style.setProperty('--dx', Math.round(Math.cos(a) * d) + 'px');
@@ -3640,6 +3920,7 @@
       var pill = document.querySelector('#catalogue .pc-seg');
       var visual = art && art.parentNode;
       if (!art || !pill || !visual) return;
+      if (pill.compareDocumentPosition(art) & Node.DOCUMENT_POSITION_FOLLOWING) return;   // the hero now comes after the cards, so there is no switch below it to hide behind
       var wide = window.matchMedia('(min-width: 1101px)');
 
       // The picture file may have empty (transparent) space at its bottom. Measure it, so it is the figure itself
@@ -3680,6 +3961,65 @@
       window.addEventListener('resize', place);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
       setTimeout(place, 1400);       // once more after the page has faded in
+    })();
+  </script>
+  <script>
+    /* Payment Methods: click a method and the frame fills in. Arrow keys work too. */
+    (function () {
+      var root = document.querySelector('[data-pm]');
+      if (!root) return;
+      var frame = root.querySelector('.pm-frame');
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-pm-tab]'));
+      var panels = Array.prototype.slice.call(root.querySelectorAll('.pm-panel'));
+      function replay() { frame.classList.remove('is-replay'); void frame.offsetWidth; frame.classList.add('is-replay'); }
+      function show(key, focus) {
+        var changed = frame.getAttribute('data-active') !== key;
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-pm-tab') === key;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          if (on && focus) t.focus();
+        });
+        if (!changed) return;
+        panels.forEach(function (p) { p.classList.toggle('is-on', p.id === 'pm-panel-' + key); });
+        frame.setAttribute('data-active', key);
+        replay();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t.getAttribute('data-pm-tab')); });
+        t.addEventListener('keydown', function (e) {
+          var n = null;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+          else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') n = 0;
+          else if (e.key === 'End') n = tabs.length - 1;
+          if (n === null) return;
+          e.preventDefault();
+          show(tabs[n].getAttribute('data-pm-tab'), true);
+        });
+      });
+      /* The "check the 30% gamepass tax note" link in the page hint opens the Robux details */
+      document.querySelectorAll('a[href="#payments"]').forEach(function (a) {
+        a.addEventListener('click', function () { show('robux'); });
+      });
+      /* Soft 3D tilt + moving glare on the picture (mouse only, not with reduced motion) */
+      var canHover = window.matchMedia('(hover: hover)').matches;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (canHover && !calm) {
+        root.querySelectorAll('[data-pm-tilt]').forEach(function (a) {
+          a.addEventListener('pointermove', function (e) {
+            var b = a.getBoundingClientRect();
+            var x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+            a.style.setProperty('--ry', ((x - 0.5) * 14).toFixed(2) + 'deg');
+            a.style.setProperty('--rx', ((0.5 - y) * 14).toFixed(2) + 'deg');
+            a.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+            a.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+          });
+          a.addEventListener('pointerleave', function () {
+            a.style.setProperty('--rx', '0deg'); a.style.setProperty('--ry', '0deg');
+          });
+        });
+      }
     })();
   </script>
 </body>

@@ -151,6 +151,22 @@
     }
     @media (prefers-reduced-motion: reduce) { .news-close { transition: none; } }
 
+
+    /* ===== Working with Bcraft Designs (end of the homepage) ===== */
+    .tos-teaser .tos-panel { position: relative; display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid rgba(var(--rgb-blue), 0.25); border-radius: 22px; overflow: hidden;
+      background: radial-gradient(ellipse 60% 120% at 100% 0%, rgba(var(--rgb-blue), 0.14), transparent 65%), var(--color-surface); box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+    .tos-eyebrow { margin: 0 0 0.5rem; color: var(--color-accent-bright); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .tos-head .cta-text { max-width: 44rem; }
+    .tos-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+    .tos-point { display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem 1rem; border: 1px solid rgba(var(--rgb-blue), 0.2); border-radius: 14px; background: rgba(var(--rgb-blue), 0.06); transition: border-color 0.2s ease, background-color 0.2s ease; }
+    @media (hover: hover) { .tos-point:hover { border-color: rgba(var(--rgb-blue), 0.5); background: rgba(var(--rgb-blue), 0.12); } }
+    .tos-point-icon { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid rgba(var(--rgb-blue), 0.4); border-radius: 12px; background: rgba(var(--rgb-blue), 0.12); color: var(--color-accent-bright); }
+    .tos-point-body { display: grid; gap: 0.1rem; min-width: 0; }
+    .tos-point-body strong { font-family: var(--font-display); font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; }
+    .tos-point-body span { color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.35; }
+    .tos-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    @media (max-width: 860px) { .tos-points { grid-template-columns: minmax(0, 1fr); } .tos-teaser .tos-panel { padding: var(--space-3); } }
+    @media (max-width: 520px) { .tos-actions .button { width: 100%; justify-content: center; } }
   </style>
 
 </head>
@@ -1099,17 +1115,34 @@
       </div>
     </section>
 
-    <!-- ===== TERMS OF SERVICE TEASER =====
-         Same plain style as the closing call to action on the other pages. -->
+    <!-- ===== WORKING WITH BCRAFT DESIGNS (end of the homepage) =====
+         Terms of Service teaser: heading + three short facts + the two buttons. Styles: ".tos-teaser" in the <style> block in the <head>. -->
     <section class="page-cta tos-teaser" aria-labelledby="tos-strip-title">
       <div class="container">
-        <div class="cta-panel" data-reveal>
-          <div>
+        <div class="tos-panel" data-reveal>
+          <div class="tos-head">
+            <p class="tos-eyebrow">Before you commission</p>
             <h2 id="tos-strip-title" class="cta-title">Working with Bcraft Designs</h2>
-            <p class="cta-text">Every commission is subject to the Bcraft Designs Terms of Service. Please take a moment to understand the terms before commissioning.</p>
-            <p class="cta-text">Clear expectations. Better commissions.</p>
+            <p class="cta-text">Every commission is subject to the Bcraft Designs Terms of Service. Please take a moment to understand the terms before commissioning. Clear expectations, better commissions.</p>
           </div>
-          <a class="button button-primary button-lg" href="/tos/">Read the Terms of Service &rarr;</a>
+          <ul class="tos-points">
+            <li class="tos-point">
+              <span class="tos-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 2.6v5.4c0 4.4-2.9 7.6-7 9-4.1-1.4-7-4.6-7-9V5.6z"/><path d="M9 12l2.2 2.2L15.3 10"/></svg></span>
+              <span class="tos-point-body"><strong>Terms of Service</strong><span>Apply to every commission.</span></span>
+            </li>
+            <li class="tos-point">
+              <span class="tos-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.6 9.6c-.4-.9-1.4-1.4-2.6-1.4-1.5 0-2.6.8-2.6 2 0 2.7 5.4 1.3 5.4 4 0 1.2-1.2 2-2.8 2-1.3 0-2.4-.6-2.8-1.6"/></svg></span>
+              <span class="tos-point-body"><strong>50% deposit</strong><span>50% to start, the rest before delivery.</span></span>
+            </li>
+            <li class="tos-point">
+              <span class="tos-point-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5h7.7l9.3 9.3a1.6 1.6 0 0 1 0 2.3l-5.4 5.4a1.6 1.6 0 0 1-2.3 0z"/><circle cx="8" cy="9" r="1.2"/></svg></span>
+              <span class="tos-point-body"><strong>Starting prices</strong><span>Confirm your project details with me first.</span></span>
+            </li>
+          </ul>
+          <div class="tos-actions">
+            <a class="button button-primary button-lg" href="/tos/">Read the Terms of Service &rarr;</a>
+            <a class="button button-secondary button-lg" href="/pricing/">See Pricing</a>
+          </div>
         </div>
       </div>
     </section>

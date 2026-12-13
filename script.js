@@ -280,7 +280,7 @@ const MOUSE_LIGHT = true;
 //                  "none" = no seasonal theme at all
 //   SEASON_WINDOWS [month, day] to [month, day], inclusive. They must not overlap.
 // ==========================================================
-const SEASON_MODE = "auto";
+const SEASON_MODE = "christmas";   // TESTING: forced to Christmas. Set back to "auto" when done.
 const SEASON_WINDOWS = {
   halloween: { from: [10, 10],  to: [10, 31] },
   christmas: { from: [12, 15],  to: [12, 26] },
@@ -399,6 +399,15 @@ const HALLOWEEN_POPUP = {
 //   image   - your picture, saved at 1430 x 731 px
 //   endsAt  - the sale ends here (countdown, then the popup is gone).
 //             Currently 26 December at 23:59:59.
+//   bannerScale - (optional) how big the banner shows inside the popup. 1 = the whole banner,
+//             small and fully visible; bigger = a taller, larger banner that crops a little
+//             from the left and right (1.25 = 20% cropped, 1.5 = 33% cropped). The popup width stays the same.
+//   bannerFocus - (optional) which part of the banner stays in view when it is zoomed, "x% y%".
+//             50% = centre, a higher x% keeps more of the RIGHT side (Santa), a lower one more of the left.
+//   bannerPan - (optional) the zoomed banner glides from one side to the other and back, like a tween:
+//             { from, to, duration (ms for one full round trip), hold (0-0.4, how long it rests at each side) }.
+//             "from" shows the left (the text), "to" the right (Santa). null = no animation, bannerFocus is used.
+//   width   - (optional) popup width in px, default 340.
 // All other settings work exactly like in HALLOWEEN_POPUP.
 // The offer below is a placeholder: change percent, text and date.
 // ==========================================================
@@ -406,13 +415,16 @@ const CHRISTMAS_POPUP = {
   enabled: CURRENT_SEASON === "christmas",
   image: "/images/christmas-popup-01.webp",
   alt: "Christmas sale artwork",
+  bannerScale: 1.5,
+  bannerFocus: "85% 50%",
+  bannerPan: { from: "6% 50%", to: "94% 50%", duration: 6000, hold: 0.22 },   // the banner glides left and right (set to null for a still banner)
   eyebrow: "Christmas Sale",
-  percent: "25%",
+  percent: "20%",
   off: "off",
   note: "",
   buttonText: "Commission Me",
   buttonLink: "/pricing/",
-  tabText: "25% off",
+  tabText: "20% off",
   delay: 3000,
   endsAt: SEASON_YEAR + "-12-26T23:59:59"
 };
@@ -584,7 +596,7 @@ const WORK_FORMATS = {
   "Game Icons":         { width: 1000, height: 1000 },
   "Profile Pictures":   { width: 1000, height: 1000 },
   "Commission Sheets":  { width: 1920, height: 1080 },
-  "Ads & Posters":      { width: 1920, height: 1080 },
+  "Ads & Posters":      { width: 1920, height: 1080, auto: true },   // auto: the frame takes the real shape of each picture (banners, posters...)
   "Renders":            { width: 1000, height: 1000 },
   "YouTube Thumbnails": { width: 1920, height: 1080 },
   "Social Banners":    { width: 2560, height: 1440 },
@@ -605,7 +617,8 @@ const WORK = {
     { image: "/images/work/portfolio-game-thumbnail-05.webp",  id: 19 },
     { image: "/images/work/portfolio-game-thumbnail-06.webp",  id: 20 },
     { image: "/images/work/portfolio-game-thumbnail-07.webp",  id: 21 },
-    { image: "/images/work/portfolio-game-thumbnail-08.webp",  id: 28 }
+    { image: "/images/work/portfolio-game-thumbnail-08.webp",  id: 28 },
+    { image: "/images/work/portfolio-game-thumbnail-09.webp",  id: 30 }
   ],
   "Game Icons": [
     { image: "/images/work/featured-logo-01.webp",             id: 4,  featured: 5 },
@@ -627,7 +640,9 @@ const WORK = {
     { image: "/images/work/featured-gfx-02.webp",              id: 6,  featured: 7 },
     { image: "/images/work/portfolio-gfx-01.webp",             id: 7 },
     { image: "/images/work/portfolio-render-03.webp",          id: 23 },
-    { image: "/images/work/portfolio-render-04.webp",          id: 29 }
+    { image: "/images/work/portfolio-render-04.webp",          id: 29 },
+    { image: "/images/work/portfolio-render-05.webp",          id: 31 },
+    { image: "/images/work/portfolio-render-06.webp",          id: 32 }
   ],
   "YouTube Thumbnails": [
     { image: "/images/work/featured-thumbnail-01.webp",        id: 2,  featured: 2 },
@@ -1143,8 +1158,7 @@ const commissionPricing = {
   icons:      { label: "Game Icons",                     category: "Game Icons",        base: 25, robux: 6600 },
   ads:        { label: "Ads & Posters",                  category: "Ads & Posters",     base: 20, robux: 5300 },
   banners:    { label: "Social Banners",                category: "Social Banners",   base: 20, robux: 5300 },
-  sheets:     { label: "Commission/Price Sheet Designs", category: "Commission Sheets", base: 20, robux: 5300 },
-  logos:      { label: "Game Logos",                     category: "Game Logos",        base: 15, robux: 3900 }
+  sheets:     { label: "Commission/Price Sheet Designs", category: "Commission Sheets", base: 20, robux: 5300 }
 };
 
 const commissionSettings = {
@@ -1633,6 +1647,7 @@ function applyMegaContent(mega) {
 // A button on the banner while a sale is running: "Claim 20% off" (it follows the season popup that is on)
 function applyMegaBannerCta(mega) {
   const banner = mega.panel.querySelector(".mega-banner");
+  if (mega.name === "pricing") return;   // no "Claim" button in the Pricing menu, only in the Work menu
   if (!banner || banner.querySelector(".mega-banner-cta")) return;
   const sale = [HALLOWEEN_POPUP, CHRISTMAS_POPUP, SUMMER_POPUP].find((popup) => {
     return popup.enabled && Date.now() < new Date(popup.endsAt).getTime();
@@ -1959,7 +1974,7 @@ function applyMegaPricing(mega) {
 // ----- Featured bundle (banner + bundle card) -----
 // Names used in "1x Game Icons, 2x Game Thumbnails ..." (a key not listed here is written out from its key)
 const MEGA_PRODUCT_NAMES = {
-  "game-thumbnails": "Game Thumbnails", "game-icons": "Game Icons", "game-logos": "Game Logos",
+  "game-thumbnails": "Game Thumbnails", "game-icons": "Game Icons",
   "renders": "Renders", "profile-pictures": "Profile Pictures", "youtube-thumbnails": "YouTube Thumbnails",
   "ads-posters": "Ads & Posters", "youtube-banners": "Social Banners", "commission-sheets": "Sheet Designs"
 };
@@ -3385,6 +3400,15 @@ const LIGHTBOX_SETTINGS = {
   // format, so a wrong export is easy to spot. Nothing changes on the page.
   function checkFormat(img, item) {
     const format = formatOf(item.category);
+    if (format.auto) {   // banner / poster sizes differ: the frame follows the real picture, nothing is cropped
+      const fitFrame = () => {
+        const card = img.closest(".portfolio-item");
+        if (card && img.naturalWidth && img.naturalHeight) card.style.setProperty("--art-ratio", img.naturalWidth + " / " + img.naturalHeight);
+      };
+      img.addEventListener("load", fitFrame);
+      if (img.complete) fitFrame();
+      return;
+    }
     if (format.fit === "contain") return;
     img.addEventListener("load", () => {
       const expected = format.width / format.height;
@@ -5771,6 +5795,7 @@ function buildSalePopup(cfg, STORAGE_KEY, theme) {
 
   const popup = document.createElement("aside");
   popup.className = "sale-popup" + (theme ? " sale-popup--" + theme : "");
+  if (cfg.width) popup.style.width = "min(" + cfg.width + "px, calc(100vw - 2rem))";   // optional wider popup = bigger banner
   popup.setAttribute("role", "dialog");
   popup.setAttribute("aria-label", cfg.eyebrow + ", " + cfg.percent + " " + cfg.off);
   popup.setAttribute("aria-hidden", "true");
@@ -5820,6 +5845,26 @@ function buildSalePopup(cfg, STORAGE_KEY, theme) {
   const image = popup.querySelector(".sale-popup-image");
   image.alt = cfg.alt || "";
   image.onload = () => {
+    // the art box follows the shape of the picture (cfg.bannerScale makes it a bit taller = bigger banner)
+    if (image.naturalWidth && image.naturalHeight) {
+      const art = popup.querySelector(".sale-popup-art");
+      const scale = Math.max(1, cfg.bannerScale || 1);   // >1 = taller box, so the banner is shown bigger (centre stays visible)
+      if (art) art.style.aspectRatio = (image.naturalWidth / scale) + " / " + image.naturalHeight;
+      if (cfg.bannerFocus) image.style.objectPosition = cfg.bannerFocus;
+      const pan = cfg.bannerPan;
+      if (pan && scale > 1 && image.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        // rest on the left, glide to the right, rest, glide back (ease in and out on every move)
+        const h = Math.min(0.4, Math.max(0, pan.hold == null ? 0.25 : pan.hold));
+        const ease = "cubic-bezier(0.65, 0, 0.35, 1)";
+        image.animate([
+          { objectPosition: pan.from, easing: ease, offset: 0 },
+          { objectPosition: pan.from, easing: ease, offset: h },
+          { objectPosition: pan.to, easing: ease, offset: 0.5 },
+          { objectPosition: pan.to, easing: ease, offset: 0.5 + h },
+          { objectPosition: pan.from, offset: 1 }
+        ], { duration: pan.duration || 10000, iterations: Infinity });
+      }
+    }
     requestAnimationFrame(() => image.classList.add("is-loaded"));
   };
   image.onerror = () => {
@@ -6963,6 +7008,9 @@ const SEASON_ART = {
 // A pine garland, striped baubles, a golden star and a snowflake on threads,
 // and Santa's sleigh (a flying silhouette) passing a crescent moon.
 // ==========================================================
+// Santa's sleigh with the reindeer flying across the hero. Off on all pages; set to true to bring it back.
+const CHRISTMAS_SLEIGH = false;
+
 (function () {
   if (!CHRISTMAS_DECOR) return;
   const hero = document.querySelector(".hero, .page-hero, .about-hero, .contact-hero");
@@ -7054,8 +7102,10 @@ const SEASON_ART = {
   // Santa's sleigh: a silhouette, flying left to right. Three layers move it:
   // the outer one carries it across, the middle one makes it rise and fall in a
   // wave, the inner one banks it. The reindeer gallop (legs, head, bobbing).
-  html += '<span class="xm-sleigh" style="--dur:36s;--delay:3s"><span class="xm-sleigh-wave"><span class="xm-sleigh-tilt">' +
-    SANTA_SIL.split("__DEER__").join(DEER_PARTS) + '</span></span></span>';
+  if (CHRISTMAS_SLEIGH) {
+    html += '<span class="xm-sleigh" style="--dur:36s;--delay:3s"><span class="xm-sleigh-wave"><span class="xm-sleigh-tilt">' +
+      SANTA_SIL.split("__DEER__").join(DEER_PARTS) + '</span></span></span>';
+  }
 
   // A few golden sparkles
   for (let i = 0; i < 12; i++) {
@@ -7235,7 +7285,7 @@ const NAV_CTA_ROLL_TEXT = "Let\u2019s Build It!";
 
 // ==========================================================
 // HOMEPAGE HOVER FX
-// Homepage only. Adds the layers that the hover animations in style.css
+// Hero buttons: homepage only. FAQ hover light: every page. Adds the layers that the hover animations in style.css
 // ("HOMEPAGE HOVER FX") need.
 //
 // SWITCHES (true = on, false = off):
@@ -7243,14 +7293,15 @@ const NAV_CTA_ROLL_TEXT = "Let\u2019s Build It!";
 //    button (by MuhammadHasann). "View Reviews" = its text scrolls up on hover and five
 //    rating stars pop out above it. The rating pill has its own, separate hover.
 //    Off = the hero buttons look exactly like they did before.
-//  - HOME_HOVER_FX: the FAQ (accent bar, nudge, cursor-following light).
+//  - HOME_HOVER_FX: the FAQ on ALL pages (accent bar, nudge, cursor-following light).
 // The real label always stays in the button for screen readers.
 // ==========================================================
 const HERO_BUTTON_FX = true;
 const HOME_HOVER_FX = true;
 
 (function () {
-  if (!IS_HOME_PAGE) return;
+  // The hero buttons are homepage only; the FAQ hover light now runs on every page.
+  const onHome = IS_HOME_PAGE;
 
   const mk = (tag, cls) => { const n = document.createElement(tag); n.className = cls; return n; };
   const labelOf = (button) => {
@@ -7258,7 +7309,7 @@ const HOME_HOVER_FX = true;
     return nodes.length ? { nodes, text: nodes.map((n) => n.nodeValue.trim()).join(" ") } : null;
   };
 
-  if (HERO_BUTTON_FX) {
+  if (HERO_BUTTON_FX && onHome) {
     // ----- View My Work (Uiverse stars button) -----
     const primary = document.querySelector(".hero-actions .button-primary");
     const pl = primary && labelOf(primary);
@@ -7689,7 +7740,12 @@ const HOME_HOVER_FX = true;
   const christmas = season === "christmas";
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const TARGETS = ".button, .filter-chip, .cat-chip, .review-filter, .review-arrow, .pc-nav";
+  // Every real button counts: <button>, role="button", submit/button inputs, <summary>, plus links that are styled as buttons
+  // (class name contains button / btn / chip / pill / cta) and the older named ones.
+  const TARGETS = [".button", ".filter-chip", ".cat-chip", ".review-filter", ".review-arrow", ".pc-nav",
+    "button", "[role='button']", "input[type='button']", "input[type='submit']", "input[type='reset']", "summary",
+    "a[class*='button']", "a[class*='btn']", "a[class*='chip']", "a[class*='pill']", "a[class*='cta']"].join(", ");
+  const SKIP = ".sx-pal-px, .fx-layer";   // the mini-game pixel would burst on every hit
   const FLAKE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>';
   const EMBER = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7" fill="#ffa86b"/></svg>';
   const BITS = christmas
@@ -7735,6 +7791,7 @@ const HOME_HOVER_FX = true;
   document.addEventListener("click", (event) => {
     const target = event.target.closest ? event.target.closest(TARGETS) : null;
     if (!target || target.disabled || target.getAttribute("aria-disabled") === "true") return;
+    if (target.closest(SKIP)) return;
     let x = event.clientX;
     let y = event.clientY;
     if (!x && !y) {   // keyboard click: burst from the middle of the button

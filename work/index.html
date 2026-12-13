@@ -31,6 +31,13 @@
       .portfolio-grid.has-spotlight:has(.portfolio-item:hover) .portfolio-item:not(:hover) .portfolio-art { filter: brightness(0.7) saturate(0.75); }
     }
     @media (prefers-reduced-motion: reduce) { .portfolio-grid.has-spotlight .portfolio-art { transition: none; } }
+
+    /* Seasonal decorations (Christmas garland, baubles, Halloween, summer) used to sit BEHIND the artwork wall and its dark veil,
+       so the garland looked half hidden and tangled with the pictures. Now they are drawn in front of the wall and veil
+       (and still behind the heading and text, which are at z-index 3). */
+    .page-hero--wall > .xm-decor,
+    .page-hero--wall > .hw-decor,
+    .page-hero--wall > .sm-decor { z-index: 2; }
   </style>
 </head>
 <body>
@@ -400,11 +407,14 @@
           im.src = item.image;
         });
       })).then(function (found) {
-        var pieces = found.filter(Boolean);
+        // every picture only once: the same file is never used twice, and no picture is shared between two rows
+        var seen = {};
+        var pieces = found.filter(function (p) { if (!p || seen[p.src]) return false; seen[p.src] = 1; return true; });
         if (!pieces.length) return;
-        for (var r = 0; r < ROWS; r++) {
-          var mine = pieces.filter(function (p, i) { return i % ROWS === r; });
-          if (!mine.length) mine = [pieces[r % pieces.length]];
+        // three rows again (fewer only if there are fewer than three different pictures); no picture is shared between two rows
+        var rows = Math.min(ROWS, pieces.length);
+        for (var r = 0; r < rows; r++) {
+          var mine = pieces.filter(function (p, i) { return i % rows === r; });
           var row = document.createElement('div'), track = document.createElement('div');
           row.className = 'wk-row'; track.className = 'wk-track';
           row.style.setProperty('--r', r);

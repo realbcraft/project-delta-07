@@ -32,6 +32,12 @@
      imageAlt  optional description of the image for screen readers
      imageSize optional. The image's resolution as "width x height", e.g. "1280x720"
                (default 1280x720). Sets the thumbnail's shape for this post only.
+     imageStyle optional. "fade" = for a wide banner: the picture melts into the card instead of sitting
+               in a framed box (big card: on the right, list rows: on the left). In the opened article
+               the full picture is still shown. Leave it out for the normal framed thumbnail.
+     imageFocus optional. With imageStyle "fade": which part of the picture stays in view, "x% y%".
+               100% 50% = the right side, 0% 50% = the left side, 50% 50% = the centre (default).
+     imageFocusFeature optional. The same, but only for the big card of the newest post (default: imageFocus).
      featured  optional. true = shown large at the top of "All".
                If no post is marked, the newest one is featured.
      badge     optional label on the post, e.g. "Draft".
@@ -41,6 +47,7 @@
    exactly the name written in its "image" line below:
      images/news-website-launch-01.webp    "Our brand new website is live"
      images/halloween-popup-01.webp        "20% Off Everything Halloween Sale"
+     images/news-christmas-promotion-2026.webp   "The Christmas Sale is here"
    For a new post, follow the same pattern: images/news-<topic>-01.webp
 
    Anything you still need to fill in can be written as [[LIKE THIS]]
@@ -49,12 +56,39 @@
    ========================================================== */
 const NEWS_POSTS = [
   {
+    id: "christmas-sale-2026",
+    date: "2026-12-13",
+    category: "Promotions",
+    title: "🎄 The Christmas Sale is here: 20% Off!",
+    summary: "Treat yourself (or your game) this Christmas! My Christmas sale is live with 20% off until December 26th. Santa has approved it.",
+    featured: true,
+    imageStyle: "fade",           // the picture melts into the card instead of sitting in a framed box
+    imageFocus: "100% 50%",       // small row (when it is not the newest post): only Santa stays in view
+    imageFocusFeature: "88% 50%", // big card (newest post): the wide picture, a little to the right
+    image: "images/news-christmas-promotion-2026.webp",
+    imageAlt: "Christmas sale: 20% off",
+    content: [
+      "The snow is falling, the lights are up, and my prices just got a lot friendlier. From now until December 26th, you can get 20% off your commission. A new thumbnail, a fresh game icon, a render or a whole set for your game: this is the best time to order.",
+      { heading: "🎁 What you get" },
+      { list: ["20% off your commission, with the discount already taken off the final price.", "The same quality and the same care as always, just a lot cheaper.", "Orders of every size are welcome: single pieces and full bundles."] },
+      { heading: "⏰ How long does it last?" },
+      "The sale ends on December 26th at 23:59. The countdown in the little popup on every page of the site shows exactly how much time is left. Once it hits zero, the regular prices are back, so don't wait too long!",
+      { heading: "❓ How to order" },
+      { list: ["1. Open the Pricing page and pick the service or bundle you want.", "2. Send me a message and tell me what you have in mind.", "3. I'll confirm everything with you and your 20% off is applied to the order."] },
+      "Good to know: the Christmas sale can't be combined with the $5.00 New Client Offer, so you get whichever is better for you. The usual TOS and the 50% deposit apply.",
+      "Happy holidays, and thank you for an amazing year! 💙"
+    ],
+    cta: { text: "Commission Me", href: "/pricing/" }
+  },
+
+  {
     id: "new-client-promotion",
     date: "2026-10-22",
     category: "Promotions",
     title: "New Client Offer: Get $5.00 Off Your First Commission!",
     summary: "We're introducing a special welcome offer for new Bcraft Designs clients! New clients can receive $5.00 or 1.500 Robux off their first eligible commission!",
     featured: true,
+    imageStyle: "fade",
     image: "images/news-5-client-promotion.webp",
     imageAlt: "New $5 gift promotion",
     content: [
@@ -73,6 +107,7 @@ const NEWS_POSTS = [
     title: "my brand new website is live",
     summary: "my work, pricing, client reviews and contact details are all in one place now. Better than ever!",
     featured: true,
+    imageStyle: "fade",
     image: "images/news-website-launch-01.webp",
     imageAlt: "The new Bcraft Designs website",
     content: [
@@ -85,6 +120,7 @@ const NEWS_POSTS = [
     category: "Promotions",
     title: "20% Off Everything Halloween Sale",
     imageSize: "1430x731",
+    imageStyle: "fade",
     image: "images/halloween-popup-01.webp",
     imageAlt: "Halloween sale: 20% off everything",
     summary: "Everything is 20% off during my Halloween sale, which runs until October 31st.",

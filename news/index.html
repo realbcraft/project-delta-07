@@ -84,6 +84,29 @@
       .news-row-arrow { display: block; }
     }
 
+    /* Fade-in pictures (imageStyle: "fade" in news-data.js): no framed box, the picture melts into the card.
+       Big card: the picture fills the right side. List row: it fills the left side. The opened article still shows it in full. */
+    .news-thumb.is-fade { aspect-ratio: auto; border: 0; border-radius: 0; background: none; }
+    .news-thumb.is-fade::before { display: none; }
+    .news-thumb.is-fade .news-thumb-img { object-fit: cover; object-position: var(--focus, 100% 50%); transform-origin: var(--focus, 100% 50%); transition: transform 0.9s ease; }
+    .news-feature.has-fade:hover .news-thumb-img, .news-row.has-fade:hover .news-thumb-img { transform: scale(1.05); }
+    .news-feature.has-fade .news-thumb-img { object-position: var(--focus-feature, var(--focus, 50% 50%)); transform-origin: var(--focus-feature, var(--focus, 50% 50%)); }   /* big card: its own focus */
+
+    .news-feature.has-fade { --pad: var(--space-3); min-height: 15rem; }
+    @media (min-width: 640px) { .news-feature.has-fade { --pad: var(--space-4); } }
+    .news-feature.has-fade .news-thumb.is-fade { z-index: 0; order: -1; width: auto; max-width: none; height: 11rem; margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent); mask-image: linear-gradient(180deg, #000 45%, transparent); }
+    @media (min-width: 900px) {
+      .news-feature.has-fade { grid-template-columns: 1fr; min-height: 18rem; }
+      .news-feature.has-fade .news-thumb.is-fade { position: absolute; top: 0; right: 0; bottom: 0; order: 0; width: 64%; height: auto; margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 44%); mask-image: linear-gradient(90deg, transparent, #000 44%); }
+    }
+
+    .news-row.has-fade { grid-template-columns: 5.5rem 1fr; }
+    .news-row.has-fade .news-thumb.is-fade { align-self: stretch; margin: -0.9rem 0 -0.9rem -1rem; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent); mask-image: linear-gradient(90deg, #000 62%, transparent); }
+    @media (min-width: 720px) {
+      .news-row.has-fade { grid-template-columns: 11rem 1fr auto; }
+      .news-row.has-fade .news-thumb.is-fade { margin: -1rem 0 -1rem calc(var(--space-3) * -1); }
+    }
+
     /* The whole row is clickable through the headline button */
     .news-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
     .news-open::after { content: ""; position: absolute; inset: 0; z-index: 3; }
@@ -546,15 +569,19 @@
 
     // Small thumbnail. No image (or a missing file) shows the Bcraft logo
     // template tile. realOnly = skip the tile (used inside the article view).
-    function thumbEl(post, alt, realOnly) {
+    function thumbEl(post, alt, realOnly, fade) {
       if (realOnly && !post.image) return null;
       var box = el("div", "news-thumb");
       // Per-post resolution: imageSize "1280x720" (or [1280, 720]) in news-data.js. Default 1280 x 720.
       var dims = String(post.imageSize || "").match(/(\d+)\s*[x×,]\s*(\d+)/i);
       var imgW = dims ? Number(dims[1]) : 1280, imgH = dims ? Number(dims[2]) : 720;
-      if (dims && imgW > 0 && imgH > 0) box.style.aspectRatio = imgW + " / " + imgH;
+      var isFade = !!(fade && post.image && post.imageStyle === "fade");   // melts into the card (big card and list rows only)
+      if (isFade) { box.classList.add("is-fade"); box.style.setProperty("--focus", post.imageFocus || "50% 50%"); box.style.setProperty("--focus-feature", post.imageFocusFeature || post.imageFocus || "50% 50%"); }
+      else if (dims && imgW > 0 && imgH > 0) box.style.aspectRatio = imgW + " / " + imgH;
       function template() {
         if (realOnly) { box.remove(); return; }
+        box.classList.remove("is-fade");                                  // the picture is missing: back to the normal logo tile
+        if (box.parentElement) box.parentElement.classList.remove("has-fade");
         box.classList.add("is-template");
         var logo = document.createElement("img");
         logo.className = "news-thumb-logo";
@@ -572,6 +599,9 @@
         img.loading = "lazy";
         img.decoding = "async";
         img.addEventListener("error", function () { img.remove(); template(); });
+        if (post.imageStyle === "fade" && !isFade) {                       // article header: the full banner in its real shape
+          img.addEventListener("load", function () { if (img.naturalWidth && img.naturalHeight) box.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight; });
+        }
         img.src = post.image;
         box.style.setProperty("--img", 'url("' + String(post.image).replace(/"/g, "%22") + '")');   // blurred copy fills the space around the picture
         box.appendChild(img);
@@ -591,7 +621,9 @@
     function rowEl(post, i) {
       var row = el("article", "news-row");
       row.style.setProperty("--i", String(Math.min(i, 8)));
-      row.appendChild(thumbEl(post, ""));
+      var rowThumb = thumbEl(post, "", false, true);
+      if (rowThumb.classList.contains("is-fade")) row.classList.add("has-fade");
+      row.appendChild(rowThumb);
 
       var main = el("div", "news-row-main");
       main.appendChild(metaEl(post, "news-meta"));
@@ -629,7 +661,9 @@
       if (post.cta && post.cta.href) actions.appendChild(linkEl(post.cta, "button button-secondary"));
       body.appendChild(actions);
       box.appendChild(body);
-      box.appendChild(thumbEl(post, ""));
+      var featThumb = thumbEl(post, "", false, true);
+      if (featThumb.classList.contains("is-fade")) box.classList.add("has-fade");
+      box.appendChild(featThumb);
       return box;
     }
 
