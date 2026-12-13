@@ -164,28 +164,24 @@ const X_NAME = "Bcraft | bcraftdesigns.com";
 /* X-POSTS:START  (auto-generated from x-links.txt by GitHub Actions. Do not edit by hand, add links to x-links.txt instead) */
 const X_POSTS = [
   {
-    "url": "https://x.com/realbcraft/status/2124781008939876863",
-    "date": "2026-11-23",
-    "image": "images/x-2124781008939876863.webp",
+    "url": "https://x.com/realbcraft/status/2131153350423151044",
+    "date": "2026-12-10",
+    "image": "images/x-2131153350423151044.webp",
     "text": [
-      "🥳Giveaway Time!",
-      "🏆1,000 Robux",
-      "How to enter:",
-      "✅Follow me & Retweet",
-      "💬 Reply with your Roblox Username",
-      "🩵 That's it! With some luck the 1,000 Robux will be yours!",
-      "📅Ends: 11.30.26 @ 12:00 PM EDT",
-      "🎲random winner chosen & DM'ed. (New winner picked if no reply in 48 hours)."
+      "🎉 Just finished making a Game Thumbnail for Build a Gallery.",
+      "Check the game out here: https://www.roblox.com/games/78305182410628/"
     ]
   },
   {
-    "url": "https://x.com/realbcraft/status/2124729568519163996",
-    "date": "2026-11-23",
-    "image": "images/x-2124729568519163996.webp",
+    "url": "https://x.com/realbcraft/status/2127447933251723508",
+    "date": "2026-11-30",
+    "image": "images/x-2127447933251723508.webp",
     "text": [
-      "💙Made this fresh set for Heist Showdown!",
-      "Visit the game here: https://www.roblox.com/games/115276350266504",
-      "🌐Order yours here: https://bcraftdesigns.com"
+      "🎉Congrats to @ccut1es! Check your dms.",
+      "The Winner of the giveaway!",
+      "You've won 1,000 Robux.",
+      "Didn't win? No worries! More giveaways soon",
+      "Want custom GFX?  https://bcraftdesigns.com"
     ]
   }
 ];
