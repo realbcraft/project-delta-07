@@ -164,24 +164,31 @@ const X_NAME = "Bcraft | bcraftdesigns.com";
 /* X-POSTS:START  (auto-generated from x-links.txt by GitHub Actions. Do not edit by hand, add links to x-links.txt instead) */
 const X_POSTS = [
   {
+    "url": "https://x.com/realbcraft/status/2132230630134149354",
+    "date": "2026-12-13",
+    "image": "images/x-2132230630134149354.webp",
+    "text": [
+      "🎅 HO HO HO! The Christmas Sale is here!",
+      "🎄 20% OFF EVERYTHING",
+      "⏰ Ends December 26th",
+      "✅ Santa has approved this one",
+      "🎄 My whole site just got a Christmas makeover. Come Take a look!",
+      "🌐 Read the news: https://bcraftdesigns.com/news/#post=christmas-sale-2026"
+    ],
+    "tags": [
+      "Roblox",
+      "RobloxGFX",
+      "ChristmasSale",
+      "BcraftDesigns"
+    ]
+  },
+  {
     "url": "https://x.com/realbcraft/status/2131153350423151044",
     "date": "2026-12-10",
     "image": "images/x-2131153350423151044.webp",
     "text": [
       "🎉 Just finished making a Game Thumbnail for Build a Gallery.",
       "Check the game out here: https://www.roblox.com/games/78305182410628/"
-    ]
-  },
-  {
-    "url": "https://x.com/realbcraft/status/2127447933251723508",
-    "date": "2026-11-30",
-    "image": "images/x-2127447933251723508.webp",
-    "text": [
-      "🎉Congrats to @ccut1es! Check your dms.",
-      "The Winner of the giveaway!",
-      "You've won 1,000 Robux.",
-      "Didn't win? No worries! More giveaways soon",
-      "Want custom GFX?  https://bcraftdesigns.com"
     ]
   }
 ];
