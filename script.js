@@ -247,8 +247,11 @@ const MEGA_TRIGGER_LINKS = {
 //   meta   - the small second part after the dot, e.g. the delivery time ("" = none)
 //   button - the button label, buttonLink - where it goes
 // ----------------------------------------------------------
+//   While status is "closed" the sticky banner at the top of every page is shown too, and the
+//   delivery time is hidden. The button then uses buttonClosed instead of button.
+//   To reopen: set status back to "open" (or "limited"). The banner disappears by itself.
 const MEGA_STRIP = {
-  status: "open",
+  status: "closed",
   text: {
     open:    "Open for commissions",
     limited: "Limited slots left",
@@ -256,8 +259,126 @@ const MEGA_STRIP = {
   },
   meta: "1\u20133 day delivery",
   button: "Commission Me",
+  buttonClosed: "View pricing",
   buttonLink: "/pricing/"
 };
+
+// ----------------------------------------------------------
+// STICKY COMMISSIONS BANNER (every page)
+// Shown above the header whenever MEGA_STRIP.status is "closed". Styles: style.css, "COMMISSIONS BANNER".
+// ----------------------------------------------------------
+const COMMISSION_BANNER_TEXT = "My commissions are currently closed.";
+
+// WAITLIST button in that banner. It opens a small window (see "openWaitlist" below).
+//   message  - the prewritten message (visitors can edit it)
+//   email    - where the Email button writes to
+//   endpoint - optional form service address (for example from formspree.io). With it, the window
+//              also gets a "Join the waitlist" button that sends the sign-up straight to you.
+const WAITLIST = {
+  label: "Join the waitlist",
+  message: "Hi! Please add me to your commission waitlist and let me know when you open again.\n\nI'm interested in: ",
+  email: "bcraftforbusiness@gmail.com",
+  endpoint: ""
+};
+
+let waitlistDialog = null;
+function openWaitlist() {
+  if (!waitlistDialog) {
+    const d = document.createElement("dialog");
+    d.className = "waitlist";
+    d.setAttribute("aria-labelledby", "waitlist-title");
+    d.innerHTML =
+      '<button class="waitlist-close" type="button" aria-label="Close">&times;</button>' +
+      '<h2 id="waitlist-title">Join the waitlist</h2>' +
+      '<p>Commissions are closed right now. Send me this message and ask to be added.</p>' +
+      '<form>' +
+        '<label>Your message<textarea name="message" rows="5" maxlength="800" required></textarea></label>' +
+        (WAITLIST.endpoint
+          ? '<label>Discord username or email<input name="contact" required maxlength="100"></label>' +
+            '<button class="button button-primary" type="submit">Join the waitlist</button>'
+          : '') +
+      '</form>' +
+      '<div class="waitlist-contacts">' +
+        '<a data-way="discord" target="_blank" rel="noopener noreferrer">Discord</a>' +
+        '<a data-way="email">Email</a>' +
+        '<a data-way="x" target="_blank" rel="noopener noreferrer">X</a>' +
+      '</div>' +
+      '<p class="waitlist-status" role="status"></p>';
+    document.body.appendChild(d);
+
+    const form = d.querySelector("form");
+    const box = form.querySelector("textarea");
+    const status = d.querySelector(".waitlist-status");
+    box.value = WAITLIST.message;
+    // Only the × button (or the Esc key) closes the window
+    d.querySelector(".waitlist-close").addEventListener("click", () => d.close());
+
+    d.querySelectorAll("[data-way]").forEach((link) => {
+      const way = link.dataset.way;
+      const setHref = () => {
+        link.href = way === "email"
+          ? "mailto:" + WAITLIST.email + "?subject=" + encodeURIComponent("Commission waitlist") + "&body=" + encodeURIComponent(box.value)
+          : SOCIAL_LINKS[way];
+      };
+      setHref();
+      box.addEventListener("input", setHref);
+      if (way === "email") return;
+      link.addEventListener("click", () => {
+        copyText(box.value).then((ok) => {
+          status.textContent = ok ? "Message copied. Paste it to me there." : "Couldn't copy. Select the message and copy it yourself.";
+        });
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!WAITLIST.endpoint) return;
+      const send = form.querySelector('[type="submit"]');
+      send.disabled = true;
+      status.textContent = "Sending...";
+      fetch(WAITLIST.endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then((response) => {
+          if (!response.ok) throw new Error("failed");
+          status.textContent = "You're on the list.";
+        })
+        .catch(() => {
+          send.disabled = false;
+          status.textContent = "That didn't send. Please try again.";
+        });
+    });
+    waitlistDialog = d;
+  }
+  waitlistDialog.showModal();
+}
+
+(function showCommissionBanner() {
+  if (MEGA_STRIP.status !== "closed") return;
+  function build() {
+    if (document.querySelector(".site-banner")) return;
+    const banner = document.createElement("div");
+    banner.className = "site-banner";
+    banner.setAttribute("role", "status");
+    const dot = document.createElement("span");
+    dot.className = "site-banner-dot";
+    dot.setAttribute("aria-hidden", "true");
+    const text = document.createElement("span");
+    text.className = "site-banner-text";
+    text.textContent = COMMISSION_BANNER_TEXT;
+    banner.append(dot, text);
+    const join = document.createElement("button");
+    join.type = "button";
+    join.className = "site-banner-waitlist";
+    join.textContent = WAITLIST.label;
+    join.addEventListener("click", openWaitlist);
+    banner.appendChild(join);
+    const header = document.querySelector(".site-header");
+    if (header && header.parentNode) header.parentNode.insertBefore(banner, header);
+    else document.body.insertBefore(banner, document.body.firstChild);
+    document.documentElement.classList.add("has-site-banner");
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+  else build();
+})();
 
 
 // ==========================================================
@@ -642,11 +763,13 @@ const WORK = {
     { image: "/images/work/portfolio-render-03.webp",          id: 23 },
     { image: "/images/work/portfolio-render-04.webp",          id: 29 },
     { image: "/images/work/portfolio-render-05.webp",          id: 31 },
-    { image: "/images/work/portfolio-render-06.webp",          id: 32 }
+    { image: "/images/work/portfolio-render-06.webp",          id: 32 },
+    { image: "/images/work/portfolio-render-07.webp",          id: 33 }
   ],
   "YouTube Thumbnails": [
     { image: "/images/work/featured-thumbnail-01.webp",        id: 2,  featured: 2 },
-    { image: "/images/work/featured-thumbnail-02.webp",        id: 5,  featured: 6 }
+    { image: "/images/work/featured-thumbnail-02.webp",        id: 5,  featured: 6 },
+    { image: "/images/work/portfolio-youtube-thumbnail-03.webp", id: 34 }
   ],
   "Social Banners": [
     { image: "/images/work/portfolio-thumbnail-02.webp",       id: 13, title: "YouTube Banner" }
@@ -815,14 +938,6 @@ const REVIEWS_FEATURED_LIMIT = 6;
 //     players: "2.4K", favorites: "18K", visits: "3.1M", likes: "94%", genre: "Adventure" }  // all optional
 // If a game is in both places, the two entries are merged (this list wins).
 const WORKED_ON_GAMES = [
-  // ---- TEST GAMES: remove these two entries when you are done testing the carousel ----
-  { name: "Test Obby", url: "https://www.roblox.com/games/", image: "/images/logo.webp", imageFit: "contain",
-    description: "A second test game, only here to try out the carousel.",
-    players: "850", visits: "420K", likes: "88%", genre: "Obby" },
-  { name: "Test Tycoon", url: "https://www.roblox.com/games/", image: "/images/logo.webp", imageFit: "contain",
-    description: "A third test game, only here to try out the carousel.",
-    players: "5.1K", visits: "12M", likes: "96%", genre: "Tycoon" },
-  // ---- END TEST GAMES ----
 ];
 
 const REVIEWS = [
@@ -1309,7 +1424,7 @@ const WELCOME_OFFER = {
   glowY: "19%",
   particles: 18,
   contactNotice: "always",
-  contactText: "To redeem it, DM me and mention the welcome offer. If you don\u2019t, I can\u2019t apply it to your order.",
+  contactText: "Mention the welcome offer when you message me, or add it yourself in the estimator tool on the pricing page.",
   eyebrow: "Welcome offer",
   off: "off",
   sub: "your first order",
@@ -1675,11 +1790,13 @@ function applyMegaStrip(mega) {
   const sep = strip.querySelector(".mega-strip-sep");
   const button = strip.querySelector(".mega-strip-button");
   if (text) text.textContent = MEGA_STRIP.text[status];
+  const showMeta = !!MEGA_STRIP.meta && status !== "closed";   // no delivery time while closed
   if (meta) meta.textContent = MEGA_STRIP.meta || "";
-  if (sep) sep.hidden = !MEGA_STRIP.meta;
-  if (meta) meta.hidden = !MEGA_STRIP.meta;
+  if (sep) sep.hidden = !showMeta;
+  if (meta) meta.hidden = !showMeta;
   if (button) {
-    button.firstChild.textContent = MEGA_STRIP.button + " ";
+    const label = status === "closed" && MEGA_STRIP.buttonClosed ? MEGA_STRIP.buttonClosed : MEGA_STRIP.button;
+    button.firstChild.textContent = label + " ";
     button.href = MEGA_STRIP.buttonLink;
   }
 }
@@ -2926,105 +3043,58 @@ window.addEventListener("resize", () => {
 })();
 
 // ==========================================================
-// FEATURED WORK: SIDEWAYS GALLERY (homepage, desktop)
-// style.css pins the section and slides the track (heading + pieces) sideways while
-// you scroll. All this does is measure how far the track has to travel and
-// hand that number to the CSS as --work-travel, so the section is exactly
-// tall enough. It re-measures when the window or the row changes size.
+// FEATURED WORK: ARROWS FOR THE SWIPE ROW (homepage)
+// The row itself scrolls with CSS (style.css, "SWIPE ROW").
 // ==========================================================
 (function () {
-  const section = document.querySelector(".work");
-  const track = section && section.querySelector(".work-track");
-  const stage = section && section.querySelector(":scope > .container");
-  if (!track || !stage) return;
+  const grid = document.querySelector("[data-work-grid]");
+  if (!grid) return;
 
-  function measure() {
-    const cs = getComputedStyle(stage);
-    const visible = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const travel = Math.max(0, Math.ceil(track.scrollWidth - visible));
-    section.style.setProperty("--work-travel", travel + "px");
-
-    // Empty space the centred content leaves above itself on the pinned screen
-    const footer = stage.querySelector(".work-footer");
-    if (footer) {
-      const content = footer.offsetTop + footer.offsetHeight - track.offsetTop;
-      const free = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - content;
-      section.style.setProperty("--work-lift", Math.max(0, Math.floor(free / 2)) + "px");
-    }
-  }
-
-  measure();
-  window.addEventListener("resize", measure);
-  window.addEventListener("load", measure);
-  if ("ResizeObserver" in window) new ResizeObserver(measure).observe(track);
-})();
-
-// ==========================================================
-// FEATURED WORK GALLERY: DEPTH AND PARALLAX (homepage, desktop)
-// Works together with the sideways gallery above and the block at the end of
-// style.css. While the gallery is on:
-//   - every piece gets --focus (1 in the middle of the screen, 0 at the edges):
-//     the CSS makes the middle piece full size and bright, the edges smaller and dimmer
-//   - every piece gets --px: the picture drifts inside its frame, so it moves
-//     slower than the frame (a window onto the artwork)
-// Nothing is added to the page's look outside the gallery layout.
-// ==========================================================
-(function () {
-  const section = document.querySelector(".work");
-  const track = section && section.querySelector(".work-track");
-  const grid = section && section.querySelector("[data-work-grid]");
-  if (!section || !track || !grid) return;
-
-  const supported = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: view()"));
-  const query = window.matchMedia("(min-width: 960px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
-  const active = () => supported && query.matches;
-
-  // ----- Depth + parallax -----
-  const FOCUS_FLAT = 0.3;    // the middle of the screen: this much of a card's width counts as "centre"
-  const DRIFT = 0.07;        // how much of the distance from the centre the picture shifts
-  const DRIFT_MAX = 0.05;    // never more than this share of the frame width (the spare picture is 6%)
-  let queued = false;
+  const arrows = createEl("div", "work-arrows");
+  const make = (symbol, label, direction) => {
+    const button = createEl("button", "", symbol);
+    button.type = "button";
+    button.setAttribute("aria-label", label);
+    button.addEventListener("click", () => {
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      grid.scrollBy({ left: direction * grid.clientWidth * 0.8, behavior: calm ? "auto" : "smooth" });
+    });
+    arrows.appendChild(button);
+    return button;
+  };
+  const prev = make("\u2190", "Previous pieces", -1);
+  const next = make("\u2192", "Next pieces", 1);
+  grid.after(arrows);
 
   function update() {
-    queued = false;
-    if (!active()) return;
-    const bounds = section.getBoundingClientRect();
-    if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
-
-    const half = window.innerWidth / 2;
-    const cards = Array.prototype.slice.call(grid.querySelectorAll(".portfolio-item"));
-
-    // read everything first ...
-    const values = cards.map((card) => {
-      const box = card.getBoundingClientRect();
-      const width = card.offsetWidth;
-      const offset = box.left + box.width / 2 - half;
-      const away = Math.min(1, Math.max(0, Math.abs(offset) - width * FOCUS_FLAT) / half);
-      const focus = 1 - away * away * (3 - 2 * away);
-      const limit = width * DRIFT_MAX;
-      const shift = Math.max(-limit, Math.min(limit, -offset * DRIFT));
-      return [focus, shift];
-    });
-
-    // ... then write
-    cards.forEach((card, i) => {
-      card.style.setProperty("--focus", values[i][0].toFixed(3));
-      card.style.setProperty("--px", values[i][1].toFixed(1));
-    });
+    const max = grid.scrollWidth - grid.clientWidth;
+    arrows.hidden = max <= 2;
+    prev.disabled = grid.scrollLeft <= 2;
+    next.disabled = grid.scrollLeft >= max - 2;
   }
 
-  function schedule() {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(update);
+  grid.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  window.addEventListener("load", update);
+  // "Swipe me" nudge: runs while the row is on screen, stops for good once it is used
+  let used = false;
+  const stopNudge = () => {
+    used = true;
+    grid.classList.remove("is-nudging");
+  };
+  ["pointerdown", "keydown", "focusin"].forEach((type) => {
+    grid.addEventListener(type, stopNudge);
+    arrows.addEventListener(type, stopNudge);
+  });
+  arrows.addEventListener("click", stopNudge);
+  grid.addEventListener("scroll", () => { if (grid.scrollLeft > 20) stopNudge(); }, { passive: true });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      grid.classList.toggle("is-nudging", !used && !arrows.hidden && entries[0].isIntersecting);
+    }, { threshold: 0.5 }).observe(grid);
   }
 
-  schedule();
-  window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
-  window.addEventListener("load", schedule);
-  if (query.addEventListener) query.addEventListener("change", schedule);
-  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(track);
+  update();
 })();
 
 
@@ -3064,6 +3134,7 @@ window.addEventListener("resize", () => {
     copy.hidden = false;
     const svg = link.querySelector("svg");
     if (svg) tiktokIcon(svg);
+    link.childNodes.forEach((n) => { if (n.nodeType === 3) n.textContent = n.textContent.replace("YouTube", "TikTok"); });
     item.after(copy);
   });
 
@@ -6520,6 +6591,11 @@ function buildSalePopup(cfg, STORAGE_KEY, theme) {
     cfg.eyebrow + ": " + formatUsd(cfg.discountUsd) + " " + cfg.off +
     (cfg.robuxOff > 0 ? " or " + formatRobuxAmount(cfg.robuxOff) + " Robux " + cfg.off : "");
   notice.querySelector(".welcome-offer-notice-text").textContent = cfg.contactText;
+  const estimatorA = document.createElement("a");
+  estimatorA.className = "welcome-offer-notice-link";
+  estimatorA.href = cfg.estimatorLink;
+  estimatorA.textContent = "Open the estimator \u2192";
+  notice.querySelector(".welcome-offer-notice-text").after(estimatorA);
 
   const noticeBtn = notice.querySelector(".welcome-offer-notice-btn");
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -8559,3 +8635,148 @@ const HOME_HOVER_FX = true;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showTip);
   else showTip();
 })();
+
+// ===== CONTACT PAGE: message builder =====
+// Contact page message builder
+(function () {
+  const form = document.getElementById("ct-form");
+  if (!form) return;
+  const idea = document.getElementById("ct-idea");
+  const preview = document.getElementById("ct-preview");
+  const note = document.getElementById("ct-note");
+  const mail = document.getElementById("ct-mail");
+  const types = [...document.querySelectorAll("#ct-types button")];
+  const times = [...document.querySelectorAll("#ct-when button")];
+  const picked = (list) => list.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.textContent);
+  const art = document.getElementById("ct-art"), W = "/images/work/";
+  const ART = { "game-thumbnails": "portfolio-game-thumbnail-03", "game-icons": "game-icon-02", "renders": "portfolio-render-03", "profile-pictures": "portfolio-pfp-02", "youtube-thumbnails": "featured-thumbnail-01", "ads-posters": "portfolio-ad-01", "youtube-banners": "featured-gfx-01", "commission-sheets": "portfolio-gfx-01", "custom-request": "portfolio-logo-01" };
+  const stage = document.getElementById("ct-stage"), size = document.getElementById("ct-size");
+  const board = art.parentElement;
+  const DIM = { "game-thumbnails": [1920, 1080], "game-icons": [1000, 1000], "renders": [1000, 1000], "youtube-thumbnails": [1280, 720], "commission-sheets": [1920, 1080], "profile-pictures": [1, 1, "Profile Picture"], "youtube-banners": [3, 1, "Social Banner"] };
+  let rand = "", useNatural = false, nameLabel = "";
+  function pickRandom() {
+    const pool = [...new Set(Object.values(ART))].filter((f) => f !== rand);
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function setBoard(w, h, label) {
+    const k = Math.min(340 / w, 215 / h);
+    board.style.width = Math.round(w * k) + "px";
+    board.style.height = Math.round(h * k) + "px";
+    size.textContent = label;
+  }
+  art.addEventListener("load", () => { if (useNatural && art.naturalWidth) setBoard(art.naturalWidth, art.naturalHeight, nameLabel || art.naturalWidth + " \u00d7 " + art.naturalHeight); });
+  let message = "";
+
+  function render() {
+    const what = picked(types), when = picked(times), text = idea.value.trim();
+    const lines = ["Hi Bcraft! I’d like to commission " + (what.length ? what.join(", ") : "a graphic") + "."];
+    if (text) lines.push("", text);
+    if (when.length) lines.push("", "Timing: " + when[0]);
+    message = lines.join("\n");
+    preview.textContent = message;
+    const last = types.filter((x) => x.getAttribute("aria-pressed") === "true").pop();
+    const key = last ? last.dataset.p : "game-thumbnails";
+    const fixed = DIM[key];
+    const file = key === "custom-request" ? (rand || (rand = pickRandom())) : ART[key];
+    useNatural = !fixed;
+    nameLabel = key === "ads-posters" ? "Individual" : "";
+    const src = W + file + ".webp";
+    if (!art.src.endsWith(src)) art.src = src;
+    if (fixed) setBoard(fixed[0], fixed[1], fixed[2] || fixed[0] + " \u00d7 " + fixed[1]);
+    else if (art.complete && art.naturalWidth && art.src.endsWith(src)) setBoard(art.naturalWidth, art.naturalHeight, nameLabel || art.naturalWidth + " \u00d7 " + art.naturalHeight);
+    mail.href = "mailto:bcraftforbusiness@gmail.com?subject=" + encodeURIComponent("Commission request") + "&body=" + encodeURIComponent(message);
+  }
+
+  [...types, ...times].forEach((button) => {
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => {
+      const on = button.getAttribute("aria-pressed") !== "true";
+      if (times.includes(button)) times.forEach((b) => b.setAttribute("aria-pressed", "false"));
+      if (on && button.dataset.p === "custom-request") rand = pickRandom();
+      button.setAttribute("aria-pressed", String(on));
+      render();
+    });
+  });
+
+  // Preselect from the pricing page buttons (?product=...)
+  const wanted = new URLSearchParams(location.search).get("product");
+  types.forEach((b) => { if (b.dataset.p === wanted) b.setAttribute("aria-pressed", "true"); });
+
+  idea.addEventListener("input", render);   // also fires for ?estimate= and ?offer= from script.js
+  form.addEventListener("submit", (e) => e.preventDefault());
+
+  // Copy the message before the Terms window opens
+  document.querySelectorAll(".ct-go").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (link === mail || !navigator.clipboard) return;
+      navigator.clipboard.writeText(message).then(
+        () => { note.textContent = "Message copied. Paste it into the chat."; },
+        () => { note.textContent = "Couldn’t copy. Select the message above and copy it."; }
+      );
+    });
+  });
+  render();
+  document.addEventListener("DOMContentLoaded", render);
+  window.addEventListener("load", render);
+})();
+
+// ==========================================================
+// SWIPE ME: nudges things that can be swiped or dragged, until the visitor does
+// Add a line to the list to use it somewhere else (and its selector in style.css).
+//   [what moves, the area that counts as "used", only when it overflows]
+// ==========================================================
+window.addEventListener("load", () => {
+  if (!("IntersectionObserver" in window)) return;
+  [
+    [".review-track", ".review-carousel", true],
+    [".games-track", "[data-games-strip]", false],
+    [".pc-viewport", ".pc-carousel", false],
+    [".journey", ".journey", true],
+    [".progress-frame", ".progress-frame", false]
+  ].forEach(([target, area, needsOverflow]) => {
+    document.querySelectorAll(target).forEach((node) => {
+      const zone = node.closest(area) || node;
+      let used = false;
+      const observer = new IntersectionObserver((entries) => {
+        const fits = needsOverflow && node.scrollWidth <= node.clientWidth + 8;
+        node.classList.toggle("is-begging", !used && !fits && entries[0].isIntersecting);
+      }, { threshold: 0.5 });
+      const stop = () => {
+        used = true;
+        node.classList.remove("is-begging");
+        observer.disconnect();
+      };
+      ["pointerdown", "keydown", "focusin", "click"].forEach((type) => zone.addEventListener(type, stop, { once: true }));
+      zone.addEventListener("wheel", (event) => {
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) stop();
+      }, { passive: true });
+      observer.observe(node);
+    });
+  });
+});
+
+// ==========================================================
+// ATTENTION EXTRAS: heading pop, filter wave, progress line (style.css, end of file)
+// ==========================================================
+window.addEventListener("load", () => {
+  const line = createEl("div", "scroll-progress");
+  line.setAttribute("aria-hidden", "true");
+  document.body.appendChild(line);
+
+  if (!("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const node = entry.target;
+      node.classList.add(node.matches(".section-title") ? "is-popped" : "is-waving");
+      observer.unobserve(node);
+    });
+  }, { threshold: 0.6 });
+
+  document.querySelectorAll(".section-title, [data-portfolio-filters], [data-news-filters], .review-filters").forEach((node) => {
+    if (!node.matches(".section-title")) {
+      Array.from(node.children).forEach((child, i) => child.style.setProperty("--wave", i));
+    }
+    observer.observe(node);
+  });
+});

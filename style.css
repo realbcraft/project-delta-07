@@ -60,6 +60,7 @@
   --container-width: 1200px;
   --container-padding: 1.25rem;
   --header-height: 4.5rem;
+  --banner-height: 2.5rem;   /* sticky "commissions closed" banner (only present while closed) */
   --radius: 8px;
   --radius-button: 12px;
   --radius-mega: 20px;   /* mega menu panel */
@@ -81,6 +82,10 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-height);
+}
+
+html.has-site-banner {
+  scroll-padding-top: calc(var(--header-height) + var(--banner-height));
 }
 
 body {
@@ -503,6 +508,53 @@ body::after {
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+/* ----------------------------------------------------------
+   COMMISSIONS BANNER
+   A thin sticky strip above the header, added by script.js while MEGA_STRIP.status is "closed".
+   The header sticks right under it.
+   ---------------------------------------------------------- */
+.site-banner {
+  position: sticky;
+  top: 0;
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  height: var(--banner-height);
+  padding: 0 var(--container-padding);
+  background-color: #0b1226;
+  border-bottom: 1px solid rgba(var(--rgb-orange), 0.35);
+  color: var(--color-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.site-banner-dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-orange);
+}
+
+.site-banner-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.has-site-banner .site-header {
+  top: var(--banner-height);
+}
+
+@media (max-width: 480px) {
+  .site-banner { font-size: 0.8rem; }
 }
 
 /* The navbar band: a slightly lighter navy than the page, a thin icy-blue
@@ -17419,135 +17471,115 @@ html.welcome-modal-open {
 
 
 /* ==========================================================
-   FEATURED WORK: SIDEWAYS GALLERY (desktop), STEP 1
-   The section becomes a tall "scene". Inside it, the heading, the row of
-   work and the View All button are pinned to the screen, and scrolling down
-   slides the heading and the row to the left. When the last piece has arrived, the page
-   carries on to the next section. The pieces are the same ones script.js
-   already builds from WORK_ITEMS, so nothing about the images changes.
-
-   Only for wide, tall-enough screens that support scroll-driven animations
-   and have reduced motion off. Phones, tablets and everything else keep the
-   normal grid.
-
-   script.js measures how far the row has to travel and sets --work-travel
-   on the section (in px). The scene is exactly that much taller than the
-   screen, so one pixel of scrolling moves the row one pixel.
-
-   DIAL: --work-card-h is the height of the artwork. It fills the screen
-   height minus the heading and button, between 8rem and 20rem (raise the 31rem for smaller, lower it for bigger).
+   FEATURED WORK: SWIPE ROW (homepage, all screens)
+   One row of pieces. Swipe, trackpad or the arrow buttons move it,
+   so nobody has to scroll down to see the rest.
+   DIAL: --work-card-h is the artwork height.
    ========================================================== */
-@media (prefers-reduced-motion: no-preference) and (min-width: 960px) and (min-height: 600px) {
-  @supports (animation-timeline: view()) {
-    .work {
-      --work-card-h: clamp(8rem, calc(100svh - 31rem), 20rem);
-      height: calc(100svh + var(--work-travel, 150vh));
-      padding: 0;
-      view-timeline: --work block;
-    }
+.work { --work-card-h: clamp(11rem, 30vw, 20rem); }
 
-    /* The pinned screen: full width, so the row can slide in from the right edge */
-    /* Directly under the hero: script.js measures how much empty space the
-       centred content leaves above itself (--work-lift) and the section is
-       pulled up by exactly that much, so the heading starts right under the
-       hero while the pinned screen is still centred. The empty top of the
-       screen lets clicks through to the hero. */
-    .hero + .work {
-      margin-top: calc((var(--hero-overlap) + var(--work-lift, 0px)) * -1);
-    }
+.work .work-grid.portfolio-grid[data-layout] {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  margin-inline: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding-block: 0.75rem;
+  scrollbar-width: none;
+}
+.work .work-grid.portfolio-grid::-webkit-scrollbar { display: none; }
 
-    .work {
-      margin-bottom: calc(var(--work-lift, 0px) * -1);
-    }
+.work .work-grid.portfolio-grid[data-layout] .portfolio-item {
+  flex: none;
+  width: min(85%, calc(var(--work-card-h) * 16 / 9));
+  margin: 0;
+  scroll-snap-align: start;
+}
+.work .work-grid.portfolio-grid[data-layout] .portfolio-item[data-shape="square"] {
+  width: min(85%, var(--work-card-h));
+}
+.work .portfolio-item[data-shape="square"] .portfolio-art { flex: 0 0 auto; }
 
-    .work > .container {
-      pointer-events: none;
-      position: sticky;
-      top: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: 100svh;
-      max-width: none;
-      margin: 0;
-      padding: calc(var(--header-height) + var(--space-2)) max(var(--container-padding), calc((100% - var(--container-width)) / 2 + var(--container-padding))) var(--space-3);
-      overflow: clip;
-      /* the soft blue glow that used to sit on the section itself */
-      background: radial-gradient(ellipse 50% 45% at 85% 20%, rgba(45, 110, 230, 0.09), transparent 70%);
-    }
+.work-arrows { display: flex; justify-content: center; gap: 0.5rem; margin-top: var(--space-1); }
+.work-arrows[hidden] { display: none; }
+.work-arrows button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid rgba(143, 184, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(45, 110, 230, 0.1);
+  color: #cfe0ff;
+  font-size: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+/* thin chevron drawn in CSS, pinned to the exact middle of the circle */
+.work-arrows button { position: relative; }
+.work-arrows button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: translate(-65%, -50%) rotate(45deg);
+}
+.work-arrows button:first-child::before { transform: translate(-35%, -50%) rotate(-135deg); }
+.work-arrows button:hover:not(:disabled) { background: rgba(45, 110, 230, 0.28); border-color: #8fb8ff; }
+.work-arrows button:focus-visible { outline: 2px solid #8fb8ff; outline-offset: 2px; }
+.work-arrows button:disabled { opacity: 0.35; cursor: default; }
 
-    .work::before {
-      display: none;
-    }
 
-    /* The track: the heading first, then the pieces, all in one line. This is
-       what slides, so the heading travels off to the left with the rest. */
-    .work-track,
-    .work-footer {
-      pointer-events: auto;
-    }
 
-    .work-track {
-      display: flex;
-      flex: none;
-      align-items: flex-start;
-      gap: var(--space-3);
-      width: max-content;
-      animation: work-slide linear both;
-      animation-timeline: --work;
-      animation-range: contain 0% contain 100%;
-    }
-
-    /* The grid steps aside: its pieces become part of the track */
-    .work-grid.portfolio-grid {
-      display: contents;
-    }
-
-    .work-head {
-      flex: none;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      align-self: center;
-      gap: var(--space-2);
-      width: min(24rem, 34vw);
-      margin: 0 var(--space-3) 0 0;
-    }
-
-    .work-head .section-title {
-      font-size: clamp(2.8rem, 5.2vw, 4.8rem);
-      animation: none;
-    }
-
-    .work-head .work-lead {
-      margin-left: 0;
-      animation: none;
-    }
-
-    .work-grid.portfolio-grid[data-layout] .portfolio-item {
-      flex: none;
-      width: calc(var(--work-card-h) * 16 / 9);
-    }
-
-    .work-grid.portfolio-grid[data-layout] .portfolio-item[data-shape="square"] {
-      width: var(--work-card-h);
-    }
-
-    .work-grid.portfolio-grid[data-layout] .portfolio-item[data-shape="square"] .portfolio-art {
-      flex: 0 0 auto;
-    }
-
-    .work-footer {
-      margin-top: var(--space-3);
-    }
-
-    @keyframes work-slide {
-      from { transform: translateX(0); }
-      to   { transform: translateX(calc(var(--work-travel, 0px) * -1)); }
-    }
-  }
+/* "Swipe me" nudge: the row lunges toward the next piece until the visitor uses it */
+@media (prefers-reduced-motion: no-preference) {
+  .work .work-grid.portfolio-grid.is-nudging[data-layout] { scroll-snap-type: none; }
+  .work .work-grid.is-nudging .portfolio-item { animation: work-beg 2.6s ease-in-out infinite; }
+  .work-grid.is-nudging + .work-arrows button:last-child { animation: work-beg-arrow 2.6s ease-in-out infinite; }
+}
+@keyframes work-beg {
+  0%, 55%, 100% { translate: 0; }
+  12% { translate: -110px; }
+  22% { translate: -20px; }
+  32% { translate: -90px; }
+  42% { translate: 8px; }
+  49% { translate: -6px; }
+}
+@keyframes work-beg-arrow {
+  0%, 55%, 100% { translate: 0; scale: 1; }
+  12%, 32% { translate: 10px; scale: 1.2; }
+  22%, 42% { translate: 0; scale: 1; }
 }
 
+
+/* The same "swipe me" nudge on the rest of the site (script.js, "SWIPE ME") */
+@media (prefers-reduced-motion: no-preference) {
+  .review-track.is-begging, .games-track.is-begging, .journey.is-begging { scroll-snap-type: none; }
+  .review-track.is-begging > .review-card,
+  .games-track.is-begging > .games-item,
+  .journey.is-begging > .journey-step,
+  .pc-viewport.is-begging > .pc-slide { animation: work-beg 2.6s ease-in-out infinite; }
+  .progress-frame.is-begging { animation: compare-beg 2.6s ease-in-out infinite; }
+}
+@keyframes compare-beg {
+  0%, 55%, 100% { --pos: 50%; }
+  12% { --pos: 22%; }
+  22% { --pos: 46%; }
+  32% { --pos: 27%; }
+  42% { --pos: 54%; }
+  49% { --pos: 48%; }
+}
 
 /* ==========================================================
    BEFORE / AFTER (homepage)
@@ -17556,59 +17588,6 @@ html.welcome-modal-open {
    property stays, because the slider itself uses --pos.
    ========================================================== */
 @property --pos { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
-
-
-/* ==========================================================
-   FEATURED WORK GALLERY: DEPTH AND PARALLAX (desktop)
-   Builds on the sideways gallery above. script.js reads where every card is
-   on the screen and hands each one two numbers:
-     --focus  1 in the middle of the screen, 0 at the edges
-     --px     how far the picture sits inside its frame (px)
-   - Depth: the piece in the middle is full size and bright; pieces towards
-     the edges are slightly smaller and dimmer.
-   - Parallax: the picture is a little larger than its frame and drifts
-     against the slide, so it moves slower than the frame (a window onto
-     the artwork).
-
-   Same conditions as the gallery. Everywhere else nothing here applies.
-
-   DIALS (on .work below):
-     --work-edge-scale   size of a card at the screen edge (1 = no change)
-     --work-edge-dim     brightness at the screen edge (1 = no dimming)
-     --work-zoom         how much larger the picture is than its frame
-   ========================================================== */
-@media (prefers-reduced-motion: no-preference) and (min-width: 960px) and (min-height: 600px) {
-  @supports (animation-timeline: view()) {
-    .work {
-      --work-edge-scale: 0.88;   /* dial */
-      --work-edge-dim: 0.5;      /* dial */
-      --work-zoom: 1.12;         /* dial: keep it at 1.1 or more, the drift needs the spare picture */
-    }
-
-    /* Depth */
-    .work-grid.portfolio-grid[data-layout] .portfolio-item {
-      scale: calc(var(--work-edge-scale) + (1 - var(--work-edge-scale)) * var(--focus, 1));
-      transform-origin: 50% 50%;
-      will-change: scale;
-    }
-
-    .work-grid.portfolio-grid[data-layout] .portfolio-item .portfolio-art,
-    .work-grid.portfolio-grid[data-layout] .portfolio-item .portfolio-caption {
-      opacity: calc(var(--work-edge-dim) + (1 - var(--work-edge-dim)) * var(--focus, 1));
-    }
-
-    /* Parallax: translate = the drift, scale = the spare picture around it */
-    .work-grid.portfolio-grid[data-layout] .portfolio-item:not([data-fit="contain"]) .work-image {
-      transform: translate3d(calc(var(--px, 0) * 1px), 0, 0);
-      scale: var(--work-zoom);
-      transition: opacity 0.6s ease, scale 0.6s ease;
-    }
-
-    .work-grid.portfolio-grid[data-layout] .portfolio-item:not([data-fit="contain"]):hover .work-image {
-      scale: calc(var(--work-zoom) + 0.04);
-    }
-  }
-}
 
 
 /* ==========================================================
@@ -20476,4 +20455,190 @@ main:has(.review-marquee) {
 @media (prefers-reduced-motion: reduce) {
   .wk-track, .wk-row { animation: none; }
   .wk-tilt { transition: none; }
+}
+
+/* ===== CONTACT PAGE: message builder ===== */
+/* Contact page message builder (only loaded on /contact/) */
+.ct { padding: calc(var(--header-height) + var(--space-5)) 0 var(--space-6); }
+.ct-title { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.05; margin: 0 0 var(--space-2); max-width: 16ch; }
+.ct-lead { color: var(--color-text-muted); margin: 0 0 var(--space-5); }
+.ct-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.ct-form, .ct-send { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-mega); padding: var(--space-4); min-width: 0; }
+.ct-send { position: sticky; top: calc(var(--header-height) + 1rem); display: grid; gap: .75rem; border-color: rgba(var(--rgb-blue), .4); }
+.ct fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.ct legend, .ct label, .ct-send h2 { display: block; font: 700 1.1rem var(--font-display); margin: 0 0 .75rem; }
+.ct-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ct-chips button, .ct-copies button { font: 500 .95rem var(--font-main); color: var(--color-text); background: transparent; border: 1px solid var(--color-border); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; transition: var(--transition); }
+.ct-chips button:hover, .ct-copies button:hover { border-color: var(--color-accent); }
+.ct-chips button[aria-pressed="true"] { background: var(--color-button); border-color: var(--color-accent-bright); }
+.ct-chips button[aria-pressed="true"]::before { content: "✓ "; }
+.ct textarea { box-sizing: border-box; width: 100%; margin-bottom: var(--space-3); padding: 1rem; resize: vertical; font: 1rem/1.6 var(--font-main); color: var(--color-text); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-button); }
+.ct-form > fieldset:first-child { margin-bottom: var(--space-3); }
+.ct-preview { margin: 0; padding: 1rem; max-height: 14rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--color-button); border-radius: 18px 18px 4px 18px; line-height: 1.55; }
+.ct-go { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; padding: .9rem 1.1rem; font-weight: 700; color: var(--color-text); text-decoration: none; border: 1px solid var(--color-border); border-radius: var(--radius-button); transition: var(--transition); }
+.ct-go small { font-weight: 400; color: var(--color-text-muted); }
+.ct-go:hover { border-color: var(--color-accent); }
+.ct-go--main { background: var(--color-orange); border-color: var(--color-orange); color: var(--color-orange-ink); }
+.ct-go--main small { color: inherit; }
+.ct-go--main:hover { background: var(--color-orange-bright); }
+.ct :is(button, a, textarea):focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 2px; }
+.ct-note, .ct-time { margin: 0; font-size: .9rem; color: var(--color-text-muted); }
+.ct-copies { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ct-copies button { font-size: .85rem; padding: .35rem .75rem; }
+@media (max-width: 900px) { .ct-grid { grid-template-columns: minmax(0, 1fr); } .ct-send { position: static; } .ct-form, .ct-send { padding: var(--space-3); } }
+
+/* ---------- Hero: design-canvas look ---------- */
+.ct { padding-top: calc(var(--header-height) + var(--space-6)); }
+.ct-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-4); align-items: center; margin-bottom: var(--space-5); }
+.ct-lead { margin: var(--space-3) 0 0; max-width: 46ch; }
+.ct-title { position: relative; width: fit-content; max-width: 14ch; margin: 0; padding: .2em .3em; border: 1px solid rgba(var(--rgb-blue), .7); }
+.ct-title i { position: absolute; width: 9px; height: 9px; background: #fff; border: 1px solid var(--color-accent); }
+.ct-title i:nth-of-type(1) { top: -5px; left: -5px; }
+.ct-title i:nth-of-type(2) { top: -5px; right: -5px; }
+.ct-title i:nth-of-type(3) { bottom: -5px; left: -5px; }
+.ct-title i:nth-of-type(4) { bottom: -5px; right: -5px; }
+.ct-stage { position: relative; height: 250px; display: grid; place-items: center; }
+.ct-board { position: relative; overflow: hidden; width: 320px; height: 180px; border-radius: var(--radius-card); border: 1px solid var(--color-accent); background: linear-gradient(160deg, #1c64dc, #0b1226 75%); box-shadow: 0 20px 60px var(--color-accent-glow); transition: width .45s var(--spring), height .45s var(--spring); }
+.ct-board img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ct-board b { z-index: 1; padding: .1rem .5rem; background: rgba(6, 10, 20, .7); border-radius: 6px; position: absolute; left: 10px; bottom: 8px; font: 600 .8rem var(--font-main); }
+
+
+/* ---------- Form and message panel ---------- */
+.ct-main { min-width: 0; }
+.ct-main .welcome-offer-notice { margin: 0 0 var(--space-2); }
+.ct legend em, .ct label em { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-right: .6rem; font-size: .85rem; font-style: normal; border-radius: 50%; background: rgba(var(--rgb-blue), .18); color: var(--color-accent-bright); }
+.ct-form > fieldset:first-child, .ct textarea { margin-bottom: var(--space-4); }
+.ct-send { border: 1px solid transparent; background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, linear-gradient(160deg, var(--color-accent), rgba(var(--rgb-silver), .12) 45%, var(--color-orange)) border-box; box-shadow: 0 24px 70px rgba(28, 100, 220, .18); }
+.ct-preview::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.15em; background: #fff; animation: ct-blink 1s steps(1) infinite; }
+.ct-go:hover { translate: 0 -2px; }
+@keyframes ct-blink { 50% { opacity: 0; } }
+@media (max-width: 900px) { .ct-head { grid-template-columns: minmax(0, 1fr); } .ct-stage { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ct-typing span, .ct-preview::after { animation: none; } .ct-board { transition: none; } .ct-go:hover { translate: none; } }
+
+/* Logo card and typing bubble from the old hero */
+.ct-logo { position: absolute; left: -2%; top: 4%; display: grid; place-items: center; width: 150px; padding: .9rem; background: #0b1226; border: 1px solid rgba(var(--rgb-blue), .5); border-radius: 22px; box-shadow: 0 14px 40px rgba(0, 0, 0, .45); rotate: -5deg; }
+.ct-logo img { width: 100%; height: auto; }
+.ct-typing { position: absolute; right: 2%; bottom: 0; display: flex; gap: .4rem; padding: .7rem 1rem; background: #0b1226; border: 1px solid rgba(var(--rgb-blue), .5); border-radius: 18px 18px 18px 4px; }
+.ct-typing span { width: 9px; aspect-ratio: 1; border-radius: 50%; background: var(--color-accent); animation: ct-dot 1.2s ease-in-out infinite; }
+.ct-typing span:nth-child(2) { animation-delay: .15s; }
+.ct-typing span:nth-child(3) { background: var(--color-orange); animation-delay: .3s; }
+@keyframes ct-dot { 40% { translate: 0 -5px; opacity: .5; } }
+
+/* Channel icons */
+.ct-go { justify-content: flex-start; gap: .25rem .75rem; }
+.ct-go > svg { flex: none; width: 1.3rem; height: 1.3rem; }
+.ct-go-label { display: flex; flex: 1; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; }
+.welcome-offer-notice-link { display: inline-block; margin-top: .5rem; font-weight: 700; color: var(--color-accent-bright); }
+
+/* ==========================================================
+   ATTENTION EXTRAS (every page). Delete a block to switch that one off.
+   ========================================================== */
+.scroll-progress { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Main buttons give a little wiggle now and then */
+  main .button-primary { animation: cta-wiggle 5s ease-in-out 2s infinite; }
+  main .button-primary:hover, main .button-primary:focus-visible { animation: none; }
+  /* 2. Button arrows hop forward */
+  main .button > svg:last-child { animation: arrow-hop 1.8s ease-in-out infinite; }
+  /* 3. Section headings pop as they arrive */
+  .section-title.is-popped { animation: title-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  /* 4. Filter buttons do a wave when they come into view */
+  .is-waving > * { animation: chip-wave 0.7s ease both; animation-delay: calc(var(--wave, 0) * 70ms); }
+  /* 5. Reading progress line along the top */
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      height: 3px;
+      z-index: 9999;
+      pointer-events: none;
+      background: linear-gradient(90deg, #2d6ee6, #8fd0ff);
+      transform-origin: left;
+      animation: scroll-fill linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes cta-wiggle {
+  0%, 80%, 100% { rotate: 0deg; scale: 1; }
+  84% { rotate: -3deg; scale: 1.06; }
+  88% { rotate: 3deg; scale: 1.06; }
+  92% { rotate: -2deg; }
+  96% { rotate: 1deg; }
+}
+@keyframes arrow-hop { 0%, 60%, 100% { translate: 0; } 75% { translate: 6px; } }
+@keyframes title-pop { from { scale: 0.85; } to { scale: 1; } }
+@keyframes chip-wave { 40% { translate: 0 -8px; } }
+@keyframes scroll-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Waitlist button in the "commissions closed" banner */
+.site-banner-waitlist {
+  display: inline-block;
+  margin-left: 0.75rem;
+  padding: 0.15rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #06122b;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+  pointer-events: auto;
+}
+.site-banner-waitlist:hover { background: #cfe0ff; }
+.site-banner-waitlist:focus-visible { outline: 2px solid #8fb8ff; outline-offset: 2px; }
+.site-banner-waitlist { border: 0; font-family: inherit; cursor: pointer; }
+
+/* Waitlist window */
+.waitlist {
+  width: min(26rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid rgba(143, 184, 255, 0.3);
+  border-radius: 1rem;
+  background: #0b1226;
+  color: var(--color-text);
+}
+.waitlist::backdrop { background: rgba(3, 6, 14, 0.75); }
+.waitlist h2 { margin: 0 2rem 0.5rem 0; font-size: 1.4rem; }
+.waitlist p { margin: 0 0 1rem; color: var(--color-text-muted); }
+.waitlist form { display: grid; gap: 0.75rem; }
+.waitlist-contacts { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.waitlist-contacts a {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid rgba(143, 184, 255, 0.4);
+  border-radius: 0.6rem;
+  background: rgba(45, 110, 230, 0.18);
+  color: #fff;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.waitlist-contacts a:hover { background: rgba(45, 110, 230, 0.4); }
+.waitlist label { display: grid; gap: 0.3rem; font-size: 0.85rem; font-weight: 700; }
+.waitlist input, .waitlist textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgba(143, 184, 255, 0.3);
+  border-radius: 0.6rem;
+  background: #060a14;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+.waitlist-status { margin-top: 0.75rem; }
+.waitlist-status:empty { display: none; }
+.waitlist-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
 }

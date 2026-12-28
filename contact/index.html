@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/style.css?v=3">
+  <link rel="stylesheet" href="/style.css?v=31">
   <style>
     /* ==========================================================
        CONTACT PAGE
@@ -1596,7 +1596,7 @@
     }
   </style>
   <script src="/pricing-data.js?v=3"></script>
-  <script src="/script.js?v=3" defer></script>
+  <script src="/script.js?v=29" defer></script>
   <script src="/companion.js" defer></script>
 </head>
 <body>
@@ -1795,55 +1795,68 @@
 
   <main id="top">
 
-    <!-- ===== 1. CONTACT HERO ===== -->
-    <section class="contact-hero" aria-labelledby="contact-title">
-      <div class="container contact-hero-inner">
-        <div>
-          <h1 id="contact-title" class="contact-title">
-            <span class="hero-line">Let's create</span>
-            <span class="hero-line hero-line-indent">something</span>
-            <span class="hero-line">great<span class="brick" aria-hidden="true"></span></span>
-          </h1>
-          <p class="contact-text">
-            Got a project in mind, a half-formed idea, or just a question? Tell me what you're
-            building and let's see what we can make together.
-          </p>
-          <!-- Selected product: filled in by the script at the bottom from ?product=<slug> (set by the Pricing page buttons). Stays hidden when there is no valid product. -->
-          <p class="tag" id="selected-product" style="display:none; margin-top: var(--space-3);"></p>
-          <div class="contact-actions contact-channels">
-            <div class="contact-channel">
-              <div class="contact-channel-btn">
-              <button type="button" class="copy-chip" data-copy-key="discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="copy-chip-text" aria-live="polite">Copy username</span></button>
-              <a class="button button-primary button-lg" href="#" data-social="discord" data-contact-gate="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Contact Me Directly</a>
-              </div>
-              <p class="contact-channel-hint">Fastest replies, easy to share references.</p>
-            </div>
-            <div class="contact-channel">
-              <div class="contact-channel-btn">
-              <button type="button" class="copy-chip" data-copy-key="email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="copy-chip-text" aria-live="polite">Copy address</span></button>
-              <a class="button button-secondary button-lg" href="mailto:bcraftforbusiness@gmail.com" data-contact-gate="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 8l8 5.5L20 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Email Me</a>
-              </div>
-              <p class="contact-channel-hint">Business and invoices</p>
-            </div>
-            <div class="contact-channel">
-              <div class="contact-channel-btn">
-              <button type="button" class="copy-chip" data-copy-key="x"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="copy-chip-text" aria-live="polite">Copy handle</span></button>
-              <a class="button button-secondary button-lg" href="#" data-social="x" data-contact-gate="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>DM Me on X</a>
-              </div>
-              <p class="contact-channel-hint">Quick questions</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Decorative only: the official logo in a speech bubble, plus a typing reply -->
-        <div class="contact-visual" aria-hidden="true">
-          <div class="bubble-main"><img src="/images/logo.webp" alt="" width="512" height="329"></div>
-          <div class="bubble-reply"><span></span><span></span><span></span></div>
-        </div>
+    <!-- ===== 1. CONTACT HERO: message builder ===== -->
+<section class="contact-hero ct" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="ct-head">
+      <div>
+        <h1 id="contact-title" class="ct-title">Let’s make your next graphic<span class="brick" aria-hidden="true"></span><i></i><i></i><i></i><i></i></h1>
+        <p class="ct-lead">Pick what you need and I’ll write the message with you. Send it wherever you like.</p>
       </div>
-    </section>
+      <div class="ct-stage" id="ct-stage" data-shape="wide" aria-hidden="true">
+        <div class="ct-board"><img id="ct-art" src="/images/work/portfolio-game-thumbnail-03.webp" alt="" decoding="async"><b id="ct-size">1920 × 1080</b></div>
+        <div class="ct-logo"><img src="/images/logo.webp" alt="" width="512" height="329"></div>
+        <div class="ct-typing"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div class="ct-grid">
+      <div class="ct-main">
+      <form class="ct-form" id="ct-form">
+        <fieldset>
+          <legend><em>1</em>What do you need?</legend>
+          <div class="ct-chips" id="ct-types">
+            <button type="button" data-p="game-thumbnails">Thumbnail</button>
+            <button type="button" data-p="game-icons">Game Icon</button>
+            <button type="button" data-p="renders">Render</button>
+            <button type="button" data-p="profile-pictures">Profile Picture</button>
+            <button type="button" data-p="youtube-thumbnails">YouTube Thumbnail</button>
+            <button type="button" data-p="ads-posters">Ads &amp; Posters</button>
+            <button type="button" data-p="youtube-banners">Social Banner</button>
+            <button type="button" data-p="commission-sheets">Commission Sheet</button>
+            <button type="button" data-p="custom-request">Something else</button>
+          </div>
+        </fieldset>
+        <label for="ct-idea"><em>2</em>Your idea</label>
+        <textarea id="ct-idea" rows="5" maxlength="1500" placeholder="Game name, scene, characters, colours, reference links"></textarea>
+        <fieldset>
+          <legend><em>3</em>When do you need it?</legend>
+          <div class="ct-chips" id="ct-when">
+            <button type="button">No rush</button>
+            <button type="button">This week</button>
+            <button type="button">As soon as possible</button>
+          </div>
+        </fieldset>
+      </form>
+      </div>
+      <aside class="ct-send">
+        <h2>Your message</h2>
+        <p class="ct-preview" id="ct-preview"></p>
+        <a class="ct-go ct-go--main" href="#" data-social="discord" data-contact-gate="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="ct-go-label">Send on Discord <small>Fastest replies</small></span></a>
+        <a class="ct-go" id="ct-mail" href="mailto:bcraftforbusiness@gmail.com" data-contact-gate="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 8l8 5.5L20 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ct-go-label">Send by email <small>Business and invoices</small></span></a>
+        <a class="ct-go" href="#" data-social="x" data-contact-gate="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span class="ct-go-label">Send on X <small>DMs are open</small></span></a>
+        <p class="ct-note" id="ct-note" role="status">Discord and X: your message is copied, just paste it.</p>
+        <div class="ct-copies">
+          <button type="button" data-copy-key="discord"><span class="copy-chip-text">Copy username</span></button>
+          <button type="button" data-copy-key="email"><span class="copy-chip-text">Copy address</span></button>
+          <button type="button" data-copy-key="x"><span class="copy-chip-text">Copy handle</span></button>
+        </div>
+        <p class="ct-time" data-local-time hidden>My time: <span data-local-time-value></span></p>
+      </aside>
+    </div>
+  </div>
+</section>
 
-    <!-- ===== WORKING TOGETHER =====
+<!-- ===== WORKING TOGETHER =====
          The big card is the open collaboration, drawn like a YouTube video card (title / channel / details on the left,
          the render on the right). The render is images/collab-youtube-render-01.webp.
          The two cards below are bulk/custom orders and business enquiries (same look as the homepage perks). -->

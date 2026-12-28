@@ -15,12 +15,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/style.css?v=23">
+  <link rel="stylesheet" href="/style.css?v=31">
   <!-- Starts loading the hero artwork right away, so it is ready sooner -->
   <link rel="preload" as="image" href="/images/hero-main-01.webp" fetchpriority="high">
   <script src="/news-data.js"></script>
   <script src="/pricing-data.js?v=3"></script>
-  <script src="/script.js?v=24" defer></script>
+  <script src="/script.js?v=29" defer></script>
   <script src="/companion.js" defer></script>
   <!-- Homepage "Latest news" strip (data comes from news-data.js) -->
   <style>
@@ -50,15 +50,6 @@
        (track padding up, track margin down by the same amount) instead of pushing this one card down. */
     .section.reviews .review-track { padding-top: 2.2rem; margin-top: -1.45rem; }
     .section.reviews .review-track > .review-card.has-artwork { padding-top: 0; }
-
-    /* The pinned Featured Work section is pulled up over the top of the reviews (negative bottom margin) and sat on top of
-       the review pictures, so they could not be clicked. The section itself now lets clicks through; its row of pieces and
-       its button keep working (they switch clicks back on in style.css). Only where the sideways gallery is on. */
-    @media (prefers-reduced-motion: no-preference) and (min-width: 960px) and (min-height: 600px) {
-      @supports (animation-timeline: view()) {
-        .work { pointer-events: none; }
-      }
-    }
 
     /* Reviews: round arrows float beside the cards on wide screens, dots sit centred underneath.
        Below 1000px the arrows move to the two ends of one slim control bar. */
@@ -95,6 +86,21 @@
     .news-card-thumb:not(.is-template)::before { content: ""; position: absolute; inset: -16px; background: var(--img, none) center / cover no-repeat; filter: blur(22px) brightness(0.65) saturate(1.15); }
     .news-card-thumb.is-template { display: flex; align-items: center; justify-content: center; }
     .news-card-logo { display: block; width: 40%; height: auto; opacity: 0.9; }
+    /* Fade-in picture (imageStyle: "fade" in news-data.js): the picture is not a framed box, it fills the top of the card and melts downwards into it */
+    .news-card.has-fade .news-card-thumb { position: absolute; z-index: 1; top: 1px; left: 1px; right: 1px; width: auto; max-width: none; height: 9rem; margin: 0; aspect-ratio: auto; border: 0; border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0; box-shadow: none; background: none; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+    .news-card.has-fade .news-card-thumb::before { display: none; }
+    .news-card.has-fade .news-card-thumb img.news-card-img { object-fit: cover; object-position: var(--focus, 50% 50%); transition: transform 0.9s ease; }
+    .news-card.has-fade:hover .news-card-img { transform: scale(1.05); }
+    /* readable text: it sits on a frosted-glass plate that slides over the lower part of the picture */
+    .news-card.has-fade .news-card-body { position: relative; padding: 5.65rem calc(8% + 1rem) 1.1rem; }
+    .news-card.has-fade .news-card-body::before { content: ""; position: absolute; z-index: 1; left: 8%; right: 8%; top: 5.05rem; bottom: 0.55rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: calc(var(--radius-card) - 6px); background: linear-gradient(180deg, rgba(8, 14, 32, 0.62), rgba(8, 14, 32, 0.9)); -webkit-backdrop-filter: blur(14px) saturate(1.25); backdrop-filter: blur(14px) saturate(1.25); box-shadow: 0 -10px 24px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+    .news-card.has-fade .news-card-body > * { position: relative; z-index: 2; }
+    .news-card.has-fade .news-card-title { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+    .news-card.has-fade .news-card-desc { color: #c3cde0; -webkit-line-clamp: 2; line-clamp: 2; }
+    @media (max-width: 600px) {   /* narrow phone cards: the plate gets wider again so the text keeps its room */
+      .news-card.has-fade .news-card-body { padding-inline: 1.3rem; }
+      .news-card.has-fade .news-card-body::before { left: 0.55rem; right: 0.55rem; }
+    }
         .news-card-body { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 0; padding: 2.5rem 1rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-card); background-color: var(--color-surface); transition: border-color 0.2s ease; }
     .news-card-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 0.6rem; }
     .news-card-date { color: var(--color-text-muted); font-size: 0.8rem; font-weight: 600; }
@@ -1250,12 +1256,15 @@
       // Thumbnail: the post image, or the Bcraft logo tile when there is none (or the file is missing)
       function thumb(post) {
         var box = el("div", "news-card-thumb");
+        var fade = !!(post.image && post.imageStyle === "fade");   // fade-in look: the picture melts into the top of the card
         // Shape comes from the post's imageSize ("1430x731"); default 1280x720, same as the news page
         var size = /^\s*(\d{2,5})\s*[x\u00d7]\s*(\d{2,5})\s*$/i.exec(post.imageSize || "");
         var imgW = size ? Number(size[1]) : 1280;
         var imgH = size ? Number(size[2]) : 720;
-        box.style.aspectRatio = imgW + " / " + imgH;
+        if (fade) box.style.setProperty("--focus", post.imageFocusFeature || post.imageFocus || "50% 50%");
+        else box.style.aspectRatio = imgW + " / " + imgH;
         function template() {
+          if (fade) { fade = false; box.style.aspectRatio = imgW + " / " + imgH; if (box.parentElement) box.parentElement.classList.remove("has-fade"); }
           box.classList.add("is-template");
           var logo = document.createElement("img");
           logo.className = "news-card-logo";
@@ -1301,7 +1310,9 @@
         card.href = "/news/#post=" + encodeURIComponent(post.id);   // still a normal link (new tab, no JS); a plain click opens the window below
         card.dataset.postId = post.id;
         card.setAttribute("aria-haspopup", "dialog");
-        card.appendChild(thumb(post));
+        var cardThumb = thumb(post);
+        if (post.image && post.imageStyle === "fade") card.classList.add("has-fade");
+        card.appendChild(cardThumb);
 
         var body = el("div", "news-card-body");
         var meta = el("div", "news-card-meta");
@@ -1402,6 +1413,9 @@
           img.height = imgH;
           img.decoding = "async";
           img.addEventListener("error", function () { img.remove(); template(); });
+          if (post.imageStyle === "fade") {                              // article header: the full banner in its real shape
+            img.addEventListener("load", function () { if (img.naturalWidth && img.naturalHeight) box.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight; });
+          }
           img.src = post.image;
           box.style.setProperty("--img", 'url("' + String(post.image).replace(/"/g, "%22") + '")');
           box.appendChild(img);
